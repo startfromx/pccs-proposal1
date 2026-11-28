@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>PCCS Content Admin — Newsroom</title><link rel="stylesheet" href="admin.css?v=16"></head>
+<body>
+  <section id="auth-screen" class="auth-screen"><div class="auth-card"><p class="eyebrow">PCCS CONTENT ADMIN</p><h1>Sign in to edit content.</h1><p>Use the email and password created in Supabase Authentication.</p><form id="login-form"><label class="auth-field">Email<input id="login-email" type="email" autocomplete="email" required></label><label class="auth-field">Password<input id="login-password" type="password" autocomplete="current-password" required></label><button class="button button-primary" type="submit">Sign in</button></form><p id="login-status" class="status"></p></div></section>
+  <div id="admin-app" class="admin-app" hidden>
+    <aside class="sidebar"><div class="brand-mark"><span class="brand-symbol">△</span><span>PCCS<span class="brand-sub">Admin</span></span></div><nav class="sidebar-nav"><p class="nav-label">Pages</p><a class="nav-item" href="./"><span class="nav-icon">▣</span>Home page <span class="nav-count" data-home-count></span></a><a class="nav-item" href="group.html?section=story"><span class="nav-icon">▤</span>Our Group <span class="nav-count" data-group-total></span></a><div class="nav-subitems"><a class="nav-subitem" href="group.html?section=story">Our Story <span class="nav-count" data-group-count="story"></span></a><a class="nav-subitem" href="group.html?section=leadership">Leadership <span class="nav-count" data-group-count="leadership"></span></a></div><a class="nav-item is-active" href="newsroom.html"><span class="nav-icon">▥</span>Newsroom <span class="nav-count" data-newsroom-total></span></a><a class="nav-item" href="careers.html"><span class="nav-icon">▤</span>Careers <span class="nav-count" data-career-total></span></a><div class="nav-subitems"><a class="nav-subitem" href="careers.html">Job openings</a></div><a class="nav-item" href="investors.html?category=annual"><span class="nav-icon">▧</span>Investors <span class="nav-count" data-investor-total></span></a><div class="nav-subitems"><a class="nav-subitem" data-investor-nav="annual" href="investors.html?category=annual">Annual <span class="nav-count" data-investor-count="annual"></span></a><a class="nav-subitem" data-investor-nav="quarterly" href="investors.html?category=quarterly">Quarterly <span class="nav-count" data-investor-count="quarterly"></span></a><a class="nav-subitem" data-investor-nav="governance" href="investors.html?category=governance">Governance <span class="nav-count" data-investor-count="governance"></span></a><a class="nav-subitem" data-investor-nav="agm" href="investors.html?category=agm">AGM <span class="nav-count" data-investor-count="agm"></span></a></div></nav><div class="sidebar-footer"><span class="status-dot"></span><span>Draft workspace</span></div></aside>
+    <main class="admin-main"><div class="topbar"><div class="breadcrumbs"><span>Content</span><b>/</b><strong id="breadcrumb-label">Newsroom</strong></div><button class="user-chip" id="logout-button" type="button"><span class="user-avatar">P</span><span id="user-email">Admin</span><span>↪</span></button></div>
+      <header class="admin-header"><div><p class="eyebrow">NEWSROOM</p><h1>Stories and updates.</h1><p class="intro">Create, translate, preview and publish PCCS articles.</p></div><a class="view-site" href="../pages/newsroom.html?demo=1" target="_blank">View design preview ↗</a></header>
+      <section id="newsroom-list-view">
+        <section class="toolbar"><div class="shared-record-note">Articles remain drafts until you publish them.</div><div class="actions"><button class="button button-secondary" id="reload-button" type="button">Reload</button><button class="button button-primary" id="new-article-button" type="button">+ New article</button></div></section>
+        <section class="editor"><div class="newsroom-admin-tools"><input id="article-search" type="search" placeholder="Search titles"><select id="article-status-filter"><option value="all">All statuses</option><option value="draft">Draft</option><option value="review">Review</option><option value="published">Published</option><option value="archived">Archived</option></select></div><div id="article-list" class="newsroom-admin-list"></div></section>
+      </section>
+      <section id="newsroom-editor-view" hidden>
+        <section class="toolbar"><button class="button button-secondary" id="back-button" type="button">← All articles</button><div class="actions"><button class="button button-secondary" id="preview-button" type="button">Preview</button><button class="button button-primary" id="save-article-button" type="button">Save article</button></div></section>
+        <div class="language-tabs" role="tablist"><button class="language-tab is-active" data-language="en" type="button">English</button><button class="language-tab" data-language="zh" type="button">中文</button></div>
+        <section class="editor newsroom-form" style="margin-top:18px">
+          <div class="editor-heading"><div><p class="eyebrow">ARTICLE EDITOR</p><h2 id="editor-heading">New article</h2></div></div>
+          <div class="newsroom-form-grid">
+            <label>Status<select id="article-status"><option value="draft">Draft</option><option value="review">Ready for review</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
+            <label>Category<select id="article-category"><option value="company">Company</option><option value="people">People</option><option value="community">Community</option><option value="training">Safety &amp; Training</option><option value="letters">Letters</option><option value="notice">Notice</option></select></label>
+            <label>Publication date<input id="article-date" type="datetime-local"></label>
+            <label>URL slug<input id="article-slug" placeholder="generated-from-english-title"></label>
+            <label class="newsroom-check"><input id="article-featured" type="checkbox"> Feature this article at the top of the Newsroom</label>
+          </div>
+          <div class="newsroom-cover-controls"><label>Cover image<input id="article-cover-file" type="file" accept="image/*"><input id="article-cover-url" type="url" placeholder="Uploaded image URL"></label><img id="article-cover-preview" class="newsroom-cover-preview" alt="Cover preview"></div>
+          <div class="newsroom-language-copy">
+            <label><span id="article-title-label">English title</span><input id="article-title"></label>
+            <label><span id="article-excerpt-label">English introduction</span><textarea id="article-excerpt" rows="3" maxlength="360"></textarea></label>
+            <label><span id="article-cover-alt-label">English cover-image description</span><input id="article-cover-alt"></label>
+            <div><p class="eyebrow" id="article-body-label">ENGLISH ARTICLE CONTENT</p><div class="newsroom-block-toolbar"><button class="button button-secondary" data-add-block="paragraph" type="button">+ Paragraph</button><button class="button button-secondary" data-add-block="heading" type="button">+ Heading</button><button class="button button-secondary" data-add-block="image" type="button">+ Image</button><button class="button button-secondary" data-add-block="quote" type="button">+ Quote</button></div></div>
+            <div id="article-blocks" class="newsroom-blocks"></div>
+            <label>SEO title <input id="article-seo-title"></label>
+            <label>SEO description <textarea id="article-seo-description" rows="2"></textarea></label>
+          </div>
+          <label>Source filename <input id="article-source" placeholder="Original Word filename, for internal reference"></label>
+          <p class="newsroom-source-note">Source filenames are kept for traceability and are never shown publicly.</p>
+          <div class="newsroom-editor-actions"><div><button class="button button-secondary" id="archive-button" type="button">Archive article</button></div><div><button class="button button-secondary" id="preview-button-bottom" type="button">Preview</button><button class="button button-primary" id="save-article-button-bottom" type="button">Save article</button></div></div>
+        </section>
+      </section>
+      <p id="status" class="status"></p>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="supabase-config.js"></script><script src="sidebar-counts.js?v=4"></script><script src="newsroom.js?v=1"></script>
+</body>
+</html>

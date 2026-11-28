@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index, follow">
+  <title>Newsroom — PCCS Group Berhad</title>
+  <meta name="description" content="Read company, people, community, training and sustainability stories from across PCCS Group.">
+  <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/pccs.css"><link rel="stylesheet" href="../assets/css/pccs-pages.css"><link rel="stylesheet" href="../assets/css/newsroom.css?v=15">
+</head>
+<body class="page-document newsroom-page">
+  <main class="newsroom-main">
+    <header class="newsroom-head">
+      <p class="newsroom-kicker">PCCS Newsroom</p>
+      <h1 class="newsroom-title">Stories from across PCCS.</h1>
+      <p class="newsroom-intro">Company updates, people, community action and the work shaping what comes next.</p>
+    </header>
+    <section class="newsroom-tools" aria-label="Filter newsroom articles">
+      <div class="newsroom-filter-row">
+        <button class="newsroom-filter is-active" type="button" data-newsroom-category="all">All</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="company">Company</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="people">People</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="community">Community</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="training">Safety &amp; Training</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="letters">Letters</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="notice">Notices</button>
+      </div>
+      <div class="newsroom-search-row">
+        <label class="newsroom-search-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg><input type="search" placeholder="Search articles" aria-label="Search articles" data-newsroom-search></label>
+        <select aria-label="Filter by year" data-newsroom-year><option value="all">All years</option></select>
+        <div class="newsroom-view-switch" aria-label="Listing view">
+          <button class="is-active" type="button" data-newsroom-view="list" aria-label="List view" title="List view" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h2M8 5h9M3 10h2M8 10h9M3 15h2M8 15h9"/></svg></button>
+          <button type="button" data-newsroom-view="grid" aria-label="Grid view" title="Grid view" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="newsroom-feed" aria-live="polite" data-newsroom-feed></section>
+    <p class="newsroom-empty" data-newsroom-empty hidden>No published stories yet.</p>
+    <button class="newsroom-more" type="button" data-newsroom-more hidden>Load more</button>
+  </main>
+  <script src="../assets/js/pccs-home.js?v=20261128-1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="../admin/supabase-config.js"></script><script src="../assets/js/newsroom.js?v=5"></script>
+</body>
+</html>

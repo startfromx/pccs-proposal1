@@ -57,6 +57,10 @@ create policy "Approved admins can manage investor documents" on public.pccs_inv
 create policy "Approved admins can manage shared investor documents" on public.pccs_investor_documents_shared
   for all to authenticated using (public.pccs_is_admin()) with check (public.pccs_is_admin());
 
+drop policy if exists "Authenticated can manage newsroom articles" on public.pccs_news_articles;
+create policy "Approved admins can manage newsroom articles" on public.pccs_news_articles
+  for all to authenticated using (public.pccs_is_admin()) with check (public.pccs_is_admin());
+
 drop policy if exists "Authenticated can manage PCCS media" on storage.objects;
 create policy "Approved admins can manage PCCS media" on storage.objects
   for all to authenticated

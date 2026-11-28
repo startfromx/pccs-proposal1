@@ -18,6 +18,8 @@
       'sustainability.html': ['Read about PCCS Group sustainability priorities, operating practices, and progress across its manufacturing network.', '了解 PCCS 集团在制造网络中的可持续发展重点、运营实践与进展。'],
       'investors.html': ['Find official PCCS Group Berhad investor relations information, annual reports, governance documents, AGM materials, and disclosures.', '查阅 PCCS 集团有限公司官方投资者关系资料、年报、治理文件、股东大会资料及公告。'],
       'careers.html': ['Explore current careers and job openings at PCCS Group, including roles, locations, teams, requirements, and application details.', '探索 PCCS 集团当前职位与职业机会，包括职位、地点、团队、资格要求及申请资料。'],
+      'newsroom.html': ['Read company, people, community, training, and sustainability stories from across PCCS Group.', '阅读 PCCS 集团的企业动态、人物故事、公益行动、安全培训及可持续发展资讯。'],
+      'article.html': ['Read the latest company and community story from PCCS Group.', '阅读 PCCS 集团的最新企业与社区故事。'],
       'contact.html': ['Contact PCCS Group Berhad for corporate, manufacturing, investor, partnership, and career enquiries.', '联系 PCCS 集团有限公司，咨询企业、制造、投资者、合作伙伴及职业机会事项。']
     };
     var titles = {
@@ -27,6 +29,8 @@
       'sustainability.html': ['Sustainability — PCCS Group Berhad', '可持续发展 — PCCS 集团有限公司'],
       'investors.html': ['Investor Relations — PCCS Group Berhad 6068', '投资者关系 — PCCS 集团有限公司 6068'],
       'careers.html': ['Careers at PCCS Group — Open Positions', 'PCCS 集团职业机会 — 招聘职位'],
+      'newsroom.html': ['Newsroom — PCCS Group Berhad', '新闻中心 — PCCS 集团有限公司'],
+      'article.html': ['Newsroom article — PCCS Group Berhad', '新闻文章 — PCCS 集团有限公司'],
       'contact.html': ['Contact PCCS Group Berhad', '联系 PCCS 集团有限公司']
     };
     var description = (descriptions[englishFile] || descriptions['index.html'])[cn ? 1 : 0];
@@ -78,6 +82,7 @@
           lnk(page('engineering.html'),   'nav.whatwedo',      'engineering.html') +
           lnk(page('group.html'),         'nav.ourgroup',      'group.html') +
           lnk(page('sustainability.html'),'nav.sustainability', 'sustainability.html') +
+          lnk(page('newsroom.html'),      'nav.newsroom',      'newsroom.html') +
           lnk(page('investors.html'),     'nav.investors',     'investors.html') +
           lnk(page('careers.html'),       'nav.careers',       'careers.html') +
           '<span class="lang">' +
@@ -96,6 +101,7 @@
           lnk(page('engineering.html'), 'nav.whatwedo', 'engineering.html') +
           lnk(page('group.html'), 'nav.ourgroup', 'group.html') +
           lnk(page('sustainability.html'), 'nav.sustainability', 'sustainability.html') +
+          lnk(page('newsroom.html'), 'nav.newsroom', 'newsroom.html') +
           lnk(page('investors.html'), 'nav.investors', 'investors.html') +
           lnk(page('careers.html'), 'nav.careers', 'careers.html') +
           '<a href="' + contact + '" data-t="nav.contact"></a>' +
@@ -160,7 +166,7 @@
           '</div></div>' +
           '<div class="foot-lower"><div><div class="foot-desc" data-t="foot.desc">The trusted hand behind the world’s top brands. For fifty years we’ve designed, decorated and delivered the marks worth wearing with pride.</div><div class="foot-social"><span>✉  @pccs-group-berhad-pccs</span><a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/" target="_blank" rel="noopener noreferrer">in  linkedin.com/company/pccs-group-berhad-my</a></div></div>' +
           '<div class="foot-lower-right"><div class="foot-col"><h4 data-t="foot.h4.company">Company</h4><a href="' + story + '" data-t="foot.link.story">Story</a><a href="' + page('engineering.html') + '" data-t="foot.link.whatwedo">What We Do</a><a href="' + page('group.html') + '" data-t="foot.link.ourgroup">Our Group</a><a href="' + page('group.html') + '#footprint" data-t="foot.link.footprint">Global Footprint</a></div>' +
-          '<div class="foot-col"><h4 data-t="foot.h4.stakeholders">Stakeholders</h4><a href="' + page('investors.html') + '" data-t="foot.link.investors">Investors</a><a href="' + page('careers.html') + '" data-t="foot.link.careers">Careers</a><a href="' + page('sustainability.html') + '" data-t="foot.link.sustainability">Sustainability</a><a href="#" data-t="foot.link.newsroom">Newsroom</a></div>' +
+          '<div class="foot-col"><h4 data-t="foot.h4.stakeholders">Stakeholders</h4><a href="' + page('investors.html') + '" data-t="foot.link.investors">Investors</a><a href="' + page('careers.html') + '" data-t="foot.link.careers">Careers</a><a href="' + page('sustainability.html') + '" data-t="foot.link.sustainability">Sustainability</a><a href="' + page('newsroom.html') + '" data-t="foot.link.newsroom">Newsroom</a></div>' +
           '<div class="foot-col"><h4 data-t="foot.h4.contact">Contact</h4><a href="' + contact + '" data-t="foot.link.hq">Kuala Lumpur HQ</a><a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a><span class="foot-lang"><a class="lang-btn" data-lang="en" href="' + (sub ? englishFile : 'index.html') + '">EN</a> · <a class="lang-btn" data-lang="cn" href="' + (sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html') + '">中文</a></span></div></div></div>' +
           '<div class="foot-bottom"><span data-t="foot.copyright">© 2026 PCCS Group Berhad (Bursa: 6068). All rights reserved.</span><span data-t="foot.proposal">Proposal by Startfrom X Sdn Bhd. Design mockup — for internal review only.</span></div>' +
         '</div>' +
@@ -178,6 +184,7 @@
       'nav.ourwork': 'Our Work',
       'nav.ourgroup': 'Our Group',
       'nav.sustainability': 'Sustainability',
+      'nav.newsroom': 'Newsroom',
       'nav.investors': 'Investors',
       'nav.careers': 'Careers',
       'nav.contact': 'Contact',
@@ -295,6 +302,7 @@
     'nav.ourwork': '合作案例',
     'nav.ourgroup': '集团架构',
     'nav.sustainability': '永续未来',
+    'nav.newsroom': '新闻中心',
     'nav.investors': '投资者关系',
     'nav.careers': '加入我们',
     'nav.contact': '联系我们',
