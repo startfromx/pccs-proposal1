@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://startfromx.github.io/pccs-proposal1/pages/group.html">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006450'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -527,16 +527,10 @@
       letter-spacing: -.048em;
       color: var(--ink);
     }
-    .story-sub {
-      margin-top: 16px;
-      font-size: clamp(14px, 1.1cqw, 18px);
-      font-weight: 300;
-      color: var(--muted);
-      letter-spacing: -.01em;
-    }
     /* Timeline table */
     .timeline {
-      width: 100%;
+      width: min(100%, 1120px);
+      margin: 0 auto;
       border-collapse: collapse;
     }
     .timeline thead tr { border-bottom: 2px solid var(--ink); }
@@ -580,21 +574,6 @@
     }
     .timeline tbody tr.tl-today td:first-child { color: var(--ink); font-weight: 700; }
     .timeline tbody tr.tl-today td { background: #eeeee9; }
-
-    /* Desktop timeline: use the available width without repeating the header. */
-    @media (min-width: 761px) {
-      .timeline { display: block; }
-      .timeline thead, .timeline thead tr { display: grid; width: 100%; grid-template-columns: 110px minmax(0, 1fr); }
-      .timeline thead th { min-width: 0; white-space: nowrap; }
-      .timeline thead th:first-child { width: auto; }
-      .timeline thead th:last-child { grid-column: 2; }
-      .timeline tbody { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 72px); }
-      .timeline tbody tr { display: grid; grid-template-columns: 110px minmax(0, 1fr); min-width: 0; }
-      .timeline tbody tr:nth-child(odd) { grid-column: 1; }
-      .timeline tbody tr:nth-child(even) { grid-column: 2; }
-      .timeline tbody tr:last-child { border-bottom: 1px solid var(--line); }
-      .timeline tbody tr.tl-today { border-bottom: 2px solid var(--ink); }
-    }
 
     /* ─────────────────────────────────────────────────────────────────────────
        SECTION 6 — GLOBAL FOOTPRINT
@@ -1204,36 +1183,6 @@
       </div>
     </section>
 
-    <!-- ── SECTION 4: PROOF NUMBERS ──────────────────────────────────────── -->
-    <section class="proof-strip" aria-label="Engineering proof — by the numbers">
-      <div class="proof-wrap">
-
-        <div class="proof-statement rv-g">
-          Fifty years.<br><em>Engineered,</em><br>every day.
-        </div>
-
-        <div class="proof-nums" role="list">
-          <div class="proof-num rv-g" style="--d:.06s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="50">50</span><span class="plus">+</span></div>
-            <div class="proof-num-l">patents</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.12s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="100">100</span><span class="plus">+</span></div>
-            <div class="proof-num-l">R&amp;D staff</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.18s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="1800">1,800</span></div>
-            <div class="proof-num-l">styles / yr</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.24s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="67000">67,000</span></div>
-            <div class="proof-num-l">samples / yr</div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- ── SECTION 5: OUR STORY TIMELINE ─────────────────────────────────── -->
     <section class="story-sec" aria-labelledby="story-h2">
       <div class="story-wrap">
@@ -1338,7 +1287,7 @@
             <div class="footprint-num">03</div>
             <div class="footprint-location">Vietnam</div>
             <div class="footprint-role">Manufacturing facilities</div>
-            <div class="footprint-detail">Binh Thuan garment and fabric operations.</div>
+            <div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/nhabe-corporation.png" alt="NBC Nhabe Corporation"><img class="footprint-logo" src="../images/group/subsidiaries/dong-du.png" alt="Dong Du"></div>
           </div>
 
           <div class="footprint-card footprint-card--malaysia rv-g" style="--d:.2s">
@@ -1374,7 +1323,7 @@
 
         <div class="leadership-head rv-g">
           <div class="leadership-kicker">Leadership</div>
-          <h2 class="leadership-h2" id="leadership-h2">The people behind<br>the decisions.</h2>
+          <h2 class="leadership-h2" id="leadership-h2">The people behind <br>the decisions.</h2>
           <p class="leadership-intro">Eight directors. One standard of care, accountability and long-term judgment.</p>
         </div>
         <div class="leaders-meta rv-g" style="--d:.08s"><span class="leaders-filter">Leadership Team</span><span class="leaders-count">8 profiles</span></div>
@@ -1414,7 +1363,7 @@
 
         <div class="values-kicker rv-g">Our Values</div>
         <p class="values-intro rv-g" id="values-h2" style="--d:.1s">
-          Our values spell our name.
+          People first. A sustainable legacy.
         </p>
 
         <div class="values-grid" role="list">
@@ -1445,31 +1394,6 @@
           Mission &mdash; Invest for a Better World.<br>
         </div>
 
-      </div>
-    </section>
-
-    <!-- ── SECTION 9: CTA BRIDGE ──────────────────────────────────────────── -->
-    <section class="group-cta-sec" aria-label="Explore more of PCCS">
-      <div class="group-cta-wrap">
-        <div class="group-cta-inner">
-
-          <div class="rv-g">
-            <h2 class="group-cta-h2">
-              Engineering that reaches<br>further than cloth.
-            </h2>
-            <p class="group-cta-sub">
-              Explore the work, the numbers, and the opportunity behind PCCS.
-            </p>
-          </div>
-
-          <div class="group-cta-pills rv-g" style="--d:.12s">
-            <a class="pill-btn" href="engineering.html">The Engineering <span>&rarr;</span></a>
-            <a class="pill-btn" href="sustainability.html">Sustainability <span>&rarr;</span></a>
-            <a class="pill-btn" href="investors.html">Investors <span>&rarr;</span></a>
-            <a class="pill-btn" href="careers.html">Careers <span>&rarr;</span></a>
-          </div>
-
-        </div>
       </div>
     </section>
 
@@ -1582,7 +1506,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
   <script src="../admin/supabase-config.js"></script>
-  <script src="../assets/js/group-content.js?v=6"></script>
+  <script src="../assets/js/group-content.js?v=7"></script>
   <script src="../assets/js/leadership-profiles.js?v=20261126-1"></script>
   <script src="../assets/js/leadership-copy.js"></script>
 </body>

@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://startfromx.github.io/pccs-proposal1/pages/group-cn.html">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006450'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -524,16 +524,10 @@
       letter-spacing: -.048em;
       color: var(--ink);
     }
-    .story-sub {
-      margin-top: 16px;
-      font-size: clamp(14px, 1.1cqw, 18px);
-      font-weight: 300;
-      color: var(--muted);
-      letter-spacing: -.01em;
-    }
     /* Timeline table */
     .timeline {
-      width: 100%;
+      width: min(100%, 1120px);
+      margin: 0 auto;
       border-collapse: collapse;
     }
     .timeline thead tr { border-bottom: 2px solid var(--ink); }
@@ -577,21 +571,6 @@
     }
     .timeline tbody tr.tl-today td:first-child { color: var(--ink); font-weight: 700; }
     .timeline tbody tr.tl-today td { background: #eeeee9; }
-
-    /* Desktop timeline: use the available width without repeating the header. */
-    @media (min-width: 761px) {
-      .timeline { display: block; }
-      .timeline thead, .timeline thead tr { display: grid; width: 100%; grid-template-columns: 110px minmax(0, 1fr); }
-      .timeline thead th { min-width: 0; white-space: nowrap; }
-      .timeline thead th:first-child { width: auto; }
-      .timeline thead th:last-child { grid-column: 2; }
-      .timeline tbody { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 72px); }
-      .timeline tbody tr { display: grid; grid-template-columns: 110px minmax(0, 1fr); min-width: 0; }
-      .timeline tbody tr:nth-child(odd) { grid-column: 1; }
-      .timeline tbody tr:nth-child(even) { grid-column: 2; }
-      .timeline tbody tr:last-child { border-bottom: 1px solid var(--line); }
-      .timeline tbody tr.tl-today { border-bottom: 2px solid var(--ink); }
-    }
 
     /* ─────────────────────────────────────────────────────────────────────────
        SECTION 6 — GLOBAL FOOTPRINT
@@ -666,11 +645,6 @@
       letter-spacing: -.028em;
       color: var(--ink);
       line-height: 1.1;
-    }
-    .footprint-cn {
-      font-size: clamp(12px, .9cqw, 16px);
-      color: var(--muted);
-      font-weight: 300;
     }
     .footprint-role {
       margin-top: 6px;
@@ -1104,25 +1078,25 @@
       <div class="hero-content">
         <div class="eyebrow grp-hero-eyebrow">PCCS 集团</div>
         <h1 class="grp-hero-h1">
-          <span class="line">一套体系。</span>
-          <span class="line g">创造无限未来。</span>
+          <span class="line">一套体系</span>
+          <span class="line g">创造无限未来</span>
         </h1>
       </div>
 
       <!-- Floating glass card -->
       <div class="grp-hero-card hero-tile" aria-hidden="true">
-        <div class="grp-hero-card-label">集团 &nbsp;·&nbsp; 关于集团</div>
+        <div class="grp-hero-card-label">关于集团</div>
         <div class="grp-hero-card-quote">
-          以工程为本，深耕五十年，突破布料边界。
+          以工程为核，深耕五十年，不止于成衣制造。
         </div>
         <div class="grp-hero-card-cn">
-          以工程为本，深耕五十年，突破布料边界。
+          从人们的日常穿着，到医疗健康与融资服务，我们的一体化平台正跨越多个行业，服务全球客户
         </div>
       </div>
     </div>
 
     <div class="grp-hero-foot" aria-hidden="true">
-      <span>PCCS 集团有限公司 &nbsp;·&nbsp; 成立于 1973 &nbsp;·&nbsp; 大马交易所 6068</span>
+      <span>PCCS 集团有限公司 &nbsp;·&nbsp; 成立于 1973 年 &nbsp;·&nbsp; 马来西亚交易所 股票代码 6068</span>
       <span>热忱 &nbsp;·&nbsp; 关怀 &nbsp;·&nbsp; 担当 &nbsp;·&nbsp; 永续</span>
     </div>
   </div>
@@ -1138,28 +1112,22 @@
           <div class="rv-g">
             <div class="manifesto-kicker">企业宣言</div>
             <h2 class="manifesto-h2" id="manifesto-h2">
-              有些公司<br>追逐未来。<br>我们用工程创造未来。
+              有些企业追逐未来，<br>而我们，<br>用工程造就未来。
             </h2>
           </div>
           <div class="rv-g" style="--d:.1s">
             <div class="manifesto-body">
               <p>
-                别人看到一件衣服、一台设备、一门生意——我们看到的是一道需要精准解决的问题。
+                别人看到一件衣服、一台设备、一门生意——而在我们眼中，那是需要被精准破解的工程课题。
               </p>
               <p>
-                不是时尚，不是运气，是工程。经得起衡量、验证与时间考验。
-                如今，它已超越布料——走进健康、走进人们的生活，也走向未来五十年的需要。
+                不是时尚，不是运气——靠的是工程。严谨度量、实力验证、历久弥坚。如今，我们的业务早已跨越传统服装制造的边界——延伸至医疗健康，融入人们的生活，去满足未来五十年的新需求。
               </p>
               <p>
-                一套体系，创造无限未来。
-              </p>
-              <p class="manifesto-body-cn">
-                别人看到一件衣服、一台设备、一门生意——我们看到的是一道要解好的题，得解得漂亮。
-                不是时尚，不是运气——是工程。量过、证过、经得起时间。如今它已不止是布——
-                走进健康，走进人们怎么生活，走进接下来的五十年。
+                一套准则，无限未来。
               </p>
             </div>
-            <div class="manifesto-sign">PCCS。以工程，创造可能。</div>
+            <div class="manifesto-sign">以工程，创造可能。</div>
           </div>
         </div>
 
@@ -1171,7 +1139,7 @@
             <div class="manifesto-img-overlay" aria-hidden="true"></div>
             <div class="manifesto-img-caption" aria-hidden="true">
               <div class="manifesto-img-caption-q">
-                “世界顶尖品牌不会把这样的责任交给任何人。五十年来，他们一直选择我们。”
+                世界顶尖品牌不会把重任随便交给别人。五十年来，他们始终托付于我们。
               </div>
               <div class="manifesto-img-caption-cn">
                 五十年来，世界顶尖品牌选择了我们。
@@ -1188,27 +1156,27 @@
       <div class="onesys-wrap">
 
         <div class="onesys-header">
-          <div class="onesys-kicker rv-g">一套体系</div>
+          <div class="onesys-kicker rv-g">集团业务</div>
           <h2 class="onesys-h2 rv-g" id="onesys-h2" style="--d:.1s">
-            以工程<br><em>创造未来。</em>
+            以工程<br><em>创造未来</em>
           </h2>
         </div>
 
         <div class="onesys-grid" role="list">
 
           <!-- Card 1: Engineering Apparel — primary, 2× wide with image -->
-          <a href="../index-cn.html" class="onesys-card onesys-card--primary rv-g" style="--d:.08s" role="listitem" aria-label="工程服装——探索本站">
+          <a href="engineering-cn.html" class="onesys-card onesys-card--primary rv-g" style="--d:.08s" role="listitem" aria-label="制造工程——查看核心业务">
             <div class="onesys-card-img">
-              <img src="../images/engineering/engineering-hero-soccer.webp" alt="工程服装——专业运动服装">
+              <img src="../images/engineering/engineering-hero-soccer.webp" alt="制造工程——专业运动服装">
               <div class="onesys-card-img-overlay" aria-hidden="true"></div>
             </div>
             <div class="onesys-card-body">
-              <div class="onesys-card-tag onesys-card-tag--this">本站</div>
-              <h3>工程服装</h3>
-              <p>从纤维到标识的专业运动服装。覆盖面料、开发、标识、质量与交付，为世界领先的运动及生活方式品牌完成完整链条。</p>
-              <div class="onesys-card-cn">每一件，皆以工程铸就 —— 从纤维到标识，一手包办。</div>
+              <div class="onesys-card-tag onesys-card-tag--this">服装业务</div>
+              <h3>制造工程</h3>
+              <p>从纤维到特殊工艺的专业运动服装。覆盖面料、开发、特殊工艺、质量与交付，为世界领先的运动及生活方式品牌完成完整链条。</p>
+              <div class="onesys-card-cn">每一件，皆以工程铸就——从开发到交付，一站式服务。</div>
               <div class="onesys-card-link">
-                探索本站 <span class="ar" aria-hidden="true">↗</span>
+                查看核心业务 <span class="ar" aria-hidden="true">↗</span>
               </div>
             </div>
           </a>
@@ -1221,11 +1189,11 @@
             </div>
             <div class="onesys-card-body">
               <div class="onesys-card-tag onesys-card-tag--ext">集团业务</div>
-              <h3>工程医疗</h3>
-              <p>La Prima——以我们一贯严谨的标准打造精准医疗设备。全新的领域，同样的专业双手。</p>
-              <div class="onesys-card-cn">以专业，护生命 —— La Prima 医疗。</div>
-              <a class="onesys-card-link" href="https://www.laprimamedical.com/" target="_blank" rel="noopener" aria-label="访问 La Prima Medical">
-                访问 La Prima 医疗 <span class="ar" aria-hidden="true">↗</span>
+              <h3>医疗器械</h3>
+              <p>La Prima——以我们一贯严谨的标准打造精密医疗设备。全新的领域，同样的专业匠心。</p>
+              <div class="onesys-card-cn">以专业，护生命</div>
+              <a class="onesys-card-link" href="https://www.laprimamedical.com/" target="_blank" rel="noopener" aria-label="访问医疗业务">
+                访问医疗业务 <span class="ar" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -1238,46 +1206,16 @@
             </div>
             <div class="onesys-card-body">
               <div class="onesys-card-tag onesys-card-tag--ext">集团业务</div>
-              <h3>融资——EZFY</h3>
-              <p>更简单地获取汽车、个人及医疗设备融资，并获得保险支持。</p>
-              <div class="onesys-card-cn">更简单地获取汽车、个人及医疗设备融资，并提供保险支持。</div>
-              <a class="onesys-card-link" href="https://ezfygroup.com/" target="_blank" rel="noopener" aria-label="访问 EZFY">
-                访问 EZFY <span class="ar" aria-hidden="true">↗</span>
+              <h3>金融服务</h3>
+              <p>EZFY——为您提供便捷的汽车、个人消费及医疗设备融资方案，并配套完善的保险支持。</p>
+              <div class="onesys-card-cn">以金融，促活力。</div>
+              <a class="onesys-card-link" href="https://ezfygroup.com/" target="_blank" rel="noopener" aria-label="访问金融业务">
+                访问金融业务 <span class="ar" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
 
         </div>
-      </div>
-    </section>
-
-    <!-- ── SECTION 4: PROOF NUMBERS ──────────────────────────────────────── -->
-    <section class="proof-strip" aria-label="工程成果——数据见证">
-      <div class="proof-wrap">
-
-        <div class="proof-statement rv-g">
-          五十年。<br><em>日日精进。</em>
-        </div>
-
-        <div class="proof-nums" role="list">
-          <div class="proof-num rv-g" style="--d:.06s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="50">50</span><span class="plus">+</span></div>
-            <div class="proof-num-l">专利</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.12s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="100">100</span><span class="plus">+</span></div>
-            <div class="proof-num-l">研发人员</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.18s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="1800">1,800</span></div>
-            <div class="proof-num-l">每年款式</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.24s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="67000">67,000</span></div>
-            <div class="proof-num-l">每年样品</div>
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -1290,7 +1228,6 @@
           <h2 class="story-h2" id="story-h2">
             从三台缝纫机<br>走向世界的球场。
           </h2>
-          <p class="story-sub">从三台缝纫机，到世界的球场。</p>
         </div>
 
         <table class="timeline rv-g" style="--d:.1s">
@@ -1368,7 +1305,6 @@
           <div class="footprint-card footprint-card--china rv-g" style="--d:.05s">
             <div class="footprint-num">01</div>
             <div class="footprint-location">中国</div>
-            <div class="footprint-cn">中国</div>
             <div class="footprint-unit"><div class="footprint-unit-label">Suzhou · 制造</div><div class="footprint-logos"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-suzhou-2048.webp" alt="SGL PCCS Garments Suzhou"></div></div>
             <div class="footprint-unit"><div class="footprint-unit-label">Shandong · 制造</div><div class="footprint-logos"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-shandong-2048.webp" alt="SGL PCCS Garments Shandong"></div></div>
             <div class="footprint-unit"><div class="footprint-unit-label">Shanghai · 设计与开发</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/thirty-three-2048.webp" alt="Thirty Three"></div></div>
@@ -1377,23 +1313,20 @@
           <div class="footprint-card footprint-card--cambodia rv-g" style="--d:.1s">
             <div class="footprint-num">02</div>
             <div class="footprint-location">柬埔寨</div>
-            <div class="footprint-cn">柬埔寨</div>
             <div class="footprint-unit"><div class="footprint-unit-label">制造</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/whd-2048.webp" alt="WHD"><img class="footprint-logo" src="../images/group/subsidiaries/thirty-three-2048.webp" alt="Thirty Three"></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">装饰加工</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/bs-2048.webp" alt="BS"><img class="footprint-logo" src="../images/group/subsidiaries/pg-perfect-seamless-2048.webp" alt="PG Perfect Seamless"></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">特殊工艺</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/bs-2048.webp" alt="BS"><img class="footprint-logo" src="../images/group/subsidiaries/pg-perfect-seamless-2048.webp" alt="PG Perfect Seamless"></div></div>
           </div>
 
           <div class="footprint-card footprint-card--vietnam rv-g" style="--d:.15s">
             <div class="footprint-num">03</div>
             <div class="footprint-location">越南</div>
-            <div class="footprint-cn">越南</div>
             <div class="footprint-role">制造设施</div>
-            <div class="footprint-detail">平顺服装及面料业务。</div>
+            <div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/nhabe-corporation.png" alt="NBC Nhabe Corporation"><img class="footprint-logo" src="../images/group/subsidiaries/dong-du.png" alt="Dong Du"></div>
           </div>
 
           <div class="footprint-card footprint-card--malaysia rv-g" style="--d:.2s">
             <div class="footprint-num">04</div>
             <div class="footprint-location">马来西亚</div>
-            <div class="footprint-cn">马来西亚</div>
             <div class="footprint-unit"><div class="footprint-unit-label">总部与企业办公室 · 市场</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/pccs-logo-color-2048.webp" alt="PCCS"></div></div>
             <div class="footprint-unit"><div class="footprint-unit-label">医疗设备</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div></div>
             <div class="footprint-unit"><div class="footprint-unit-label">融资与保险</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/ezfy-2048.webp" alt="Ezfy"></div></div>
@@ -1402,17 +1335,14 @@
           <div class="footprint-card footprint-card--hongkong rv-g" style="--d:.25s">
             <div class="footprint-num">05</div>
             <div class="footprint-location">香港</div>
-            <div class="footprint-cn">香港</div>
             <div class="footprint-role">金融枢纽</div>
-            <div class="footprint-detail">金融枢纽</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/hk-2048.webp" alt="HK"></div>
+            <div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/hk-2048.webp" alt="HK"></div>
           </div>
 
           <div class="footprint-card footprint-card--singapore rv-g" style="--d:.3s">
             <div class="footprint-num">06</div>
             <div class="footprint-location">新加坡</div>
-            <div class="footprint-cn">新加坡</div>
             <div class="footprint-role">医疗设备</div>
-            <div class="footprint-detail">医疗 —— La Prima Medicare</div>
             <div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div>
           </div>
 
@@ -1427,8 +1357,8 @@
 
         <div class="leadership-head rv-g">
           <div class="leadership-kicker">领导层</div>
-          <h2 class="leadership-h2" id="leadership-h2">守住标准的人。</h2>
-          <p class="leadership-intro">PCCS 的董事会，守住每一个决定背后的标准。</p>
+          <h2 class="leadership-h2" id="leadership-h2">多元视角，稳健治理。</h2>
+          <p class="leadership-intro">董事会汇聚执行、非执行及独立董事，以专业判断与独立监督推动集团长期发展。</p>
         </div>
         <div class="leaders-meta rv-g" style="--d:.08s"><span class="leaders-filter">领导团队</span><span class="leaders-count">8 位成员</span></div>
         <div class="leaders-grid rv-g" style="--d:.1s" role="list">
@@ -1467,7 +1397,7 @@
 
         <div class="values-kicker rv-g">我们的价值观</div>
         <p class="values-intro rv-g" id="values-h2" style="--d:.1s">
-          我们的价值观，拼出我们的名字。
+          以人为本，传承永续
         </p>
 
         <div class="values-grid" role="list">
@@ -1498,31 +1428,6 @@
           使命 —— 为更美好的世界而投资。
         </div>
 
-      </div>
-    </section>
-
-    <!-- ── SECTION 9: CTA BRIDGE ──────────────────────────────────────────── -->
-    <section class="group-cta-sec" aria-label="探索更多 PCCS 内容">
-      <div class="group-cta-wrap">
-        <div class="group-cta-inner">
-
-          <div class="rv-g">
-            <h2 class="group-cta-h2">
-              以工程为本，<br>超越布料边界。
-            </h2>
-            <p class="group-cta-sub">
-              探索 PCCS 背后的业务、数据与机遇。
-            </p>
-          </div>
-
-          <div class="group-cta-pills rv-g" style="--d:.12s">
-            <a class="pill-btn" href="engineering-cn.html">工程业务 <span>&rarr;</span></a>
-            <a class="pill-btn" href="sustainability-cn.html">可持续发展 <span>&rarr;</span></a>
-            <a class="pill-btn" href="investors-cn.html">投资者关系 <span>&rarr;</span></a>
-            <a class="pill-btn" href="careers-cn.html">人才招聘 <span>&rarr;</span></a>
-          </div>
-
-        </div>
       </div>
     </section>
 
@@ -1621,6 +1526,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
   <script src="../admin/supabase-config.js"></script>
-  <script src="../assets/js/group-content.js?v=6"></script>
+  <script src="../assets/js/group-content.js?v=7"></script>
 </body>
 </html>

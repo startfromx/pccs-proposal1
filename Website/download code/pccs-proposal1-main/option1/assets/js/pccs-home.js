@@ -168,15 +168,6 @@
     document.body.insertAdjacentHTML('beforeend', footer);
   })();
 
-  /* ============ FAVICON ============ */
-  (function(){
-    var icon = document.querySelector('link[rel="icon"]') || document.createElement('link');
-    icon.rel = 'icon';
-    icon.type = 'image/svg+xml';
-    icon.href = new URL('../../images/PCCS_logo.svg', document.currentScript.src).href;
-    if (!icon.parentNode) document.head.appendChild(icon);
-  })();
-
   /* ============ i18n ============ */
   const DEFAULT_LANG = 'en';
 
@@ -477,7 +468,7 @@
         html('.footprint-kicker', 'Global Footprint');
         html('.leadership-kicker', 'Leadership');
         html('.values-kicker', 'Our Values');
-        html('.values-intro', 'Our values spell our name.');
+        html('.values-intro', 'People first. A sustainable legacy.');
         textAll('.values-name', ['Passion','Care','Commitment','Sustainability']);
         textAll('.values-desc', ['We solve what others just supply.','We leave nothing to chance.','We hold the standard, order after order.','We build without costing tomorrow.']);
       }
@@ -545,32 +536,29 @@
     if (document.body.classList.contains('page-document') && document.querySelector('.grp-hero')) {
       document.title = 'PCCS 集团 · PCCS Group';
       html('.grp-hero-eyebrow', 'PCCS 集团');
-      html('.grp-hero-h1', '<span class="line"><span class="line-inner">一套体系。</span></span><span class="line"><span class="line-inner"><em>创造无限未来。</em></span></span>');
+      html('.grp-hero-h1', '<span class="line"><span class="line-inner">一套体系</span></span><span class="line"><span class="line-inner"><em>创造无限未来</em></span></span>');
       html('.grp-hero-card-label', '关于集团');
-      html('.grp-hero-foot', '<span>PCCS 集团 · 创立于 1973 年 · Bursa 6068</span><span>热忱 · 关怀 · 担当 · 永续</span>');
+      html('.grp-hero-foot', '<span>PCCS 集团有限公司 · 成立于 1973 年 · 马来西亚交易所 股票代码 6068</span><span>热忱 · 关怀 · 担当 · 永续</span>');
       html('.manifesto-kicker', '企业宣言');
-      html('.manifesto-h2', '有些企业追逐未来。<br>我们，工程化创造未来。');
-      html('.onesys-kicker', '一套体系');
-      html('.onesys-h2', '以工程，<br><em>创造可能。</em>');
-      html('.proof-statement', '五十年。<br><em>日日精进。</em>');
+      html('.manifesto-h2', '有些企业追逐未来，<br>而我们，<br>用工程造就未来。');
+      html('.onesys-kicker', '集团业务');
+      html('.onesys-h2', '以工程<br><em>创造未来</em>');
       html('.story-kicker', '我们的故事');
       html('.story-h2', '从三台缝纫机，<br>走到世界的球场。');
       html('.footprint-kicker', '全球布局');
       html('.footprint-h2', '业务遍布<br>六个地区。');
       html('.leadership-kicker', '领导层');
-      html('.leadership-h2', '懂制造的人掌舵。');
+      html('.leadership-h2', '多元视角，稳健治理。');
+      html('.leadership-intro', '董事会汇聚执行、非执行及独立董事，以专业判断与独立监督推动集团长期发展。');
       html('.values-kicker', '我们的价值观');
-      html('.values-intro', '我们的价值观，拼出我们的名字。');
+      html('.values-intro', '以人为本，传承永续');
       html('.group-cta-h2', '工程能力，<br>远不止于布料。');
       html('.group-cta-sub', '探索 PCCS 背后的业务、数据与机会。');
       textAll('.values-name', ['热忱','关怀','担当','永续']);
       textAll('.values-desc', ['我们解决问题，而非仅仅供货。','我们不留任何侥幸。','一单接一单，守住标准。','建设，但不花掉明天。']);
       html('.values-vision', '愿景 —— 一家让每位利益相关者都安心的永续企业集团。<br>使命 —— 为更美好的世界而投资。');
-      textAll('.onesys-card h3', ['工程服装','工程医疗','金融 —— EZFY','酒店 · 餐饮']);
-      textAll('.proof-num-l', ['项专利','名研发人员','每年款数','每年样品']);
+      textAll('.onesys-card h3', ['制造工程','医疗器械','金融服务','酒店 · 餐饮']);
       textAll('.timeline th', ['年份','里程碑','里程碑']);
-      textAll('.footprint-role', ['制造 · 设计','制造 · 装饰工艺','制造 · 面料厂','总部 · 市场 · 医疗 · 金融','金融枢纽','医疗 —— La Prima Medicare']);
-      textAll('.footprint-detail', ['苏州 · 山东 · 江苏东周 · 上海设计研发中心','Wan He Da · Dong Du · Thirty Three','平顺服装 · 面料厂扩建中','总部 · 市场 · 医疗 · 金融；峇株巴辖，柔佛','金融枢纽','医疗 —— La Prima Medicare']);
       document.querySelectorAll('.group-cta-pills .pill-btn').forEach(function(el, i) {
         var labels = ['工程能力','我们的作品','永续未来','投资者关系','加入我们'];
         if (labels[i]) el.innerHTML = labels[i] + ' <span>→</span>';

@@ -4,6 +4,16 @@
   const client = window.PCCS_SUPABASE_CLIENT || (window.PCCS_SUPABASE_CLIENT = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY));
   const language = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
   const hasStory = Boolean(document.querySelector('.story-sec'));
+  function renderLeadershipHeadline(element, headline) {
+    const text = String(headline || '').trim();
+    const sentenceBreak = language === 'en' ? text.indexOf('. ') : -1;
+    if (sentenceBreak < 0) { element.textContent = text; return; }
+    element.replaceChildren(
+      document.createTextNode(text.slice(0, sentenceBreak + 1)),
+      document.createElement('br'),
+      document.createTextNode(text.slice(sentenceBreak + 2))
+    );
+  }
   Promise.all([
     client.from('pccs_group_story').select('*').eq('language', language).eq('published', true).maybeSingle(),
     client.from('pccs_group_leaders').select('*').eq('language', language).eq('published', true).order('sort_order')
@@ -32,7 +42,7 @@
       const leadershipHeadline = document.querySelector('.leadership-h2');
       const leadershipIntro = document.querySelector('.leadership-intro');
       if (story.leadership_kicker && leadershipKicker) leadershipKicker.textContent = story.leadership_kicker;
-      if (hasStory && story.leadership_headline && leadershipHeadline) leadershipHeadline.textContent = story.leadership_headline;
+      if (hasStory && story.leadership_headline && leadershipHeadline) renderLeadershipHeadline(leadershipHeadline, story.leadership_headline);
       if (story.leadership_intro && leadershipIntro) leadershipIntro.textContent = story.leadership_intro;
     }
     const leaders = (leadersResult.data || []).filter((leader) => {

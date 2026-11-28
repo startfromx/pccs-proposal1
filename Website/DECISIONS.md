@@ -69,7 +69,7 @@ This file records approved website decisions that must carry across AI sessions.
 - Board/Management classification is language-independent and synchronizes the matching English and Chinese profile records on save.
 - The CMS presents Leadership as one combined bilingual profile list: name, photograph and classification are maintained once; English and Chinese role/biography fields are edited together. Language tabs remain for genuinely language-specific Group story content only.
 - Remove document-library file counts. Keep categories and show documents by latest year first.
-- Correct the displayed titles for Annual Report 2016, Annual Report 2017 and Statement to Shareholders 2023 without changing the underlying PDF filenames.
+- CMS/Supabase English and Chinese document titles are the authoritative public labels. Do not silently rewrite known title typos in frontend JavaScript; correct the title fields in the CMS while leaving the underlying PDF URL or filename unchanged when required.
 - Chinese governance standards include explanatory Chinese annotations. Public contact copy addresses investors, media and analysts without publishing unconfirmed contact details.
 
 ## Open items

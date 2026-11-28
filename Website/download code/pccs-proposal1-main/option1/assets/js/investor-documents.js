@@ -194,10 +194,7 @@
   var descriptions = isZh ? { annual: '年度报告、声明、管治报告及股东大会相关文件。', quarterly: '按报告期间整理的季度财务报告。', governance: '政策、章程及委员会职权范围。', agm: '股东大会会议记录、摘要及股东问询回复。' } : { annual: 'Annual reports, statements, governance reports and supporting AGM documents.', quarterly: 'Quarterly financial reports arranged by reporting period.', governance: 'Policies, charters and committee terms of reference.', agm: 'AGM minutes, summaries and responses to shareholder queries.' };
   function escapeHtml(value) { return value.replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function titleOf(file) {
-    return file.replace(/\.pdf$/i, '')
-      .replace(/^Annua Report 2017$/, 'Annual Report 2017')
-      .replace(/^Annua lReport 2016$/, 'Annual Report 2016')
-      .replace(/^Statement to shareholders 2023$/, 'Statement to Shareholders 2023');
+    return file.replace(/\.pdf$/i, '');
   }
   function yearOf(file) { var match = file.match(/(19|20)\d{2}/); return match ? match[0] : ''; }
   function groupFiles(type) {
