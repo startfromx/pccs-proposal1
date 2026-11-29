@@ -407,7 +407,7 @@
     'nums.stat4': '样品 / 年',
 
     'sus.eyebrow': '永续未来',
-    'sus.h2': '<span class="line">说到做到</span><span class="line g">数字为证</span>',
+    'sus.h2': '<span class="line">说到做到，</span><br><span class="line g">数字为证。</span>',
     'sus.body': '自 FY2018 起，按马来西亚交易所标准报告。本网站数据均取自已公布的可持续发展声明。',
     'sus.stat1': '吨 CO₂e 温室气体',
     'sus.stat2': '吉焦能源',
@@ -642,7 +642,7 @@
       html('.manifesto-kicker', '企业宣言');
       html('.manifesto-h2', '有些企业追逐未来，<br>而我们，<br>用工程造就未来。');
       html('.onesys-kicker', '集团业务');
-      html('.onesys-h2', '以工程，<br><em>创造未来</em>');
+      html('.onesys-h2', '以工程，<br><em>创造未来。</em>');
       html('.story-kicker', '我们的故事');
       html('.story-h2', '从三台缝纫机，<br>走到世界的球场。');
       html('.footprint-kicker', '全球布局');
@@ -651,7 +651,7 @@
       html('.leadership-h2', '多元视角，稳健治理。');
       html('.leadership-intro', '董事会汇聚执行、非执行及独立董事，以专业判断与独立监督推动集团长期发展。');
       html('.values-kicker', '我们的价值观');
-      html('.values-intro', '以人为本，传承永续');
+      html('.values-intro', '以人为本，传承永续。');
       html('.group-cta-h2', '工程能力，<br>远不止于布料。');
       html('.group-cta-sub', '探索 PCCS 背后的业务、数据与机会。');
       textAll('.values-name', ['热忱','关怀','担当','永续']);
@@ -672,7 +672,7 @@
       html('.inv-hero-sub', '成工业为全球顶尖品牌制造专业运动服饰，并不断向价值链上游延伸：涵盖研发、特殊工艺与面料协同开发。');
       if (document.querySelector('.inv-hero-sub')) document.querySelector('.inv-hero-sub').style.fontSize = 'clamp(14px,1.15vw,19px)';
       html('.inv-kicker', '股权故事');
-      html('.inv-thesis-pull', '从成衣制造<br>走向<span class="accent">综合平台</span>');
+      html('.inv-thesis-pull', '从成衣制造<br>走向<span class="accent">综合平台。</span>');
       textAll('.inv-thesis-body > p:not(.zh-tag)', ['成工业集团起初是一家成衣代工企业。五十年来，我们持续向价值链上游延伸：从装饰工艺、产品开发，一路拓展至更专业的领域。价值链每完善一环，客户就少一道外包环节。','尽管市场仍常以传统成衣制造商来看待我们，但集团业务已实质性地转型为掌控设计研发、特殊工艺的综合平台。我们相信，随着核心价值链的不断完善，集团的长期内在价值将得到市场的进一步认可。']);
       html('.inv-contact-intro', '投资者关系垂询：<br><span class="accent">面向投资者、媒体与分析师。</span>');
     }
