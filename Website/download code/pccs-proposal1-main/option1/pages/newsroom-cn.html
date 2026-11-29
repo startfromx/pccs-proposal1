@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/pccs.css"><link rel="stylesheet" href="../assets/css/pccs-pages.css"><link rel="stylesheet" href="../assets/css/newsroom.css?v=15">
+  <link rel="stylesheet" href="../assets/css/pccs.css"><link rel="stylesheet" href="../assets/css/pccs-pages.css"><link rel="stylesheet" href="../assets/css/newsroom.css?v=16">
 </head>
 <body class="page-document newsroom-page">
   <main class="newsroom-main">
@@ -20,14 +20,15 @@
       <div class="newsroom-filter-row">
         <button class="newsroom-filter is-active" type="button" data-newsroom-category="all">全部</button>
         <button class="newsroom-filter" type="button" data-newsroom-category="company">集团动态</button>
-        <button class="newsroom-filter" type="button" data-newsroom-category="people">人物</button>
-        <button class="newsroom-filter" type="button" data-newsroom-category="community">公益与社会责任</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="people">人物故事</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="community">公益与可持续发展</button>
         <button class="newsroom-filter" type="button" data-newsroom-category="training">安全与培训</button>
-        <button class="newsroom-filter" type="button" data-newsroom-category="letters">公开信</button>
+        <button class="newsroom-filter" type="button" data-newsroom-category="letters">公开信与报告</button>
         <button class="newsroom-filter" type="button" data-newsroom-category="notice">特别公告</button>
       </div>
       <div class="newsroom-search-row">
         <label class="newsroom-search-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg><input type="search" placeholder="搜索文章" aria-label="搜索文章" data-newsroom-search></label>
+        <select aria-label="按国家筛选" data-newsroom-country><option value="all">全部国家</option><option value="GROUP">全集团</option></select>
         <select aria-label="按年份筛选" data-newsroom-year><option value="all">全部年份</option></select>
         <div class="newsroom-view-switch" aria-label="列表显示方式">
           <button class="is-active" type="button" data-newsroom-view="list" aria-label="列表视图" title="列表视图" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h2M8 5h9M3 10h2M8 10h9M3 15h2M8 15h9"/></svg></button>
@@ -39,6 +40,6 @@
     <p class="newsroom-empty" data-newsroom-empty hidden>暂时没有已发布的文章。</p>
     <button class="newsroom-more" type="button" data-newsroom-more hidden>加载更多</button>
   </main>
-  <script src="../assets/js/pccs-home.js?v=20261128-1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="../admin/supabase-config.js"></script><script src="../assets/js/newsroom.js?v=5"></script>
+  <script src="../assets/js/pccs-home.js?v=20261128-1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="../admin/supabase-config.js"></script><script src="../assets/js/newsroom.js?v=9"></script>
 </body>
 </html>

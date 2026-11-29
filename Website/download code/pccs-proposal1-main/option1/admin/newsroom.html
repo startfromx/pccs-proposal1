@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>PCCS Content Admin — Newsroom</title><link rel="stylesheet" href="admin.css?v=16"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>PCCS Content Admin — Newsroom</title><link rel="stylesheet" href="admin.css?v=24"></head>
 <body>
   <section id="auth-screen" class="auth-screen"><div class="auth-card"><p class="eyebrow">PCCS CONTENT ADMIN</p><h1>Sign in to edit content.</h1><p>Use the email and password created in Supabase Authentication.</p><form id="login-form"><label class="auth-field">Email<input id="login-email" type="email" autocomplete="email" required></label><label class="auth-field">Password<input id="login-password" type="password" autocomplete="current-password" required></label><button class="button button-primary" type="submit">Sign in</button></form><p id="login-status" class="status"></p></div></section>
   <div id="admin-app" class="admin-app" hidden>
@@ -9,38 +9,80 @@
       <header class="admin-header"><div><p class="eyebrow">NEWSROOM</p><h1>Stories and updates.</h1><p class="intro">Create, translate, preview and publish PCCS articles.</p></div><a class="view-site" href="../pages/newsroom.html?demo=1" target="_blank">View design preview ↗</a></header>
       <section id="newsroom-list-view">
         <section class="toolbar"><div class="shared-record-note">Articles remain drafts until you publish them.</div><div class="actions"><button class="button button-secondary" id="reload-button" type="button">Reload</button><button class="button button-primary" id="new-article-button" type="button">+ New article</button></div></section>
+        <details class="editor newsroom-archive-import">
+          <summary>Import previous Word archive</summary>
+          <div class="newsroom-archive-import-body">
+            <div><strong>Create reviewable Chinese drafts in bulk</strong><p>Choose the Previous Postings Reference folder. Dates, categories and countries are inferred; existing filenames and the skilled-mechanic vacancy are skipped. Nothing is published automatically.</p></div>
+            <label class="newsroom-archive-picker"><input id="archive-docx-folder" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" webkitdirectory directory multiple><span>Choose archive folder</span></label>
+            <button class="button button-primary" id="archive-docx-import" type="button" disabled>Import drafts</button>
+            <div id="archive-docx-progress" class="newsroom-archive-progress" hidden></div>
+          </div>
+        </details>
         <section class="editor"><div class="newsroom-admin-tools"><input id="article-search" type="search" placeholder="Search titles"><select id="article-status-filter"><option value="all">All statuses</option><option value="draft">Draft</option><option value="review">Review</option><option value="published">Published</option><option value="archived">Archived</option></select></div><div id="article-list" class="newsroom-admin-list"></div></section>
       </section>
       <section id="newsroom-editor-view" hidden>
-        <section class="toolbar"><button class="button button-secondary" id="back-button" type="button">← All articles</button><div class="actions"><button class="button button-secondary" id="preview-button" type="button">Preview</button><button class="button button-primary" id="save-article-button" type="button">Save article</button></div></section>
-        <div class="language-tabs" role="tablist"><button class="language-tab is-active" data-language="en" type="button">English</button><button class="language-tab" data-language="zh" type="button">中文</button></div>
-        <section class="editor newsroom-form" style="margin-top:18px">
-          <div class="editor-heading"><div><p class="eyebrow">ARTICLE EDITOR</p><h2 id="editor-heading">New article</h2></div></div>
-          <div class="newsroom-form-grid">
-            <label>Status<select id="article-status"><option value="draft">Draft</option><option value="review">Ready for review</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
-            <label>Category<select id="article-category"><option value="company">Company</option><option value="people">People</option><option value="community">Community</option><option value="training">Safety &amp; Training</option><option value="letters">Letters</option><option value="notice">Notice</option></select></label>
-            <label>Publication date<input id="article-date" type="datetime-local"></label>
-            <label>URL slug<input id="article-slug" placeholder="generated-from-english-title"></label>
-            <label class="newsroom-check"><input id="article-featured" type="checkbox"> Feature this article at the top of the Newsroom</label>
-          </div>
-          <div class="newsroom-cover-controls"><label>Cover image<input id="article-cover-file" type="file" accept="image/*"><input id="article-cover-url" type="url" placeholder="Uploaded image URL"></label><img id="article-cover-preview" class="newsroom-cover-preview" alt="Cover preview"></div>
-          <div class="newsroom-language-copy">
-            <label><span id="article-title-label">English title</span><input id="article-title"></label>
-            <label><span id="article-excerpt-label">English introduction</span><textarea id="article-excerpt" rows="3" maxlength="360"></textarea></label>
-            <label><span id="article-cover-alt-label">English cover-image description</span><input id="article-cover-alt"></label>
-            <div><p class="eyebrow" id="article-body-label">ENGLISH ARTICLE CONTENT</p><div class="newsroom-block-toolbar"><button class="button button-secondary" data-add-block="paragraph" type="button">+ Paragraph</button><button class="button button-secondary" data-add-block="heading" type="button">+ Heading</button><button class="button button-secondary" data-add-block="image" type="button">+ Image</button><button class="button button-secondary" data-add-block="quote" type="button">+ Quote</button></div></div>
-            <div id="article-blocks" class="newsroom-blocks"></div>
-            <label>SEO title <input id="article-seo-title"></label>
-            <label>SEO description <textarea id="article-seo-description" rows="2"></textarea></label>
-          </div>
-          <label>Source filename <input id="article-source" placeholder="Original Word filename, for internal reference"></label>
-          <p class="newsroom-source-note">Source filenames are kept for traceability and are never shown publicly.</p>
-          <div class="newsroom-editor-actions"><div><button class="button button-secondary" id="archive-button" type="button">Archive article</button></div><div><button class="button button-secondary" id="preview-button-bottom" type="button">Preview</button><button class="button button-primary" id="save-article-button-bottom" type="button">Save article</button></div></div>
+        <section class="newsroom-editor-toolbar">
+          <button class="button button-secondary" id="back-button" type="button">← All articles</button>
+          <div class="language-tabs" role="tablist" aria-label="Article language"><button class="language-tab is-active" data-language="en" type="button">English</button><button class="language-tab" data-language="zh" type="button">中文</button></div>
+          <div class="actions"><button class="button button-secondary" id="preview-button" type="button">Preview article ↗</button><button class="button button-primary" id="save-article-button" type="button">Save article</button></div>
+        </section>
+        <section class="newsroom-visual-editor newsroom-form">
+          <main class="newsroom-article-canvas" aria-label="Visual article editor">
+            <div class="newsroom-canvas-note"><span>Article page</span><span>Click any section below to edit it</span></div>
+            <header class="newsroom-visual-head">
+              <div class="newsroom-visual-meta"><span data-editor-category>Company</span><span>·</span><time data-editor-date>Publication date</time></div>
+              <label class="newsroom-visual-field newsroom-title-field"><span id="article-title-label">English title</span><textarea id="article-title" rows="2" placeholder="Add the article title"></textarea></label>
+              <label class="newsroom-visual-field newsroom-intro-field"><span id="article-excerpt-label">English introduction</span><textarea id="article-excerpt" rows="3" maxlength="360" placeholder="Write a short introduction that appears below the title"></textarea></label>
+            </header>
+            <section class="newsroom-cover-editor">
+              <div class="newsroom-cover-stage" data-empty-label="Add a cover image">
+                <img id="article-cover-preview" class="newsroom-cover-preview" alt="Cover preview">
+                <label class="newsroom-image-change"><input id="article-cover-file" type="file" accept="image/*"><span>Choose cover image</span></label>
+              </div>
+              <div class="newsroom-cover-details">
+                <div class="newsroom-cover-guidance">
+                  <strong>Recommended cover image</strong>
+                  <span>Landscape 16:9 · at least 1600 × 900 px</span>
+                  <small>Keep important people, logos and text near the centre. Newsroom grid cards may crop the image to 4:3.</small>
+                  <span id="article-cover-dimensions" class="newsroom-cover-dimensions" hidden></span>
+                </div>
+                <label class="newsroom-cover-alt"><span id="article-cover-alt-label">English accessibility description (alt text)</span><input id="article-cover-alt" placeholder="Describe what is important in the image"><small id="article-cover-alt-help">This is not a visible caption. Screen readers use it to describe the image, and it appears if the image cannot load.</small></label>
+                <details class="newsroom-cover-url"><summary>Advanced: reuse a hosted image</summary><p>Normally leave this closed. Uploading a cover fills the URL automatically; use this only to reuse an image that is already online.</p><input id="article-cover-url" type="url" placeholder="https://…"></details>
+              </div>
+            </section>
+            <section class="newsroom-body-editor">
+              <div class="newsroom-body-heading"><div><p class="eyebrow" id="article-body-label">ENGLISH ARTICLE CONTENT</p><p>These blocks appear below the cover image in this order.</p></div></div>
+              <div id="article-blocks" class="newsroom-blocks"></div>
+              <div class="newsroom-block-toolbar" aria-label="Add article content"><span>Add next:</span><button class="button button-secondary" data-add-block="paragraph" type="button">¶ Paragraph</button><button class="button button-secondary" data-add-block="heading" type="button">H2 Heading</button><button class="button button-secondary" data-add-block="image" type="button">▧ Image</button><button class="button button-secondary" data-add-block="quote" type="button">“ Quote</button></div>
+            </section>
+          </main>
+          <aside class="newsroom-settings" aria-label="Article settings">
+            <section class="newsroom-settings-card newsroom-import-card">
+              <div class="newsroom-settings-heading"><div><p>Import Word draft</p><span>Extract text and embedded images locally. Nothing is saved or published automatically.</span></div><span class="newsroom-import-badge">DOCX</span></div>
+              <label class="newsroom-docx-picker"><input id="article-docx-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><span>Choose Word document</span></label>
+              <div id="article-docx-summary" class="newsroom-import-summary" hidden></div>
+              <button class="button button-secondary" id="article-docx-apply" type="button" disabled>Insert into English draft</button>
+              <p class="newsroom-source-note">Imported content is added after existing blocks in the selected language. Review everything before saving.</p>
+            </section>
+            <section class="newsroom-settings-card"><div class="newsroom-settings-heading"><div><p>Publishing</p><span>Controls when and where this article appears.</span></div><span class="newsroom-settings-status" data-editor-status>Draft</span></div>
+              <label>Status<select id="article-status"><option value="draft">Draft</option><option value="review">Ready for review</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
+              <label>Category<select id="article-category"><option value="company">Company News</option><option value="people">People</option><option value="community">Community &amp; Sustainability</option><option value="training">Safety &amp; Training</option><option value="letters">Letters &amp; Reports</option><option value="notice">Special Announcements</option></select></label>
+              <label>Country<select id="article-country"><option value="GROUP">Group-wide</option></select><small class="newsroom-field-help">Full country list — type the first letters to jump to a country.</small></label>
+              <label>Event date<input id="article-event-date" type="date"><small class="newsroom-field-help">When the activity happened. Shown publicly and used to order the Newsroom unless the article is Featured.</small></label>
+              <label>Publication date<input id="article-date" type="datetime-local"><small class="newsroom-field-help">When the article goes live. This controls publishing and scheduling.</small></label>
+              <label class="newsroom-check"><input id="article-featured" type="checkbox"><span><strong>Featured article</strong><small>Place it at the top of the Newsroom.</small></span></label>
+            </section>
+            <details class="newsroom-settings-card" open><summary>Page address</summary><label>URL slug<input id="article-slug" placeholder="generated-from-english-title"></label><p class="newsroom-source-note">The slug becomes the final part of the article URL.</p></details>
+            <details class="newsroom-settings-card"><summary>Search appearance</summary><label>SEO title<input id="article-seo-title" placeholder="Uses the article title when empty"></label><label>SEO description<textarea id="article-seo-description" rows="3" placeholder="Uses the introduction when empty"></textarea></label></details>
+            <details class="newsroom-settings-card"><summary>Source and traceability</summary><label>Source filename<input id="article-source" placeholder="Original Word filename"></label><p class="newsroom-source-note">For internal reference only; never shown publicly.</p></details>
+            <div class="newsroom-settings-actions"><button class="button button-secondary" id="archive-button" type="button">Archive article</button><button class="button button-secondary" id="preview-button-bottom" type="button">Preview ↗</button><button class="button button-primary" id="save-article-button-bottom" type="button">Save article</button><button class="button button-danger" id="delete-article-button" type="button" hidden>Delete permanently</button><p class="newsroom-delete-note">Archive keeps the article recoverable. Permanent deletion removes its listing but keeps uploaded images.</p></div>
+          </aside>
+          <h2 id="editor-heading" class="visually-hidden">New article</h2>
         </section>
       </section>
       <p id="status" class="status"></p>
     </main>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="supabase-config.js"></script><script src="sidebar-counts.js?v=4"></script><script src="newsroom.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="https://cdn.jsdelivr.net/npm/mammoth@1.10.0/mammoth.browser.min.js"></script><script src="supabase-config.js"></script><script src="sidebar-counts.js?v=4"></script><script src="newsroom.js?v=12"></script>
 </body>
 </html>
