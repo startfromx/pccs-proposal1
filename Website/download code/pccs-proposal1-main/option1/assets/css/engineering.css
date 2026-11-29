@@ -186,7 +186,6 @@
 
 /* ─── Stats band ─── */
 .eng-stats-band {
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 64px 0;
   margin-top: 72px;

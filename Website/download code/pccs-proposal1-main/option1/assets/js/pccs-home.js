@@ -401,10 +401,10 @@
 
     'nums.eyebrow': '工程能力预览',
     'nums.h2': '量过，证过，<br>经得起时间。',
-    'nums.stat1': '专利',
-    'nums.stat2': '研发人员',
-    'nums.stat3': '款 / 年',
-    'nums.stat4': '样品 / 年',
+    'nums.stat1': '项专利',
+    'nums.stat2': '名研发人员',
+    'nums.stat3': '每年开版（款）',
+    'nums.stat4': '每年样品（万件）',
 
     'sus.eyebrow': '永续未来',
     'sus.h2': '<span class="line">说到做到，</span><br><span class="line g">数字为证。</span>',
@@ -584,6 +584,12 @@
       document.querySelectorAll(sel).forEach(function(el, i) {
         if (values[i] !== undefined) el.innerHTML = values[i];
       });
+    }
+
+    var samplesNv = document.querySelector('.nums-grid:not(.sustainability-numbers) .nv[data-to="67000"]');
+    if (samplesNv) {
+      samplesNv.setAttribute('data-to', '6.7');
+      samplesNv.textContent = '6.7';
     }
 
     if (document.body.classList.contains('engineering-page')) {
@@ -833,10 +839,15 @@
       entries.forEach(e => {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        const el = e.target, to = +el.dataset.to, dur = 1500, t0 = performance.now();
+        const el = e.target, raw = el.dataset.to, to = +raw;
+        const decimals = (raw.split('.')[1] || '').length;
+        const dur = 1500, t0 = performance.now();
         (function tick(t){
           const p = Math.min((t - t0) / dur, 1);
-          el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * to).toLocaleString('en-US');
+          const val = (1 - Math.pow(1 - p, 3)) * to;
+          el.textContent = decimals
+            ? val.toFixed(decimals)
+            : Math.round(val).toLocaleString('en-US');
           if (p < 1) requestAnimationFrame(tick);
         })(t0);
       });

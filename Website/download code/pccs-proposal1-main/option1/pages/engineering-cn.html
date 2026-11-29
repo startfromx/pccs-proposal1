@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/pccs.css?v=20261129-7">
+<link rel="stylesheet" href="../assets/css/pccs.css?v=20261129-8">
 <link rel="stylesheet" href="../assets/css/pccs-pages.css">
-<link rel="stylesheet" href="../assets/css/engineering.css">
+<link rel="stylesheet" href="../assets/css/engineering.css?v=20261124-2">
 </head>
 <body class="page-document engineering-page">
 
@@ -152,33 +152,13 @@
         </div>
       </div>
 
-      <!-- Stats band -->
+      <!-- Stats band (shared .nums-grid component) -->
       <div class="eng-stats-band">
-        <div class="eng-stats-grid">
-          <div class="eng-stat rv" style="--d:.04s" aria-label="50+ 项专利">
-            <div class="eng-stat-n">50<sup>+</sup></div>
-            <div class="eng-stat-label">
-              项专利
-            </div>
-          </div>
-          <div class="eng-stat rv" style="--d:.10s" aria-label="100+ 名研发人员">
-            <div class="eng-stat-n">100<sup>+</sup></div>
-            <div class="eng-stat-label">
-              名研发人员
-            </div>
-          </div>
-          <div class="eng-stat rv" style="--d:.16s" aria-label="每年 1,800 款开版">
-            <div class="eng-stat-n">1,800</div>
-            <div class="eng-stat-label">
-              每年开版（款）
-            </div>
-          </div>
-          <div class="eng-stat rv" style="--d:.22s" aria-label="每年 6.7 万件样品">
-            <div class="eng-stat-n">6.7</div>
-            <div class="eng-stat-label">
-              每年样品（万件）
-            </div>
-          </div>
+        <div class="nums-grid">
+          <div class="num-cell"><div class="num-n"><span class="nv" data-to="50">50</span><span class="plus">+</span></div><div class="num-l" data-t="nums.stat1">patents</div></div>
+          <div class="num-cell"><div class="num-n"><span class="nv" data-to="100">100</span><span class="plus">+</span></div><div class="num-l" data-t="nums.stat2">R&amp;D staff</div></div>
+          <div class="num-cell"><div class="num-n"><span class="nv" data-to="1800">1,800</span></div><div class="num-l" data-t="nums.stat3">styles / yr</div></div>
+          <div class="num-cell"><div class="num-n"><span class="nv" data-to="6.7">6.7</span></div><div class="num-l" data-t="nums.stat4">samples / yr</div></div>
         </div>
       </div>
 
@@ -426,7 +406,7 @@
 <!-- ===== FOOTER ===== -->
 
 <!-- ===== SCRIPTS ===== -->
-<script src="../assets/js/pccs-home.js?v=20261129-12"></script>
+<script src="../assets/js/pccs-home.js?v=20261129-14"></script>
 <script src="../assets/js/engineering.js"></script>
 </body>
 </html>

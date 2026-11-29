@@ -588,7 +588,7 @@
   .num-n .plus{font-size:.5em;font-weight:400;vertical-align:middle;margin-left:.04em;letter-spacing:0;}
   .num-l{margin-top:22px;font-size:clamp(14px,1.4cqw,26px);line-height:1.5;letter-spacing:-.017em;color:var(--ink);max-width:13em;}
   .nums-sec{padding-top:60px;padding-bottom:60px;}
-  .nums-sec .sec-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:80px;padding-bottom:80px;}
+  .nums-sec .sec-wrap{border-bottom:1px solid var(--line);padding-top:80px;padding-bottom:80px;}
   [id]{scroll-margin-top:96px;}
 
   /* ---- SUSTAINABILITY (sec 7) ---- */
