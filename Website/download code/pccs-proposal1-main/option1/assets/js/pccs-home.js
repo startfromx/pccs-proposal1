@@ -180,8 +180,8 @@
           '</div></div>' +
           '<div class="foot-lower"><div><div class="foot-desc" data-t="foot.desc">The trusted hand behind the world’s top brands. For fifty years we’ve designed, decorated and delivered the marks worth wearing with pride.</div><div class="foot-social"><span>✉  @pccs-group-berhad-pccs</span><a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/" target="_blank" rel="noopener noreferrer">in  linkedin.com/company/pccs-group-berhad-my</a></div></div>' +
           '<div class="foot-lower-right"><div class="foot-col"><h4 data-t="nav.story">Story</h4><a href="' + story + '" data-t="foot.link.overview">Overview</a><a href="' + home + '#ourwork" data-t="foot.link.mark">The Mark</a><a href="' + home + '#faq" data-t="foot.link.faq">FAQ</a></div>' +
-          '<div class="foot-col"><h4 data-t="nav.whatwedo">What We Do</h4><a href="' + page('engineering.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('engineering.html') + '#development" data-t="foot.link.development">Development</a><a href="' + page('engineering.html') + '#material" data-t="foot.link.material">Material / Fabric</a><a href="' + page('engineering.html') + '#the-mark" data-t="foot.link.mark">The Mark</a><a href="' + page('engineering.html') + '#make-quality" data-t="foot.link.quality">Make &amp; Quality</a><a href="' + page('engineering.html') + '#finish-deliver" data-t="foot.link.delivery">Finish &amp; Deliver</a></div>' +
-          '<div class="foot-col"><h4 data-t="nav.ourgroup">Our Group</h4><a href="' + page('group.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('group.html') + '#one-system" data-t="foot.link.onesystem">One System</a><a href="' + page('group.html') + '#group-story" data-t="foot.link.groupstory">Our Story</a><a href="' + page('group.html') + '#footprint" data-t="foot.link.footprint">Global Footprint</a><a href="' + page('group.html') + '#leadership" data-t="foot.link.leadership">Leadership</a><a href="' + page('group.html') + '#values" data-t="foot.link.values">Values</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.whatwedo">What We Do</h4><a href="' + page('engineering.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('engineering.html') + '#development" data-t="foot.link.development">Development</a><a href="' + page('engineering.html') + '#material" data-t="foot.link.material">Material / Fabric</a><a href="' + page('engineering.html') + '#the-mark" data-t="foot.link.specialcraft">The Mark</a><a href="' + page('engineering.html') + '#make-quality" data-t="foot.link.quality">Make &amp; Quality</a><a href="' + page('engineering.html') + '#finish-deliver" data-t="foot.link.delivery">Finish &amp; Deliver</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.ourgroup">Our Group</h4><a href="' + page('group.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('group.html') + '#one-system" data-t="foot.link.onesystem">One System</a><a href="' + page('group.html') + '#group-story" data-t="foot.link.groupstory">Our Story</a><a href="' + page('group.html') + '#footprint" data-t="foot.link.footprint">Global Footprint</a><a href="' + page('group.html') + '#leadership" data-t="foot.link.groupleadership">Leadership</a><a href="' + page('group.html') + '#values" data-t="foot.link.values">Values</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.sustainability">Sustainability</h4><a href="' + page('sustainability.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('sustainability.html') + '#metrics" data-t="foot.link.metrics">Reported Metrics</a><a href="' + page('sustainability.html') + '#sustainability" data-t="foot.link.focusareas">Focus Areas</a><a href="' + page('sustainability.html') + '#community-stories" data-t="foot.link.community">Community Stories</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.newsroom">Newsroom</h4><a href="' + page('newsroom.html') + '#articles" data-t="foot.link.allarticles">All Articles</a><a href="' + page('newsroom.html') + '#newsroom-filters" data-t="foot.link.browsecategory">Browse by Category</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.investors">Investors</h4><a href="' + page('investors.html') + '#equity-story" data-t="foot.link.equitystory">Equity Story</a><a href="' + page('investors.html') + '#leadership" data-t="foot.link.leadership">Leadership</a><a href="' + page('investors.html') + '#documents" data-t="foot.link.documents">Reports &amp; Documents</a><a href="' + page('investors.html') + '#governance" data-t="foot.link.governance">Governance</a><a href="' + page('investors.html') + '#ir-contact" data-t="foot.link.ircontact">Investor Contact</a></div>' +
@@ -333,10 +333,12 @@
       'foot.link.development': 'Development',
       'foot.link.material': 'Material / Fabric',
       'foot.link.mark': 'The Mark',
+      'foot.link.specialcraft': 'The Mark',
       'foot.link.quality': 'Make & Quality',
       'foot.link.delivery': 'Finish & Deliver',
       'foot.link.onesystem': 'One System',
       'foot.link.groupstory': 'Our Story',
+      'foot.link.groupleadership': 'Leadership',
       'foot.link.leadership': 'Leadership',
       'foot.link.values': 'Values',
       'foot.link.metrics': 'Reported Metrics',
@@ -473,25 +475,27 @@
     'foot.link.careers': '加入我们',
     'foot.link.sustainability': '可持续发展',
     'foot.link.newsroom': '新闻中心',
-    'foot.link.hq': '吉隆坡总部',
+    'foot.link.hq': '这里是工作的起点。',
     'foot.link.overview': '概览',
-    'foot.link.development': '产品开发',
-    'foot.link.material': '材料与面料',
+    'foot.link.development': '产品研发',
+    'foot.link.material': '材料统筹',
     'foot.link.mark': '标识工艺',
+    'foot.link.specialcraft': '特殊工艺',
     'foot.link.quality': '制造与质量',
-    'foot.link.delivery': '整理与交付',
-    'foot.link.onesystem': '一套体系',
-    'foot.link.groupstory': '集团历程',
+    'foot.link.delivery': '后整与交付',
+    'foot.link.onesystem': '集团业务',
+    'foot.link.groupstory': '我们的故事',
+    'foot.link.groupleadership': '领导层',
     'foot.link.leadership': '领导团队',
-    'foot.link.values': '企业价值观',
-    'foot.link.metrics': '报告指标',
+    'foot.link.values': '我们的价值观',
+    'foot.link.metrics': '基础',
     'foot.link.focusareas': '重点领域',
-    'foot.link.community': '社区故事',
-    'foot.link.equitystory': '投资价值',
-    'foot.link.documents': '报告与文件',
-    'foot.link.governance': '公司治理',
-    'foot.link.ircontact': '投资者联络',
-    'foot.link.positions': '职位空缺',
+    'foot.link.community': '公益与可持续发展',
+    'foot.link.equitystory': '股权故事',
+    'foot.link.documents': '报告与披露',
+    'foot.link.governance': '管治标准',
+    'foot.link.ircontact': '投资者关系',
+    'foot.link.positions': '招聘职位',
     'foot.link.faq': '常见问题',
     'foot.link.allarticles': '全部文章',
     'foot.link.browsecategory': '按类别浏览',
