@@ -130,3 +130,23 @@ body.page-document{background:#fff;color:var(--ink);}
 @media(max-width:900px){.sustainability-page .sustainability-numbers .num-cell{padding-left:0;border-left:none}.sustainability-page .sustainability-numbers .num-cell:nth-child(2n){padding-left:clamp(16px,2vw,36px)}}
 @media(max-width:680px){.sustainability-page .sustainability-community-slider-section{padding:56px 20px}.sustainability-page .sustainability-examples-head{align-items:start;flex-direction:column;gap:20px}.sustainability-page .sustainability-slider-controls{align-self:stretch;justify-content:space-between}.sustainability-page .sustainability-examples-grid article{flex-basis:80vw}}
 @media(max-width:480px){.sustainability-page .sustainability-numbers .num-n{font-size:clamp(32px,8vw,56px)}}
+.sustainability-page .sustainability-community-slider-section{display:none}
+.sustainability-page .sustainability-newsroom-section{padding:clamp(72px,9vw,132px) 40px;background:#f7f7f5}
+.sustainability-page .sustainability-newsroom-head{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:36px}
+.sustainability-page .sustainability-newsroom-head .feature-h2{max-width:780px;margin-top:18px}
+.sustainability-page .sustainability-newsroom-head .pill-btn{flex:none;margin:0}
+.sustainability-page .sustainability-newsroom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sustainability-page .sustainability-newsroom-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff}
+.sustainability-page .sustainability-newsroom-media{display:block;overflow:hidden;aspect-ratio:16/10;background:#e7e8e4}
+.sustainability-page .sustainability-newsroom-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.sustainability-page .sustainability-newsroom-card:hover .sustainability-newsroom-media img{transform:scale(1.025)}
+.sustainability-page .sustainability-newsroom-copy{display:flex;flex:1;flex-direction:column;padding:24px}
+.sustainability-page .sustainability-newsroom-card--no-media .sustainability-newsroom-copy{min-height:280px}
+.sustainability-page .sustainability-newsroom-meta{display:flex;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.sustainability-page .sustainability-newsroom-card h3{margin:18px 0 12px;font-size:clamp(21px,1.65vw,29px);font-weight:400;letter-spacing:-.03em;line-height:1.12}
+.sustainability-page .sustainability-newsroom-card h3 a{color:inherit;text-decoration:none}
+.sustainability-page .sustainability-newsroom-card p{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.55}
+.sustainability-page .sustainability-newsroom-read{width:max-content;margin-top:auto;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:4px}
+.sustainability-page .sustainability-newsroom-loading,.sustainability-page .sustainability-newsroom-empty{grid-column:1/-1;color:var(--muted)}
+@media(max-width:980px){.sustainability-page .sustainability-newsroom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.sustainability-page .sustainability-newsroom-section{padding:56px 20px}.sustainability-page .sustainability-newsroom-head{align-items:start;flex-direction:column}.sustainability-page .sustainability-newsroom-grid{grid-template-columns:1fr}.sustainability-page .sustainability-newsroom-card--no-media .sustainability-newsroom-copy{min-height:220px}}

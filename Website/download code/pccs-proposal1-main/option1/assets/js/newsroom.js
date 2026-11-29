@@ -100,14 +100,14 @@
     function render() {
       const rows = filtered(); feed.replaceChildren();
       rows.slice(0,state.visible).forEach((row,index) => {
-        const article = element('article','newsroom-entry');
+        const hasCover=Boolean(row.cover_image_url); const article = element('article','newsroom-entry ' + (hasCover ? 'newsroom-entry--has-media' : 'newsroom-entry--no-media'));
         const copy = element('div','newsroom-entry-copy');
         const meta = element('div','newsroom-entry-meta'); meta.append(element('span','newsroom-entry-category',labels()[row.category] || row.category), element('span','newsroom-entry-separator','·'), element('span','newsroom-entry-country',countryLabel(row)), element('span','newsroom-entry-separator','·'), element('time','',formatDate(newsroomDate(row))));
         const title = element('h2','newsroom-entry-title'); const titleLink = element('a','',local(row,'title')); titleLink.href=articleHref(row.slug); title.appendChild(titleLink);
         const excerpt = element('p','newsroom-entry-excerpt',local(row,'excerpt'));
         const read = element('a','newsroom-entry-link',language === 'zh' ? '阅读全文 ↗' : 'Read story ↗'); read.href=articleHref(row.slug);
         copy.append(meta,title); article.appendChild(copy);
-        if (row.cover_image_url) { const media=element('a','newsroom-entry-media'); media.href=articleHref(row.slug); const image=element('img'); image.src=row.cover_image_url; image.alt=local(row,'cover_alt') || local(row,'title'); image.loading=index < 2 ? 'eager' : 'lazy'; media.appendChild(image); article.appendChild(media); }
+        if (hasCover) { const media=element('a','newsroom-entry-media'); media.href=articleHref(row.slug); const image=element('img'); image.src=row.cover_image_url; image.alt=local(row,'cover_alt') || local(row,'title'); image.loading=index < 2 ? 'eager' : 'lazy'; media.appendChild(image); article.appendChild(media); }
         if (excerpt.textContent) article.appendChild(excerpt);
         article.appendChild(read);
         feed.appendChild(article);
@@ -158,5 +158,21 @@
     const title=local(row,'seo_title') || local(row,'title') + ' — PCCS Group'; document.title=title;
     const description=local(row,'seo_description') || excerpt; if (description) document.querySelector('meta[name="description"]')?.setAttribute('content',description);
   }
-  initArchive(); initArticle();
+  async function initSustainabilityStories() {
+    const feed=document.querySelector('[data-sustainability-newsroom]'); const section=document.querySelector('[data-sustainability-section]');
+    if (!feed || !section) return;
+    document.querySelector('.sustainability-community-slider-section')?.remove();
+    const givingBack=document.querySelector('.sustainability-community'); if (givingBack?.parentNode) givingBack.parentNode.insertBefore(section,givingBack);
+    const rows=(await loadArticles()).filter((row) => row.category === 'community').slice(0,6); feed.replaceChildren();
+    if (!rows.length) { feed.appendChild(element('p','sustainability-newsroom-empty',language === 'zh' ? '暂无已发布的公益与可持续发展文章。' : 'No published Community & Sustainability stories yet.')); return; }
+    rows.forEach((row,index) => {
+      const card=element('article','sustainability-newsroom-card' + (row.cover_image_url ? '' : ' sustainability-newsroom-card--no-media'));
+      if (row.cover_image_url) { const media=element('a','sustainability-newsroom-media'); media.href=articleHref(row.slug); const image=element('img'); image.src=row.cover_image_url; image.alt=local(row,'cover_alt') || local(row,'title'); image.loading=index < 3 ? 'eager' : 'lazy'; media.appendChild(image); card.appendChild(media); }
+      const copy=element('div','sustainability-newsroom-copy'); const meta=element('div','sustainability-newsroom-meta'); meta.append(element('span','',labels().community),element('span','','·'),element('span','',countryLabel(row)),element('span','','·'),element('time','',formatDate(newsroomDate(row))));
+      const heading=element('h3'); const titleLink=element('a','',local(row,'title')); titleLink.href=articleHref(row.slug); heading.appendChild(titleLink); copy.append(meta,heading);
+      const excerpt=local(row,'excerpt'); if (excerpt) copy.appendChild(element('p','',excerpt));
+      const read=element('a','sustainability-newsroom-read',language === 'zh' ? '阅读全文 ↗' : 'Read story ↗'); read.href=articleHref(row.slug); copy.appendChild(read); card.appendChild(copy); feed.appendChild(card);
+    });
+  }
+  initArchive(); initArticle(); initSustainabilityStories();
 }());

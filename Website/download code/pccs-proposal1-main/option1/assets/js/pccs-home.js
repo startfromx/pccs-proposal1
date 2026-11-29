@@ -3,6 +3,12 @@
      Replace the temporary GitHub Pages base with the production domain at launch.
   ============================================== */
   (function(){
+    /* Keep a single shared footer even when this script is re-run by a local
+       preview or restored from the browser's back-forward cache. */
+    document.querySelectorAll('footer.foot').forEach(function(existingFooter){
+      existingFooter.remove();
+    });
+
     var base = 'https://startfromx.github.io/pccs-proposal1';
     var path = window.location.pathname;
     var file = path.split('/').pop() || 'index.html';
@@ -64,7 +70,7 @@
     var home = r + (isCnPage ? 'index-cn.html' : 'index.html');
     var langEn = sub ? englishFile : 'index.html';
     var langCn = sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html';
-    var story   = home;
+    var story   = home + '#story';
     var page = function(name) { return p + (isCnPage ? name.replace(/\.html$/, '-cn.html') : name); };
     var contact = page('contact.html');
     var storyCurrent = (!sub && (file === 'index.html' || file === 'index-cn.html')) ? ' aria-current="page"' : '';
@@ -142,6 +148,12 @@
      The Home footer is the single footer template for every page.
   ============================================== */
   (function(){
+    var communityStories = document.querySelector('.sustainability-newsroom-section');
+    if (communityStories && !communityStories.id) communityStories.id = 'community-stories';
+    if (communityStories && window.location.hash === '#community-stories') {
+      requestAnimationFrame(function(){ communityStories.scrollIntoView(); });
+    }
+
     var sub = window.location.pathname.indexOf('/pages/') !== -1;
     var r = sub ? '../' : '';
     var p = sub ? '' : 'pages/';
@@ -150,28 +162,48 @@
     var englishFile = file.replace(/-cn\.html$/, '.html');
     var home = r + (isCnPage ? 'index-cn.html' : 'index.html');
     var page = function(name) { return p + (isCnPage ? name.replace(/\.html$/, '-cn.html') : name); };
-    var story = home;
+    var story = home + '#story';
     var contact = page('contact.html');
     var footer =
-      '<footer class="foot" id="contact">' +
+      '<footer class="foot" id="contact" data-footer-version="20261129-5">' +
         '<div class="foot-wrap">' +
           '<div class="foot-top"><div><div class="foot-logo"><img src="' + r + 'images/PCCS_logo.svg" alt="PCCS Group"></div><div class="foot-belief" data-t="foot.belief">Engineering Future</div></div>' +
           '<div class="foot-nav">' +
             '<a href="' + story + '" data-t="foot.nav.story">Story</a>' +
             '<a href="' + page('engineering.html') + '" data-t="foot.nav.whatwedo">What We Do</a>' +
             '<a href="' + page('group.html') + '" data-t="foot.nav.ourgroup">Our Group</a>' +
+            '<a href="' + page('sustainability.html') + '" data-t="foot.nav.sustainability">Sustainability</a>' +
+            '<a href="' + page('newsroom.html') + '" data-t="foot.nav.newsroom">Newsroom</a>' +
             '<a href="' + page('investors.html') + '" data-t="foot.nav.investors">Investors <span class="ar">↗</span></a>' +
             '<a href="' + page('careers.html') + '" data-t="foot.nav.careers">Careers</a>' +
             '<a href="' + contact + '" data-t="foot.nav.contact">Contact</a>' +
           '</div></div>' +
           '<div class="foot-lower"><div><div class="foot-desc" data-t="foot.desc">The trusted hand behind the world’s top brands. For fifty years we’ve designed, decorated and delivered the marks worth wearing with pride.</div><div class="foot-social"><span>✉  @pccs-group-berhad-pccs</span><a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/" target="_blank" rel="noopener noreferrer">in  linkedin.com/company/pccs-group-berhad-my</a></div></div>' +
-          '<div class="foot-lower-right"><div class="foot-col"><h4 data-t="foot.h4.company">Company</h4><a href="' + story + '" data-t="foot.link.story">Story</a><a href="' + page('engineering.html') + '" data-t="foot.link.whatwedo">What We Do</a><a href="' + page('group.html') + '" data-t="foot.link.ourgroup">Our Group</a><a href="' + page('group.html') + '#footprint" data-t="foot.link.footprint">Global Footprint</a></div>' +
-          '<div class="foot-col"><h4 data-t="foot.h4.stakeholders">Stakeholders</h4><a href="' + page('investors.html') + '" data-t="foot.link.investors">Investors</a><a href="' + page('careers.html') + '" data-t="foot.link.careers">Careers</a><a href="' + page('sustainability.html') + '" data-t="foot.link.sustainability">Sustainability</a><a href="' + page('newsroom.html') + '" data-t="foot.link.newsroom">Newsroom</a></div>' +
-          '<div class="foot-col"><h4 data-t="foot.h4.contact">Contact</h4><a href="' + contact + '" data-t="foot.link.hq">Kuala Lumpur HQ</a><a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a><span class="foot-lang"><a class="lang-btn" data-lang="en" href="' + (sub ? englishFile : 'index.html') + '">EN</a> · <a class="lang-btn" data-lang="cn" href="' + (sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html') + '">中文</a></span></div></div></div>' +
+          '<div class="foot-lower-right"><div class="foot-col"><h4 data-t="nav.story">Story</h4><a href="' + story + '" data-t="foot.link.overview">Overview</a><a href="' + home + '#ourwork" data-t="foot.link.mark">The Mark</a><a href="' + home + '#faq" data-t="foot.link.faq">FAQ</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.whatwedo">What We Do</h4><a href="' + page('engineering.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('engineering.html') + '#development" data-t="foot.link.development">Development</a><a href="' + page('engineering.html') + '#material" data-t="foot.link.material">Material / Fabric</a><a href="' + page('engineering.html') + '#the-mark" data-t="foot.link.mark">The Mark</a><a href="' + page('engineering.html') + '#make-quality" data-t="foot.link.quality">Make &amp; Quality</a><a href="' + page('engineering.html') + '#finish-deliver" data-t="foot.link.delivery">Finish &amp; Deliver</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.ourgroup">Our Group</h4><a href="' + page('group.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('group.html') + '#one-system" data-t="foot.link.onesystem">One System</a><a href="' + page('group.html') + '#group-story" data-t="foot.link.groupstory">Our Story</a><a href="' + page('group.html') + '#footprint" data-t="foot.link.footprint">Global Footprint</a><a href="' + page('group.html') + '#leadership" data-t="foot.link.leadership">Leadership</a><a href="' + page('group.html') + '#values" data-t="foot.link.values">Values</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.sustainability">Sustainability</h4><a href="' + page('sustainability.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('sustainability.html') + '#metrics" data-t="foot.link.metrics">Reported Metrics</a><a href="' + page('sustainability.html') + '#sustainability" data-t="foot.link.focusareas">Focus Areas</a><a href="' + page('sustainability.html') + '#community-stories" data-t="foot.link.community">Community Stories</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.newsroom">Newsroom</h4><a href="' + page('newsroom.html') + '#articles" data-t="foot.link.allarticles">All Articles</a><a href="' + page('newsroom.html') + '#newsroom-filters" data-t="foot.link.browsecategory">Browse by Category</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.investors">Investors</h4><a href="' + page('investors.html') + '#equity-story" data-t="foot.link.equitystory">Equity Story</a><a href="' + page('investors.html') + '#leadership" data-t="foot.link.leadership">Leadership</a><a href="' + page('investors.html') + '#documents" data-t="foot.link.documents">Reports &amp; Documents</a><a href="' + page('investors.html') + '#governance" data-t="foot.link.governance">Governance</a><a href="' + page('investors.html') + '#ir-contact" data-t="foot.link.ircontact">Investor Contact</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.careers">Careers</h4><a href="' + page('careers.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('careers.html') + '#open-positions" data-t="foot.link.positions">Open Positions</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.contact">Contact</h4><a href="' + contact + '" data-t="foot.link.overview">Overview</a><a href="' + contact + '#contact-location-title" data-t="foot.link.hq">Kuala Lumpur HQ</a><a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a><span class="foot-lang"><a class="lang-btn" data-lang="en" href="' + (sub ? englishFile : 'index.html') + '">EN</a> · <a class="lang-btn" data-lang="cn" href="' + (sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html') + '">中文</a></span></div></div></div>' +
           '<div class="foot-bottom"><span data-t="foot.copyright">© 2026 PCCS Group Berhad (Bursa: 6068). All rights reserved.</span><span data-t="foot.proposal">Proposal by Startfrom X Sdn Bhd. Design mockup — for internal review only.</span></div>' +
         '</div>' +
       '</footer>';
     document.body.insertAdjacentHTML('beforeend', footer);
+  })();
+
+  /* Re-apply deep links after the shared navigation and footer have been
+     inserted, so section links land correctly on every page. */
+  (function(){
+    if (!window.location.hash) return;
+    function scrollToCurrentSection(){
+      var id = decodeURIComponent(window.location.hash.slice(1));
+      var target = id && document.getElementById(id);
+      if (target) target.scrollIntoView({block:'start'});
+    }
+    requestAnimationFrame(function(){ requestAnimationFrame(scrollToCurrentSection); });
+    window.addEventListener('load', scrollToCurrentSection, {once:true});
   })();
 
   /* ============ i18n ============ */
@@ -273,6 +305,8 @@
       'foot.nav.whatwedo': 'What We Do',
       'foot.nav.ourwork': 'Our Work',
       'foot.nav.ourgroup': 'Our Group',
+      'foot.nav.sustainability': 'Sustainability',
+      'foot.nav.newsroom': 'Newsroom',
       'foot.nav.investors': 'Investors <span class="ar">↗</span>',
       'foot.nav.careers': 'Careers',
       'foot.nav.contact': 'Contact',
@@ -280,6 +314,11 @@
       'foot.h4.company': 'Company',
       'foot.h4.stakeholders': 'Stakeholders',
       'foot.h4.contact': 'Contact',
+      'foot.h4.engineering': 'Engineering',
+      'foot.h4.group': 'Group',
+      'foot.h4.responsibility': 'Responsibility',
+      'foot.h4.investors': 'Investors',
+      'foot.h4.connect': 'Connect',
       'foot.link.story': 'Story',
       'foot.link.whatwedo': 'What We Do',
       'foot.link.ourwork': 'Our Work',
@@ -290,6 +329,27 @@
       'foot.link.sustainability': 'Sustainability',
       'foot.link.newsroom': 'Newsroom',
       'foot.link.hq': 'Kuala Lumpur HQ',
+      'foot.link.overview': 'Overview',
+      'foot.link.development': 'Development',
+      'foot.link.material': 'Material / Fabric',
+      'foot.link.mark': 'The Mark',
+      'foot.link.quality': 'Make & Quality',
+      'foot.link.delivery': 'Finish & Deliver',
+      'foot.link.onesystem': 'One System',
+      'foot.link.groupstory': 'Our Story',
+      'foot.link.leadership': 'Leadership',
+      'foot.link.values': 'Values',
+      'foot.link.metrics': 'Reported Metrics',
+      'foot.link.focusareas': 'Focus Areas',
+      'foot.link.community': 'Community Stories',
+      'foot.link.equitystory': 'Equity Story',
+      'foot.link.documents': 'Reports & Documents',
+      'foot.link.governance': 'Governance',
+      'foot.link.ircontact': 'Investor Contact',
+      'foot.link.positions': 'Open Positions',
+      'foot.link.faq': 'FAQ',
+      'foot.link.allarticles': 'All Articles',
+      'foot.link.browsecategory': 'Browse by Category',
       'foot.copyright': '© 2026 PCCS Group Berhad (Bursa: 6068). All rights reserved.',
       'foot.proposal': 'Proposal by Startfrom X Sdn Bhd. Design mockup — for internal review only.',
     }
@@ -390,6 +450,8 @@
     'foot.nav.whatwedo': '核心业务',
     'foot.nav.ourwork': '合作案例',
     'foot.nav.ourgroup': '集团架构',
+    'foot.nav.sustainability': '永续未来',
+    'foot.nav.newsroom': '新闻中心',
     'foot.nav.investors': '投资者关系 <span class="ar">↗</span>',
     'foot.nav.careers': '加入我们',
     'foot.nav.contact': '联系我们',
@@ -397,6 +459,11 @@
     'foot.h4.company': '公司',
     'foot.h4.stakeholders': '利益相关方',
     'foot.h4.contact': '联系方式',
+    'foot.h4.engineering': '工程能力',
+    'foot.h4.group': '集团',
+    'foot.h4.responsibility': '责任与永续',
+    'foot.h4.investors': '投资者',
+    'foot.h4.connect': '联系',
     'foot.link.story': '品牌故事',
     'foot.link.whatwedo': '核心业务',
     'foot.link.ourwork': '合作案例',
@@ -407,6 +474,27 @@
     'foot.link.sustainability': '可持续发展',
     'foot.link.newsroom': '新闻中心',
     'foot.link.hq': '吉隆坡总部',
+    'foot.link.overview': '概览',
+    'foot.link.development': '产品开发',
+    'foot.link.material': '材料与面料',
+    'foot.link.mark': '标识工艺',
+    'foot.link.quality': '制造与质量',
+    'foot.link.delivery': '整理与交付',
+    'foot.link.onesystem': '一套体系',
+    'foot.link.groupstory': '集团历程',
+    'foot.link.leadership': '领导团队',
+    'foot.link.values': '企业价值观',
+    'foot.link.metrics': '报告指标',
+    'foot.link.focusareas': '重点领域',
+    'foot.link.community': '社区故事',
+    'foot.link.equitystory': '投资价值',
+    'foot.link.documents': '报告与文件',
+    'foot.link.governance': '公司治理',
+    'foot.link.ircontact': '投资者联络',
+    'foot.link.positions': '职位空缺',
+    'foot.link.faq': '常见问题',
+    'foot.link.allarticles': '全部文章',
+    'foot.link.browsecategory': '按类别浏览',
     'foot.copyright': '© 2026 PCCS Group Berhad（马交所代码：6068）。保留所有权利。',
   });
 
@@ -605,6 +693,33 @@
   const nav = document.getElementById('siteNav');
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
+
+  (function initHeroSlider(){
+    if (!stage) return;
+    const slides=Array.prototype.slice.call(stage.querySelectorAll('[data-hero-slide]'));
+    const dots=Array.prototype.slice.call(stage.querySelectorAll('[data-hero-dot]'));
+    const controls=stage.querySelector('.hero-slider-controls');
+    if (slides.length < 2 || !controls) return;
+    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current=0; let timer=null; let paused=false;
+
+    function show(index){
+      current=(index + slides.length) % slides.length;
+      slides.forEach(function(slide,i){ const active=i === current; slide.classList.toggle('is-active',active); slide.setAttribute('aria-hidden',String(!active)); });
+      dots.forEach(function(dot,i){ if (i === current) dot.setAttribute('aria-current','true'); else dot.removeAttribute('aria-current'); });
+    }
+    function stop(){ if (timer) clearTimeout(timer); timer=null; }
+    function schedule(){ stop(); if (reducedMotion || paused || document.hidden) return; timer=setTimeout(function(){ show(current + 1); schedule(); },5500); }
+    function choose(index){ show(index); schedule(); }
+
+    dots.forEach(function(dot){ dot.addEventListener('click',function(){ choose(Number(dot.dataset.heroDot)); }); });
+    controls.addEventListener('mouseenter',function(){ paused=true; stop(); });
+    controls.addEventListener('mouseleave',function(){ paused=false; schedule(); });
+    controls.addEventListener('focusin',function(){ paused=true; stop(); });
+    controls.addEventListener('focusout',function(event){ if (controls.contains(event.relatedTarget)) return; paused=false; schedule(); });
+    document.addEventListener('visibilitychange',schedule);
+    show(0); schedule();
+  })();
 
   function setMenu(open){
     nav.classList.toggle('menu-open', open);

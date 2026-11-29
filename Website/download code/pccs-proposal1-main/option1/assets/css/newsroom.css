@@ -53,6 +53,7 @@
 .newsroom-feed.is-grid .newsroom-entry-media { order:-1; border-radius:17px 17px 0 0; }
 .newsroom-feed.is-grid .newsroom-entry-media img { aspect-ratio:4/3; }
 .newsroom-feed.is-grid .newsroom-entry-copy { padding:0 20px; }
+.newsroom-feed.is-grid .newsroom-entry--no-media .newsroom-entry-copy { padding-top:20px; }
 .newsroom-feed.is-grid .newsroom-entry-meta { margin-bottom:12px; font-size:9px; letter-spacing:.09em; }
 .newsroom-feed.is-grid .newsroom-entry-category { min-height:22px; padding:3px 8px; }
 .newsroom-feed.is-grid .newsroom-entry-title { margin-bottom:0; font-size:clamp(24px,2vw,31px); line-height:1.08; letter-spacing:-.035em; }

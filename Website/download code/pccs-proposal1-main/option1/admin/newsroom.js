@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
-  const state = { articles:[], current:null, language:'en', search:'', status:'all', importDraft:null };
+  const state = { articles:[], current:null, language:'en', search:'', year:'all', status:'all', importDraft:null };
   const $ = (selector) => document.querySelector(selector);
   const categoryLabels = { company:'Company News', people:'People', community:'Community & Sustainability', training:'Safety & Training', letters:'Letters & Reports', notice:'Special Announcements' };
   const regionCodes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
@@ -21,6 +21,7 @@
   function toIso(value) { return value ? new Date(value).toISOString() : null; }
   function titleFor(row) { return row.title_en || row.title_zh || 'Untitled article'; }
   function listingDate(row) { return row.event_date || row.published_at || row.created_at || ''; }
+  function eventYear(row) { const match=String(row.event_date || '').match(/^(\d{4})-/); return match ? match[1] : ''; }
   function listingTimestamp(row) { const value=listingDate(row); if (!value) return 0; const dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(value); const timestamp=new Date(dateOnly ? value + 'T12:00:00Z' : value).getTime(); return Number.isNaN(timestamp) ? 0 : timestamp; }
   function formatListingDate(value) { if (!value) return 'Event date not set'; const dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(value); const date=new Date(dateOnly ? value + 'T12:00:00Z' : value); return Number.isNaN(date.getTime()) ? 'Event date not set' : new Intl.DateTimeFormat('en-GB',{ day:'2-digit',month:'short',year:'numeric',timeZone:dateOnly ? 'UTC' : undefined }).format(date); }
   function escapeText(value) { return String(value ?? ''); }
@@ -135,20 +136,27 @@
         state.articles.push({ ...blank(), ...result.data, country:normalizeCountry(result.data.country), body_en:[], body_zh:Array.isArray(result.data.body_zh) ? result.data.body_zh : [] }); existing.add(file.name); imported+=1;
       } catch(error) { failures.push(file.name + ': ' + (error.message || 'import failed')); }
     }
-    input.disabled=false; input.value=''; button.textContent='Import drafts'; button.disabled=true; progress.dataset.state=failures.length ? 'error' : 'ready'; progress.textContent=imported + ' Chinese drafts created · ' + skipped + ' existing files skipped' + (failures.length ? '\n' + failures.slice(0,8).join('\n') + (failures.length > 8 ? '\n+' + (failures.length - 8) + ' more warnings' : '') : '\nReady for editorial review.'); renderList(); showStatus(imported + ' archive drafts created. Nothing was published.');
+    input.disabled=false; input.value=''; button.textContent='Import drafts'; button.disabled=true; progress.dataset.state=failures.length ? 'error' : 'ready'; progress.textContent=imported + ' Chinese drafts created · ' + skipped + ' existing files skipped' + (failures.length ? '\n' + failures.slice(0,8).join('\n') + (failures.length > 8 ? '\n+' + (failures.length - 8) + ' more warnings' : '') : '\nReady for editorial review.'); updateYearFilter(); renderList(); showStatus(imported + ' archive drafts created. Nothing was published.');
   }
 
   async function load() {
     let result=await client.from('pccs_news_articles').select('*').order('event_date', { ascending:false, nullsFirst:false }).order('published_at', { ascending:false, nullsFirst:false }).order('created_at', { ascending:false });
     if (result.error && /event_date/i.test(result.error.message || '')) result=await client.from('pccs_news_articles').select('*').order('published_at', { ascending:false, nullsFirst:false }).order('created_at', { ascending:false });
     const { data, error }=result;
-    if (error) { showStatus('Newsroom table is not ready. Run content/supabase-pccs-newsroom.sql in Supabase first.'); state.articles=[]; renderList(); return; }
-    state.articles=(data || []).map((row) => ({ ...blank(), ...row, country:normalizeCountry(row.country), body_en:Array.isArray(row.body_en) ? row.body_en : [], body_zh:Array.isArray(row.body_zh) ? row.body_zh : [] })); renderList();
+    if (error) { showStatus('Newsroom table is not ready. Run content/supabase-pccs-newsroom.sql in Supabase first.'); state.articles=[]; updateYearFilter(); renderList(); return; }
+    state.articles=(data || []).map((row) => ({ ...blank(), ...row, country:normalizeCountry(row.country), body_en:Array.isArray(row.body_en) ? row.body_en : [], body_zh:Array.isArray(row.body_zh) ? row.body_zh : [] })); updateYearFilter(); renderList();
+  }
+  function updateYearFilter() {
+    const select=$('#article-year-filter'); if (!select) return;
+    const years=[...new Set(state.articles.map(eventYear).filter(Boolean))].sort((a,b) => Number(b)-Number(a));
+    if (state.year !== 'all' && !years.includes(state.year)) state.year='all';
+    select.replaceChildren(); const all=document.createElement('option'); all.value='all'; all.textContent='All years'; select.appendChild(all);
+    years.forEach((year) => { const option=document.createElement('option'); option.value=year; option.textContent=year; select.appendChild(option); }); select.value=state.year;
   }
   function renderList() {
     const list=$('#article-list'); list.replaceChildren();
     const needle=state.search.toLowerCase();
-    const rows=state.articles.filter((row) => (state.status === 'all' || row.status === state.status) && (!needle || (row.title_en + ' ' + row.title_zh).toLowerCase().includes(needle))).sort((a,b) => listingTimestamp(b)-listingTimestamp(a) || String(b.published_at || '').localeCompare(String(a.published_at || '')) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    const rows=state.articles.filter((row) => (state.year === 'all' || eventYear(row) === state.year) && (state.status === 'all' || row.status === state.status) && (!needle || (row.title_en + ' ' + row.title_zh).toLowerCase().includes(needle))).sort((a,b) => listingTimestamp(b)-listingTimestamp(a) || String(b.published_at || '').localeCompare(String(a.published_at || '')) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
     if (!rows.length) { const empty=document.createElement('p'); empty.className='empty-state'; empty.textContent=state.articles.length ? 'No articles match these filters.' : 'No articles yet. Create the first article above.'; list.appendChild(empty); return; }
     rows.forEach((row) => {
       const item=document.createElement('article'); item.className='newsroom-admin-row'; item.tabIndex=0;
@@ -175,13 +183,31 @@
     const row=state.current; if (!row) return; const language=state.language;
     row['title_' + language]=$('#article-title').value.trim(); row['excerpt_' + language]=$('#article-excerpt').value.trim(); row['cover_alt_' + language]=$('#article-cover-alt').value.trim(); row['seo_title_' + language]=$('#article-seo-title').value.trim(); row['seo_description_' + language]=$('#article-seo-description').value.trim();
   }
+  function languageName(language) { return language === 'zh' ? '中文' : 'English'; }
+  function hasLanguageContent(row,language) {
+    return Boolean(row && (row['title_' + language] || row['excerpt_' + language] || row['cover_alt_' + language] || row['seo_title_' + language] || row['seo_description_' + language] || row['body_' + language]?.length));
+  }
+  function updateDuplicateLanguageButton() {
+    const button=$('#duplicate-language-button'); if (!button) return; const source=state.language; const target=source === 'en' ? 'zh' : 'en';
+    button.textContent='Copy ' + languageName(source) + ' → ' + languageName(target); button.disabled=!hasLanguageContent(state.current,source);
+  }
+  function duplicateLanguage() {
+    const row=state.current; if (!row) return; updateLanguageFromFields(); updateSharedFromFields();
+    const source=state.language; const target=source === 'en' ? 'zh' : 'en';
+    if (!hasLanguageContent(row,source)) { showStatus('Add content before copying this language.',$('#status'),'error'); updateDuplicateLanguageButton(); return; }
+    if (hasLanguageContent(row,target) && !window.confirm('Replace the existing ' + languageName(target) + ' version with the current ' + languageName(source) + ' content?')) return;
+    ['title','excerpt','cover_alt','seo_title','seo_description'].forEach((field) => { row[field + '_' + target]=row[field + '_' + source] || ''; });
+    row['body_' + target]=structuredClone(row['body_' + source] || []); state.language=target;
+    document.querySelectorAll('[data-language]').forEach((button) => button.classList.toggle('is-active',button.dataset.language===target));
+    renderEditor(); showStatus(languageName(source) + ' copied to ' + languageName(target) + '. Review the copy, then save the article.');
+  }
   function renderEditor() {
     const row=state.current; if (!row) return; const language=state.language;
     $('#editor-heading').textContent=titleFor(row); $('#article-status').value=row.status; $('#article-category').value=row.category; $('#article-country').value=normalizeCountry(row.country); $('#article-event-date').value=row.event_date || ''; $('#article-date').value=localDateTime(row.published_at); $('#article-slug').value=row.slug; $('#article-featured').checked=Boolean(row.featured); $('#article-cover-url').value=row.cover_image_url || ''; $('#article-source').value=row.source_filename || '';
     const deleteButton=$('#delete-article-button'); deleteButton.hidden=!row.id; deleteButton.disabled=false; deleteButton.textContent='Delete permanently';
     const preview=$('#article-cover-preview'); preview.src=row.cover_image_url || ''; preview.hidden=!row.cover_image_url; updateCoverDimensions();
     $('#article-title-label').textContent=language === 'zh' ? '中文标题' : 'English title'; $('#article-excerpt-label').textContent=language === 'zh' ? '中文简介' : 'English introduction'; $('#article-cover-alt-label').textContent=language === 'zh' ? '中文无障碍图片说明（替代文字）' : 'English accessibility description (alt text)'; $('#article-body-label').textContent=language === 'zh' ? '中文文章内容' : 'ENGLISH ARTICLE CONTENT';
-    $('#article-title').value=row['title_' + language] || ''; $('#article-excerpt').value=row['excerpt_' + language] || ''; $('#article-cover-alt').value=row['cover_alt_' + language] || ''; $('#article-seo-title').value=row['seo_title_' + language] || ''; $('#article-seo-description').value=row['seo_description_' + language] || ''; updateVisualMeta(); updateImporterLanguage(); grow($('#article-title')); grow($('#article-excerpt')); renderBlocks();
+    $('#article-title').value=row['title_' + language] || ''; $('#article-excerpt').value=row['excerpt_' + language] || ''; $('#article-cover-alt').value=row['cover_alt_' + language] || ''; $('#article-seo-title').value=row['seo_title_' + language] || ''; $('#article-seo-description').value=row['seo_description_' + language] || ''; updateVisualMeta(); updateImporterLanguage(); updateDuplicateLanguageButton(); grow($('#article-title')); grow($('#article-excerpt')); renderBlocks();
   }
   function blockButton(label,title,className='') { const button=document.createElement('button'); button.type='button'; button.textContent=label; button.title=title; button.className=className; return button; }
   function renderBlocks() {
@@ -222,7 +248,7 @@
     const issue=validate(row); if (issue) { showStatus(issue,$('#status'),'error'); return false; }
     const payload={ slug:row.slug,status:row.status,category:row.category,country:normalizeCountry(row.country),event_date:row.event_date || null,published_at:row.published_at,featured:Boolean(row.featured),cover_image_url:row.cover_image_url || null,cover_alt_en:row.cover_alt_en || '',cover_alt_zh:row.cover_alt_zh || '',title_en:row.title_en || '',title_zh:row.title_zh || '',excerpt_en:row.excerpt_en || '',excerpt_zh:row.excerpt_zh || '',body_en:row.body_en || [],body_zh:row.body_zh || [],seo_title_en:row.seo_title_en || '',seo_title_zh:row.seo_title_zh || '',seo_description_en:row.seo_description_en || '',seo_description_zh:row.seo_description_zh || '',source_filename:row.source_filename || null,updated_at:new Date().toISOString() }; if (row.id) payload.id=row.id;
     const button=$('#save-article-button'); button.disabled=true; button.textContent='Saving…'; const result=await client.from('pccs_news_articles').upsert(payload).select().single(); button.disabled=false; button.textContent='Save article'; if (result.error) { showStatus('Save failed: ' + result.error.message,$('#status'),'error'); return false; }
-    state.current={ ...blank(), ...result.data, body_en:Array.isArray(result.data.body_en) ? result.data.body_en : [], body_zh:Array.isArray(result.data.body_zh) ? result.data.body_zh : [] }; const index=state.articles.findIndex((item) => item.id === state.current.id); if (index >= 0) state.articles[index]=structuredClone(state.current); else state.articles.unshift(structuredClone(state.current)); renderEditor(); showStatus('Article saved to Supabase.'); return true;
+    state.current={ ...blank(), ...result.data, body_en:Array.isArray(result.data.body_en) ? result.data.body_en : [], body_zh:Array.isArray(result.data.body_zh) ? result.data.body_zh : [] }; const index=state.articles.findIndex((item) => item.id === state.current.id); if (index >= 0) state.articles[index]=structuredClone(state.current); else state.articles.unshift(structuredClone(state.current)); updateYearFilter(); renderEditor(); showStatus('Article saved to Supabase.'); return true;
   }
   async function preview() { const saved=await save(); if (!saved) return; const page=state.language === 'zh' ? '../pages/article-cn.html' : '../pages/article.html'; window.open(page + '?slug=' + encodeURIComponent(state.current.slug) + '&preview=1','_blank','noopener'); }
   async function archive() { if (!state.current) return; state.current.status='archived'; $('#article-status').value='archived'; await save(); }
@@ -233,7 +259,7 @@
     const button=$('#delete-article-button'); button.disabled=true; button.textContent='Deleting…';
     const result=await client.from('pccs_news_articles').delete().eq('id',row.id);
     if (result.error) { button.disabled=false; button.textContent='Delete permanently'; showStatus('Delete failed: ' + result.error.message,$('#status'),'error'); return; }
-    state.articles=state.articles.filter((article) => article.id !== row.id); closeEditor(); showStatus('Article listing deleted. Uploaded images were kept.');
+    state.articles=state.articles.filter((article) => article.id !== row.id); updateYearFilter(); closeEditor(); showStatus('Article listing deleted. Uploaded images were kept.');
   }
 
   function showAdmin(user) { $('#auth-screen').hidden=true; $('#auth-screen').style.display='none'; $('#admin-app').hidden=false; $('#admin-app').style.display=''; $('#user-email').textContent=user.email || 'Admin'; load(); }
@@ -243,11 +269,12 @@
   $('#new-article-button').addEventListener('click',() => openEditor(blank())); $('#reload-button').addEventListener('click',load); $('#back-button').addEventListener('click',closeEditor);
   $('#archive-docx-folder').addEventListener('change',() => { const files=[...$('#archive-docx-folder').files].filter((file) => /\.docx$/i.test(file.name)); const skipped=files.filter((file) => /山东成益诚聘熟练机修/.test(file.name)).length; const button=$('#archive-docx-import'); button.disabled=!files.length; button.textContent=files.length ? 'Import ' + (files.length - skipped) + ' drafts' : 'Import drafts'; const progress=$('#archive-docx-progress'); progress.hidden=!files.length; if (files.length) { progress.dataset.state='ready'; progress.textContent=files.length + ' Word files selected' + (skipped ? ' · ' + skipped + ' vacancy will be skipped' : ''); } });
   $('#archive-docx-import').addEventListener('click',importArchive);
-  $('#article-search').addEventListener('input',(event) => { state.search=event.target.value.trim(); renderList(); }); $('#article-status-filter').addEventListener('change',(event) => { state.status=event.target.value; renderList(); });
+  $('#article-search').addEventListener('input',(event) => { state.search=event.target.value.trim(); renderList(); }); $('#article-year-filter').addEventListener('change',(event) => { state.year=event.target.value; renderList(); }); $('#article-status-filter').addEventListener('change',(event) => { state.status=event.target.value; renderList(); });
   document.querySelectorAll('[data-language]').forEach((button) => button.addEventListener('click',() => { updateLanguageFromFields(); updateSharedFromFields(); state.language=button.dataset.language; document.querySelectorAll('[data-language]').forEach((item) => item.classList.toggle('is-active',item===button)); renderEditor(); }));
+  $('#duplicate-language-button').addEventListener('click',duplicateLanguage);
   document.querySelectorAll('[data-add-block]').forEach((button) => button.addEventListener('click',() => addBlock(button.dataset.addBlock)));
-  $('#article-title').addEventListener('input',() => { grow($('#article-title')); if (!state.current.id && state.language === 'en' && !$('#article-slug').value) $('#article-slug').value=slugify($('#article-title').value); });
-  $('#article-excerpt').addEventListener('input',() => grow($('#article-excerpt')));
+  $('#article-title').addEventListener('input',() => { grow($('#article-title')); updateLanguageFromFields(); updateDuplicateLanguageButton(); if (!state.current.id && state.language === 'en' && !$('#article-slug').value) $('#article-slug').value=slugify($('#article-title').value); });
+  $('#article-excerpt').addEventListener('input',() => { grow($('#article-excerpt')); updateLanguageFromFields(); updateDuplicateLanguageButton(); });
   window.addEventListener('resize',() => { grow($('#article-title')); grow($('#article-excerpt')); document.querySelectorAll('.newsroom-block textarea').forEach(grow); });
   $('#article-category').addEventListener('change',updateVisualMeta); $('#article-country').addEventListener('change',updateVisualMeta); $('#article-event-date').addEventListener('input',updateVisualMeta); $('#article-date').addEventListener('input',updateVisualMeta); $('#article-status').addEventListener('change',updateVisualMeta);
   $('#article-docx-file').addEventListener('change',() => { const file=$('#article-docx-file').files[0]; if (file) prepareDocx(file); }); $('#article-docx-apply').addEventListener('click',applyDocxDraft);

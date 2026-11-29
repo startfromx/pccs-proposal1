@@ -54,6 +54,21 @@
     transform-origin:center;
     will-change:transform;
   }
+  .hero-frame .hero-slide{opacity:0;transition:opacity 1s ease;}
+  .hero-frame .hero-slide.is-active{opacity:1;}
+
+  .hero-slider-controls{
+    display:flex;align-items:center;
+    width:max-content;margin-top:16px;
+  }
+  .hero-slider-dots{display:flex;align-items:center;gap:8px;}
+  .hero-slider-dots button{
+    width:6px;height:6px;border:0;border-radius:50%;padding:0;
+    background:rgba(255,255,255,.52);cursor:pointer;
+    transition:width .25s ease,background-color .25s ease;
+  }
+  .hero-slider-dots button[aria-current="true"]{width:18px;border-radius:999px;background:#fff;}
+  .hero-slider-controls button:focus-visible{outline:2px solid var(--mint);outline-offset:2px;}
 
   /* subtle dark gradient only for text legibility - no colour tint added */
   .hero-scrim{
@@ -333,6 +348,7 @@
     .hero-stage{border-radius:18px;min-height:680px;}
     .hero-frame{border-radius:16px;}
     .hero-stage.expanded .hero-frame{border-radius:18px;}
+    .hero-slider-controls{margin-top:12px;}
 
     nav{top:18px;padding:0 18px;}
     .nav-logo img{height:34px;}
@@ -660,8 +676,8 @@
   .foot-nav a:first-child{border-top:1px solid rgba(255,255,255,.14);}
   .foot-nav a:hover{padding-left:8px;color:var(--red);}
   .foot-nav a .ar{font-size:.6em;opacity:.5;}
-  .foot-lower{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;margin-top:70px;}
-  .foot-lower-right{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;}
+  .foot-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:60px;margin-top:70px;}
+  .foot-lower-right{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(22px,2.5vw,44px);}
   .foot-desc{font-size:13px;line-height:1.65;font-weight:300;color:rgba(255,255,255,.85);max-width:26em;}
   .foot-social{margin-top:18px;display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:300;color:rgba(255,255,255,.7);}
   .foot-social a{color:inherit;text-decoration:none;transition:color .2s ease;}
@@ -694,6 +710,11 @@
     .foot-lower{grid-template-columns:1fr;gap:32px;}
     .foot-lower-right{grid-template-columns:1fr 1fr;gap:24px;}
     .foot-bottom{flex-direction:column;gap:8px;}
+  }
+
+  @media(min-width:901px) and (max-width:1200px){
+    .foot-lower{grid-template-columns:1fr;}
+    .foot-lower-right{grid-template-columns:repeat(3,minmax(0,1fr));}
   }
 
   @media(max-width:560px){

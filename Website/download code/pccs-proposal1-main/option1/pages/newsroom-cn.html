@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/pccs.css"><link rel="stylesheet" href="../assets/css/pccs-pages.css"><link rel="stylesheet" href="../assets/css/newsroom.css?v=16">
+  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261129-7"><link rel="stylesheet" href="../assets/css/pccs-pages.css"><link rel="stylesheet" href="../assets/css/newsroom.css?v=17">
 </head>
 <body class="page-document newsroom-page">
   <main class="newsroom-main">
@@ -16,7 +16,7 @@
       <h1 class="newsroom-title">来自成工业的故事。</h1>
       <p class="newsroom-intro">记录集团动态、团队成长、社区行动，以及我们共同创造的下一步。</p>
     </header>
-    <section class="newsroom-tools" aria-label="筛选新闻文章">
+    <section class="newsroom-tools" id="newsroom-filters" aria-label="筛选新闻文章">
       <div class="newsroom-filter-row">
         <button class="newsroom-filter is-active" type="button" data-newsroom-category="all">全部</button>
         <button class="newsroom-filter" type="button" data-newsroom-category="company">集团动态</button>
@@ -36,10 +36,10 @@
         </div>
       </div>
     </section>
-    <section class="newsroom-feed" aria-live="polite" data-newsroom-feed></section>
+    <section class="newsroom-feed" id="articles" aria-live="polite" data-newsroom-feed></section>
     <p class="newsroom-empty" data-newsroom-empty hidden>暂时没有已发布的文章。</p>
     <button class="newsroom-more" type="button" data-newsroom-more hidden>加载更多</button>
   </main>
-  <script src="../assets/js/pccs-home.js?v=20261128-1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="../admin/supabase-config.js"></script><script src="../assets/js/newsroom.js?v=9"></script>
+  <script src="../assets/js/pccs-home.js?v=20261129-5"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="../admin/supabase-config.js"></script><script src="../assets/js/newsroom.js?v=10"></script>
 </body>
 </html>

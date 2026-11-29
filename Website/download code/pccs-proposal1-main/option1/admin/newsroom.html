@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>PCCS Content Admin — Newsroom</title><link rel="stylesheet" href="admin.css?v=24"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>PCCS Content Admin — Newsroom</title><link rel="stylesheet" href="admin.css?v=26"></head>
 <body>
   <section id="auth-screen" class="auth-screen"><div class="auth-card"><p class="eyebrow">PCCS CONTENT ADMIN</p><h1>Sign in to edit content.</h1><p>Use the email and password created in Supabase Authentication.</p><form id="login-form"><label class="auth-field">Email<input id="login-email" type="email" autocomplete="email" required></label><label class="auth-field">Password<input id="login-password" type="password" autocomplete="current-password" required></label><button class="button button-primary" type="submit">Sign in</button></form><p id="login-status" class="status"></p></div></section>
   <div id="admin-app" class="admin-app" hidden>
@@ -18,12 +18,15 @@
             <div id="archive-docx-progress" class="newsroom-archive-progress" hidden></div>
           </div>
         </details>
-        <section class="editor"><div class="newsroom-admin-tools"><input id="article-search" type="search" placeholder="Search titles"><select id="article-status-filter"><option value="all">All statuses</option><option value="draft">Draft</option><option value="review">Review</option><option value="published">Published</option><option value="archived">Archived</option></select></div><div id="article-list" class="newsroom-admin-list"></div></section>
+        <section class="editor"><div class="newsroom-admin-tools"><input id="article-search" type="search" placeholder="Search titles"><select id="article-year-filter" aria-label="Filter by event year"><option value="all">All years</option></select><select id="article-status-filter"><option value="all">All statuses</option><option value="draft">Draft</option><option value="review">Review</option><option value="published">Published</option><option value="archived">Archived</option></select></div><div id="article-list" class="newsroom-admin-list"></div></section>
       </section>
       <section id="newsroom-editor-view" hidden>
         <section class="newsroom-editor-toolbar">
           <button class="button button-secondary" id="back-button" type="button">← All articles</button>
-          <div class="language-tabs" role="tablist" aria-label="Article language"><button class="language-tab is-active" data-language="en" type="button">English</button><button class="language-tab" data-language="zh" type="button">中文</button></div>
+          <div class="newsroom-language-tools">
+            <div class="language-tabs" role="tablist" aria-label="Article language"><button class="language-tab is-active" data-language="en" type="button">English</button><button class="language-tab" data-language="zh" type="button">中文</button></div>
+            <button class="button button-secondary newsroom-duplicate-language" id="duplicate-language-button" type="button">Copy English → 中文</button>
+          </div>
           <div class="actions"><button class="button button-secondary" id="preview-button" type="button">Preview article ↗</button><button class="button button-primary" id="save-article-button" type="button">Save article</button></div>
         </section>
         <section class="newsroom-visual-editor newsroom-form">
@@ -83,6 +86,6 @@
       <p id="status" class="status"></p>
     </main>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="https://cdn.jsdelivr.net/npm/mammoth@1.10.0/mammoth.browser.min.js"></script><script src="supabase-config.js"></script><script src="sidebar-counts.js?v=4"></script><script src="newsroom.js?v=12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="https://cdn.jsdelivr.net/npm/mammoth@1.10.0/mammoth.browser.min.js"></script><script src="supabase-config.js"></script><script src="sidebar-counts.js?v=4"></script><script src="newsroom.js?v=14"></script>
 </body>
 </html>
