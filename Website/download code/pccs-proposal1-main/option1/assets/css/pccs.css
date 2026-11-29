@@ -364,6 +364,8 @@
     .news-card{
       top:auto;right:auto;left:20px;bottom:24px;
       width:min(360px,calc(100% - 40px));
+      scale:.6;
+      transform-origin:left bottom;
     }
     .news-card img{height:auto;aspect-ratio:376 / 245;object-fit:cover;}
     .news-card-body{height:auto;padding:12px 10px 12px;}
@@ -543,7 +545,7 @@
     .badge-head{margin-bottom:34px;}
     .badge-head h2{font-size:clamp(28px,8vw,40px);}
     .badge-image{border-radius:16px;aspect-ratio:auto;min-height:420px;}
-    .badge-quote{padding:0 22px;}
+    #ourwork .badge-quote{width:50%;max-width:none;box-sizing:border-box;padding:0 0 0 22px;}
     .badge-quote p{font-size:19px;}
     .badge-copy{margin-top:40px;}
     .badge-copy-col p{font-size:clamp(20px,6.5vw,28px);line-height:1.35;}
@@ -731,7 +733,7 @@
     .sustainability-stats strong{font-size:clamp(18px,5vw,28px);}
     .sustainability-panel{border-radius:14px;padding:22px 18px;}
     .careers-media{border-radius:16px;aspect-ratio:4/5;}
-    .careers-card{margin:10px;padding:20px;border-radius:12px;}
+    #careers .careers-card{position:absolute;left:0;right:0;bottom:0;max-width:none;margin:10px;padding:20px;border-radius:12px;}
     .foot-lower-right{grid-template-columns:1fr;gap:28px;}
   }
 
