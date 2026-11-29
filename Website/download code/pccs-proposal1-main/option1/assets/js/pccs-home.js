@@ -70,7 +70,7 @@
     var home = r + (isCnPage ? 'index-cn.html' : 'index.html');
     var langEn = sub ? englishFile : 'index.html';
     var langCn = sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html';
-    var story   = home + '#story';
+    var story   = home;
     var page = function(name) { return p + (isCnPage ? name.replace(/\.html$/, '-cn.html') : name); };
     var contact = page('contact.html');
     var storyCurrent = (!sub && (file === 'index.html' || file === 'index-cn.html')) ? ' aria-current="page"' : '';
@@ -113,7 +113,7 @@
           '<a href="' + contact + '" data-t="nav.contact"></a>' +
         '</div>' +
         '<div class="mobile-menu-foot">' +
-          '<span>Engineering Future</span>' +
+          '<span data-t="foot.belief">Engineering Future</span>' +
           '<span>' +
             '<a class="lang-btn" data-lang="en" href="' + langEn + '">EN</a> · ' +
             '<a class="lang-btn" data-lang="cn" href="' + langCn + '">中文</a>' +
@@ -127,7 +127,7 @@
   /* ============ HOME ENTRY POSITION ============
      The browser can restore the last scroll position when a page is opened
      again. A logo click is a Home-page entry, so Home must always begin at
-     the hero. Hash links such as Story keep their intended anchor position.
+     the hero. Deliberate subsection links keep their intended anchor position.
   ============================================== */
   (function(){
     var path = window.location.pathname;
@@ -162,7 +162,7 @@
     var englishFile = file.replace(/-cn\.html$/, '.html');
     var home = r + (isCnPage ? 'index-cn.html' : 'index.html');
     var page = function(name) { return p + (isCnPage ? name.replace(/\.html$/, '-cn.html') : name); };
-    var story = home + '#story';
+    var story = home;
     var contact = page('contact.html');
     var footer =
       '<footer class="foot" id="contact" data-footer-version="20261129-5">' +
@@ -369,11 +369,11 @@
     'nav.menu': '菜单',
 
     'hero.eyebrow': 'PCCS集团',
-    'hero.line1': '以工程，',
-    'hero.line2': '<span class="g">创造可能</span>',
+    'hero.line1': '以工程',
+    'hero.line2': '<span class="g">创造未来</span>',
     'hero.subline': '世界穿着我们的作品。',
     'news.tag': '我们做什么',
-    'news.headline': '你的概念。我们的工程能力。',
+    'news.headline': '你的概念，我们的工程能力。',
     'hero.foot1': 'PCCS集团 · 创立于1973年 · 马交所代码 6068',
     'hero.foot2': '设计 · 精工 · 交付',
 
@@ -405,7 +405,7 @@
     'nums.stat4': '样品 / 年',
 
     'sus.eyebrow': '永续未来',
-    'sus.h2': '<span class="line">说到做到。</span><span class="line g">数字为证。</span>',
+    'sus.h2': '<span class="line">说到做到</span><span class="line g">数字为证</span>',
     'sus.body': '自 FY2018 起，按马来西亚交易所标准报告。本网站数据均取自已公布的可持续发展声明。',
     'sus.stat1': '吨 CO₂e 温室气体',
     'sus.stat2': '吉焦能源',
@@ -418,7 +418,7 @@
     'sus.cert': '框架与认证：GRS · RCS · OEKO-TEX · ZDHC · Higg FEM · 柬埔寨 Better Factories · WRAP 金奖 2025 · 柬埔寨绿色工业奖 2025（银奖）。',
     'sus.note': '',
 
-    'grp.eyebrow': '一套体系 ——「以工程，创造可能」',
+    'grp.eyebrow': '一套体系 ——「以工程，创造未来」',
     'grp.h2': '一门专业，<br>多种未来。',
     'grp1.tag': '每一件，皆以工程铸就',
     'grp1.title': '科技运动服',
@@ -445,7 +445,7 @@
     'career.body': '全球最大的运动品牌，就在这里铸就出来——由那些裁剪、织造、印花、缝制、测试和发货的人。那不是工厂活，那是工程，以百万计的规模。',
     'career.btn': '探索职业机会 <span>→</span>',
 
-    'foot.belief': '以工程，创造可能',
+    'foot.belief': '以工程，创造未来',
     'foot.nav.story': '品牌故事',
     'foot.nav.whatwedo': '核心业务',
     'foot.nav.ourwork': '合作案例',
@@ -610,7 +610,7 @@
     if (document.body.classList.contains('page-document') && document.querySelector('.ow-hero')) {
       document.title = '我们的作品 · PCCS Group';
       html('.ow-eyebrow', '我们的作品');
-      html('.ow-hero-h1', '<span class="line">我们的作品。</span><span class="line g">成就他们的品牌。</span>');
+      html('.ow-hero-h1', '<span class="line">我们的作品</span><span class="line g">成就他们的品牌</span>');
       html('.ow-hero-sub', '五十年来，PCCS 为全球顶尖品牌制造专业运动服。他们的名字印在产品上，我们的标准融入产品中。这就是我们的工作。');
       html('.ow-hero-statline', '<span>室内运动服供应商排名前三</span><span class="sep" aria-hidden="true">·</span><span>覆盖 30+ 个国家</span><span class="sep" aria-hidden="true">·</span><span>50+ 项专利</span><span class="sep" aria-hidden="true">·</span><span>四个生产国</span>');
       html('.ow-belief-quote', '每一个伟大品牌的印记，<br><em>背后都有我们的标准。</em>');
@@ -638,7 +638,7 @@
       html('.manifesto-kicker', '企业宣言');
       html('.manifesto-h2', '有些企业追逐未来，<br>而我们，<br>用工程造就未来。');
       html('.onesys-kicker', '集团业务');
-      html('.onesys-h2', '以工程<br><em>创造未来</em>');
+      html('.onesys-h2', '以工程，<br><em>创造未来</em>');
       html('.story-kicker', '我们的故事');
       html('.story-h2', '从三台缝纫机，<br>走到世界的球场。');
       html('.footprint-kicker', '全球布局');
@@ -676,7 +676,7 @@
     if (document.body.classList.contains('sustainability-page')) {
       document.title = '永续未来 · PCCS Group';
       html('.sustainability-hero .eyebrow', '永续未来');
-      html('.sustainability-hero h1', '<span class="line">说到做到。</span><span class="line g">数字为证。</span>');
+      html('.sustainability-hero h1', '<span class="line">说到做到</span><span class="line g">数字为证</span>');
       html('.belief-copy p', '永续，不只是我们衡量的事情。更是我们回馈的行动。');
       textAll('.sec-k', ['报告指标','重点领域','社区案例与里程碑行动','超越生产线']);
       html('.giving-back-heading', '回馈社会。');
