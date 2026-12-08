@@ -175,13 +175,13 @@
   var categories = isZh ? [
     { id: 'governance', label: '企业管治' },
     { id: 'announcements', label: '公司公告', href: 'https://www.bursamalaysia.com/market/listed-companies/company-announcements/subscribe/6068/option1/', external: true },
-    { id: 'agm', label: '股东大会摘要' },
+    { id: 'agm', label: '股东大会（AGM/EGM）' },
     { id: 'quarterly', label: '季度财务报告' },
     { id: 'annual', label: '年度财务报告' }
   ] : [
     { id: 'governance', label: 'Corporate Governance' },
     { id: 'announcements', label: 'Company Announcements', href: 'https://www.bursamalaysia.com/market/listed-companies/company-announcements/subscribe/6068/option1/', external: true },
-    { id: 'agm', label: 'AGM Summary' },
+    { id: 'agm', label: 'AGM/EGM' },
     { id: 'quarterly', label: 'Quarterly Financial Report' },
     { id: 'annual', label: 'Annual Financial Report' }
   ];
@@ -190,9 +190,33 @@
   var categoryNav = root.querySelector('[data-investor-categories]');
   var documentPanel = root.querySelector('[data-investor-documents]');
   var select = root.querySelector('[data-investor-select]');
-  var labels = isZh ? { annual: '年度财务报告', quarterly: '季度财务报告', governance: '企业管治', agm: '股东大会摘要' } : { annual: 'Annual Financial Report', quarterly: 'Quarterly Financial Report', governance: 'Corporate Governance', agm: 'AGM Summary' };
+  var labels = isZh ? { annual: '年度财务报告', quarterly: '季度财务报告', governance: '企业管治', agm: '股东大会（AGM/EGM）' } : { annual: 'Annual Financial Report', quarterly: 'Quarterly Financial Report', governance: 'Corporate Governance', agm: 'AGM/EGM' };
   var descriptions = isZh ? { annual: '年度报告、声明、管治报告及股东大会相关文件。', quarterly: '按报告期间整理的季度财务报告。', governance: '政策、章程及委员会职权范围。', agm: '股东大会会议记录、摘要及股东问询回复。' } : { annual: 'Annual reports, statements, governance reports and supporting AGM documents.', quarterly: 'Quarterly financial reports arranged by reporting period.', governance: 'Policies, charters and committee terms of reference.', agm: 'AGM minutes, summaries and responses to shareholder queries.' };
+  var legacyPages = { annual: '10.html', quarterly: '14.html', agm: '27.html', governance: '48.html' };
   function escapeHtml(value) { return value.replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function requestedCategory() {
+    var requested = new URLSearchParams(window.location.search).get('category');
+    if (['annual', 'quarterly', 'governance', 'agm'].indexOf(requested) !== -1) return requested;
+    var legacyMatch = window.location.pathname.match(/\/lists\/(10|14|27|48)\.html$/);
+    return legacyMatch ? ({ '10': 'annual', '14': 'quarterly', '27': 'agm', '48': 'governance' })[legacyMatch[1]] : 'annual';
+  }
+  function legacyUrl(type) {
+    var siteRoot = window.location.pathname.replace(/\/(?:pages|lists)\/[^/]*$/, '');
+    return siteRoot + '/lists/' + legacyPages[type];
+  }
+  function showLegacyUrl(type, mode) {
+    if (!window.history || !window.history.pushState) return;
+    window.history[mode === 'replace' ? 'replaceState' : 'pushState']({ investorCategory: type }, '', legacyUrl(type));
+  }
+  function scrollToLegacyTarget(id) {
+    function scroll() {
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+    window.requestAnimationFrame(scroll);
+    if (document.readyState === 'complete') window.setTimeout(scroll, 100);
+    else window.addEventListener('load', function () { window.setTimeout(scroll, 100); }, { once: true });
+  }
   function titleOf(file) {
     return file.replace(/\.pdf$/i, '');
   }
@@ -207,20 +231,31 @@
     files.forEach(function (file) { var key = yearOf(file); (groups[key] || (groups[key] = [])).push(file); });
     return Object.keys(groups).sort(function (a, b) { return b.localeCompare(a, undefined, { numeric: true }); }).map(function (key) { return { label: key, files: groups[key].sort(function (a, b) { return a.localeCompare(b); }) }; });
   }
-  function renderCategory(type) {
+  function renderCategory(type, historyMode) {
     var groups = groupFiles(type);
     documentPanel.innerHTML = '<div class="investor-doc-head"><div><div class="page-card-kicker">' + (isZh ? '文件库' : 'Document library') + '</div><h2>' + labels[type] + '</h2><p>' + descriptions[type] + '</p></div></div>' + groups.map(function (group) { return '<section class="investor-doc-group investor-doc-group-open"><h3 class="investor-year-heading">' + escapeHtml(group.label) + '</h3><div class="investor-doc-list">' + group.files.map(function (file) { return '<a class="investor-doc-row" href="../documents/' + type.replace('governance', 'corporate-governance') .replace('agm', 'agm-summary').replace('annual', 'annual-reports').replace('quarterly', 'quarterly-reports') + '/' + encodeURIComponent(file) + '" target="_blank" rel="noopener"><span class="investor-doc-title">' + escapeHtml(titleOf(file)) + '</span><span class="investor-doc-meta">PDF <span aria-hidden="true">↗</span></span></a>'; }).join('') + '</div></section>'; }).join('');
     root.querySelectorAll('[data-investor-category]').forEach(function (button) { button.classList.toggle('active', button.getAttribute('data-investor-category') === type); });
     if (select) select.value = type;
+    if (historyMode) showLegacyUrl(type, historyMode);
   }
   categories.forEach(function (category) {
     var item = document.createElement(category.href ? 'a' : 'button');
     item.className = 'investor-category'; item.textContent = category.label;
     if (category.href) { item.href = category.href; if (category.external) { item.target = '_blank'; item.rel = 'noopener'; } }
-    else { item.type = 'button'; item.setAttribute('data-investor-category', category.id); item.addEventListener('click', function () { renderCategory(category.id); }); }
+    else { item.type = 'button'; item.setAttribute('data-investor-category', category.id); item.addEventListener('click', function () { renderCategory(category.id, 'push'); }); }
     categoryNav.appendChild(item);
     if (select) { var option = document.createElement('option'); option.value = category.id; option.textContent = category.label; if (!category.href) select.appendChild(option); }
   });
-  if (select) select.addEventListener('change', function () { renderCategory(select.value); });
-  renderCategory('annual');
+  if (select) select.onchange = function () { renderCategory(select.value, 'push'); };
+  var initialCategory = requestedCategory();
+  var enteredThroughLegacyRoute = /\/lists\/(10|14|27|48)\.html$/.test(window.location.pathname) || new URLSearchParams(window.location.search).has('category');
+  renderCategory(initialCategory, enteredThroughLegacyRoute ? 'replace' : '');
+  if (enteredThroughLegacyRoute) scrollToLegacyTarget('documents');
+  var enteredLeadershipRoute = /\/lists\/24\.html$/.test(window.location.pathname) || new URLSearchParams(window.location.search).get('section') === 'leadership';
+  if (enteredLeadershipRoute && window.history && window.history.replaceState) {
+    var siteRoot = window.location.pathname.replace(/\/(?:pages|lists)\/[^/]*$/, '');
+    window.history.replaceState({ investorSection: 'leadership' }, '', siteRoot + '/lists/24.html');
+    scrollToLegacyTarget('leadership');
+  }
+  window.addEventListener('popstate', function () { renderCategory(requestedCategory()); });
 })();
