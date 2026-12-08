@@ -755,3 +755,22 @@
   html[lang="zh-CN"] .num-l{letter-spacing:normal;}
   /* Give the tight hero headline a touch more leading in Chinese. */
   html[lang="zh-CN"] .hero-content h1{line-height:1.04;}
+  /* Collapse empty translation slots (e.g. hero.line2 is empty in Chinese). */
+  .hero-content h1 .line:empty{display:none;}
+  /* Shrink the Chinese full-stop in the hero headline and drop it to the
+     baseline of 未来 — the CJK 。 glyph natively sits in the lower-left of
+     its em-box, so at small sizes it appears to float above the text. */
+  .hp,h1 .hp,h2 .hp{
+    display:inline-block !important;
+    font-size:.5em !important;
+    margin-left:.02em;
+    transform:translateY(.1em);
+    vertical-align:baseline;
+    letter-spacing:normal;
+  }
+  /* Shrink full-width CJK punctuation (。，、！？：；) so it doesn't visually
+     overpower surrounding Han characters. "halt" activates half-width metrics. */
+  html[lang="zh-CN"]{
+    font-feature-settings:"halt" 1;
+    text-spacing-trim:trim-both;
+  }

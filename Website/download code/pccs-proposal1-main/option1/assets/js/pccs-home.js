@@ -18,26 +18,26 @@
     var pagePath = function(name){ return name === 'index.html' ? '/' : (sub ? '/pages/' + name : '/' + name); };
     var url = base + pagePath(file);
     var descriptions = {
-      'index.html': ['PCCS Group Berhad designs, develops and manufactures technical sportswear and performance apparel through an engineering-led global supply chain.', 'PCCS 集团有限公司以工程为核心，设计、开发并制造技术运动服装及高性能服饰，服务全球供应链。'],
-      'group.html': ['Learn about PCCS Group Berhad, its history, leadership, structure, and engineering-led approach to technical sportswear manufacturing.', '了解 PCCS 集团有限公司的历史、领导团队、集团结构，以及以工程为核心的技术运动服装制造能力。'],
-      'engineering.html': ['Explore PCCS technical sportswear engineering capabilities, from materials and development through manufacturing, testing, and delivery.', '探索 PCCS 从材料与开发到制造、测试及交付的技术运动服装工程能力。'],
-      'sustainability.html': ['Read about PCCS Group sustainability priorities, operating practices, and progress across its manufacturing network.', '了解 PCCS 集团在制造网络中的可持续发展重点、运营实践与进展。'],
-      'investors.html': ['Find official PCCS Group Berhad investor relations information, annual reports, governance documents, AGM materials, and disclosures.', '查阅 PCCS 集团有限公司官方投资者关系资料、年报、治理文件、股东大会资料及公告。'],
-      'careers.html': ['Explore current careers and job openings at PCCS Group, including roles, locations, teams, requirements, and application details.', '探索 PCCS 集团当前职位与职业机会，包括职位、地点、团队、资格要求及申请资料。'],
+      'index.html': ['PCCS Group Berhad designs, develops and manufactures technical sportswear and performance apparel through an engineering-led global supply chain.', '成工业集团以工程为核心，设计、开发并制造技术运动服装及高性能服饰，服务全球供应链。'],
+      'group.html': ['Learn about PCCS Group Berhad, its history, leadership, structure, and engineering-led approach to technical sportswear manufacturing.', '了解成工业集团的历史、领导团队、集团结构，以及以工程为核心的技术运动服装制造能力。'],
+      'engineering.html': ['Explore PCCS technical sportswear engineering capabilities, from materials and development through manufacturing, testing, and delivery.', '探索成工业从材料与开发到制造、测试及交付的技术运动服装工程能力。'],
+      'sustainability.html': ['Read about PCCS Group sustainability priorities, operating practices, and progress across its manufacturing network.', '了解成工业集团在制造网络中的可持续发展重点、运营实践与进展。'],
+      'investors.html': ['Find official PCCS Group Berhad investor relations information, annual reports, governance documents, AGM materials, and disclosures.', '查阅成工业集团官方投资者关系资料、年报、治理文件、股东大会资料及公告。'],
+      'careers.html': ['Explore current careers and job openings at PCCS Group, including roles, locations, teams, requirements, and application details.', '探索成工业集团当前职位与职业机会，包括职位、地点、团队、资格要求及申请资料。'],
       'newsroom.html': ['Read company, people, community, training, and sustainability stories from across PCCS Group.', '阅读 PCCS 集团的企业动态、人物故事、公益行动、安全培训及可持续发展资讯。'],
       'article.html': ['Read the latest company and community story from PCCS Group.', '阅读 PCCS 集团的最新企业与社区故事。'],
-      'contact.html': ['Contact PCCS Group Berhad for corporate, manufacturing, investor, partnership, and career enquiries.', '联系 PCCS 集团有限公司，咨询企业、制造、投资者、合作伙伴及职业机会事项。']
+      'contact.html': ['Contact PCCS Group Berhad for corporate, manufacturing, investor, partnership, and career enquiries.', '联系成工业集团，咨询企业、制造、投资者、合作伙伴及职业机会事项。']
     };
     var titles = {
-      'index.html': ['PCCS Group Berhad — Technical Sportswear Manufacturing', 'PCCS 集团有限公司 — 技术运动服装制造'],
-      'group.html': ['Our Group — PCCS Group Berhad', '我们的集团 — PCCS 集团有限公司'],
-      'engineering.html': ['Technical Sportswear Engineering — PCCS Group', '技术运动服装工程 — PCCS 集团'],
-      'sustainability.html': ['Sustainability — PCCS Group Berhad', '可持续发展 — PCCS 集团有限公司'],
-      'investors.html': ['Investor Relations — PCCS Group Berhad 6068', '投资者关系 — PCCS 集团有限公司 6068'],
-      'careers.html': ['Careers at PCCS Group — Open Positions', 'PCCS 集团职业机会 — 招聘职位'],
+      'index.html': ['PCCS Group Berhad — Technical Sportswear Manufacturing', '成工业集团 — 技术运动服装制造'],
+      'group.html': ['Our Group — PCCS Group Berhad', '我们的集团 — 成工业集团'],
+      'engineering.html': ['Technical Sportswear Engineering — PCCS Group', '技术运动服装工程 — 成工业集团'],
+      'sustainability.html': ['Sustainability — PCCS Group Berhad', '可持续发展 — 成工业集团'],
+      'investors.html': ['Investor Relations — PCCS Group Berhad 6068', '投资者关系 — 成工业集团 6068'],
+      'careers.html': ['Careers at PCCS Group — Open Positions', '成工业集团职业机会 — 招聘职位'],
       'newsroom.html': ['Newsroom — PCCS Group Berhad', '新闻中心 — PCCS 集团有限公司'],
       'article.html': ['Newsroom article — PCCS Group Berhad', '新闻文章 — PCCS 集团有限公司'],
-      'contact.html': ['Contact PCCS Group Berhad', '联系 PCCS 集团有限公司']
+      'contact.html': ['Contact PCCS Group Berhad', '联系成工业集团']
     };
     var description = (descriptions[englishFile] || descriptions['index.html'])[cn ? 1 : 0];
     var title = (titles[englishFile] || titles['index.html'])[cn ? 1 : 0];
@@ -224,7 +224,7 @@
 
       'hero.eyebrow': 'PCCS Group',
       'hero.line1': 'Engineering',
-      'hero.line2': '<span class="g">Future</span>',
+      'hero.line2': '<span class="g">Future.</span>',
       'hero.subline': 'The world wears our work.',
       'news.tag': 'What We Do',
       'news.headline': 'Your concept. Our engineering.',
@@ -260,6 +260,7 @@
 
       'sus.eyebrow': 'Sustainability',
       'sus.h2': '<span class="line">Made responsibly.</span><span class="line g">Measured honestly.</span>',
+      'sus.heroH1': '<span class="line">Made responsibly.</span><span class="line g">Measured honestly.</span>',
       'sus.body': 'Since FY2018, to Bursa Malaysia’s standard. The figures on this site come from our published sustainability statements.',
       'sus.stat1': 'tCO₂e GHG',
       'sus.stat2': 'GJ energy',
@@ -370,30 +371,30 @@
     'nav.contact': '联系我们',
     'nav.menu': '菜单',
 
-    'hero.eyebrow': 'PCCS集团',
-    'hero.line1': '以工程',
-    'hero.line2': '<span class="g">创造未来</span>',
+    'hero.eyebrow': '成工业集团',
+    'hero.line1': '智造<span class="g">未来<span class="hp">。</span></span>',
+    'hero.line2': '',
     'hero.subline': '世界穿着我们的作品。',
     'news.tag': '我们做什么',
-    'news.headline': '你的概念，我们的工程能力。',
-    'hero.foot1': 'PCCS集团 · 创立于1973年 · 马交所代码 6068',
+    'news.headline': '您的概念，我们的工程能力。',
+    'hero.foot1': '成工业集团 · 创立于1973年 · 马来西亚交易所代码 6068',
     'hero.foot2': '设计 · 精工 · 交付',
 
     'belief.body': '人们所穿的品牌背后，是由创意、细节与交付组成的完整链路。从球场上的球衣到领口里的标签，我们帮助客户将概念转化为值得信赖的产品。',
     'belief.btn': '工程能力 <span>→</span>',
 
-    'badge.eyebrow': '标识工艺',
-    'badge.h2': '你赋予徽章意义，<br>我们赋予它品质。',
+    'badge.eyebrow': '特殊工艺',
+    'badge.h2': '您赋予徽章意义，<br>我们赋予它品质。',
     'badge.quote': '<span class="w">一枚徽章，须经得起长年穿着与五十次洗涤，</span> <span class="g">不开裂、不翘边、不褪色。</span>',
     'badge.cite': '这是工程，不是装饰',
-    'badge.body1': '一枚标识，最见真章。一个标志须经得起长年穿着与五十次洗涤，不开裂、不翘边、不褪色。这是工程，而非装饰。',
+    'badge.body1': '特殊工艺，最见真章。一个标志须经得起长年穿着与五十次洗涤，不开裂、不翘边、不褪色。这是工程，而非装饰。',
     'badge.body2': '裁布人人皆可，官方队徽却只托付给达到品牌标准的制造者——而这份资格，属于我们。',
 
     'wtd.eyebrow': '工程能力',
-    'wtd.h2': '你负责构想，<br>技术实现交给我们。',
+    'wtd.h2': '您负责构想，<br>技术实现交给我们。',
     'wtd.btn': '完整工程能力 <span>→</span>',
     'wtd1.title': '产品开发',
-    'wtd1.body': '好点子，只有变成可量产的技术方案，才算真正的好产品。我们将需求、草图或参考转化为工厂可投产的技术流程，以及供你审定的实物样品。',
+    'wtd1.body': '好点子，只有变成可量产的技术方案，才算真正的好产品。我们将需求、草图或参考转化为工厂可投产的技术流程，以及供您审定的实物样品。',
     'wtd2.title': '材料选型',
     'wtd2.body': '性能，始于纱线。弹力、吸湿、克重、耐用——每项性能都在面料中定型，早于第一片衣片的裁剪。',
     'wtd3.title': '制造与质量',
@@ -407,8 +408,9 @@
     'nums.stat4': '每年样品（万件）',
 
     'sus.eyebrow': '永续未来',
-    'sus.h2': '<span class="line">说到做到，</span><br><span class="line g">数字为证。</span>',
-    'sus.body': '自 FY2018 起，按马来西亚交易所标准报告。本网站数据均取自已公布的可持续发展声明。',
+    'sus.h2': '<span class="line">说到做到，</span><br><span class="line g">数字为证<span class="hp">。</span></span>',
+    'sus.heroH1': '<span class="line">说到做到<span class="hp">。</span></span><span class="line g">数字为证<span class="hp">。</span></span>',
+    'sus.body': '自 2018 财年起，按马来西亚交易所标准报告。本网站数据均取自已公布的可持续发展声明。',
     'sus.stat1': '吨 CO₂e 温室气体',
     'sus.stat2': '吉焦能源',
     'sus.stat3': '千瓦时可再生太阳能',
@@ -420,11 +422,11 @@
     'sus.cert': '框架与认证：GRS · RCS · OEKO-TEX · ZDHC · Higg FEM · 柬埔寨 Better Factories · WRAP 金奖 2025 · 柬埔寨绿色工业奖 2025（银奖）。',
     'sus.note': '',
 
-    'grp.eyebrow': '一套体系 ——「以工程，创造未来」',
+    'grp.eyebrow': '一套体系 ——「智造未来」',
     'grp.h2': '一门专业，<br>多种未来。',
     'grp1.tag': '每一件，皆以工程铸就',
     'grp1.title': '科技运动服',
-    'grp1.body': '从面料到标识，一手包办——设计、研发、打样、制作、验证、生产与交付。',
+    'grp1.body': '从面料到特殊工艺，一手包办——设计、研发、打样、制作、验证、生产与交付。',
     'grp2.tag': '以专业，护生命',
     'grp2.title': 'La Prima 医疗',
     'grp2.body': '专注医疗器械与健康科技，为亚太地区带来更好的医疗方案。',
@@ -434,7 +436,7 @@
 
     'inv.eyebrow': '投资者',
     'inv.h2': '掌握更多环节。<br><span class="g">以平台创造价值。</span>',
-    'inv.body': 'PCCS 为全球最大的品牌制造技术运动服——并正逐步掌握产业链中更具价值的环节：开发、标识，如今还有面料。随着能力边界不断拓展，PCCS 正从裁剪缝纫制造商，走向更完整的产品与材料平台。',
+    'inv.body': '成工业为全球最大的品牌制造技术运动服——并正逐步掌握产业链中更具价值的环节：开发、特殊工艺，如今还有面料。随着能力边界不断拓展，成工业正从裁剪缝纫制造商，走向更完整的产品与材料平台。',
     'inv.btn': '投资者关系 <span>→</span>',
     'snap.title': '马来西亚交易所 · 6068',
     'snap.lab1': '当前股价',
@@ -443,11 +445,11 @@
     'snap.lab4': '发布审批',
 
     'career.eyebrow': '人才招聘',
-    'career.h2': '来吧，让世界<br>穿上你的作品。',
+    'career.h2': '来吧，让世界<br>穿上您的作品。',
     'career.body': '全球最大的运动品牌，就在这里铸就出来——由那些裁剪、织造、印花、缝制、测试和发货的人。那不是工厂活，那是工程，以百万计的规模。',
     'career.btn': '探索职业机会 <span>→</span>',
 
-    'foot.belief': '以工程，创造未来',
+    'foot.belief': '智造未来',
     'foot.nav.story': '品牌故事',
     'foot.nav.whatwedo': '核心业务',
     'foot.nav.ourwork': '合作案例',
@@ -457,7 +459,7 @@
     'foot.nav.investors': '投资者关系 <span class="ar">↗</span>',
     'foot.nav.careers': '加入我们',
     'foot.nav.contact': '联系我们',
-    'foot.desc': '全球顶级品牌信赖的幕后之手。五十年来，我们设计、装饰、交付那些值得被骄傲穿上的标志。',
+    'foot.desc': '全球顶级品牌信赖的幕后之手。五十多年来，我们设计、装饰、交付那些值得被骄傲穿上的标志。',
     'foot.h4.company': '公司',
     'foot.h4.stakeholders': '利益相关方',
     'foot.h4.contact': '联系方式',
@@ -479,7 +481,7 @@
     'foot.link.overview': '概览',
     'foot.link.development': '产品研发',
     'foot.link.material': '材料统筹',
-    'foot.link.mark': '标识工艺',
+    'foot.link.mark': '特殊工艺',
     'foot.link.specialcraft': '特殊工艺',
     'foot.link.quality': '制造与质量',
     'foot.link.delivery': '后整与交付',
@@ -499,7 +501,7 @@
     'foot.link.faq': '常见问题',
     'foot.link.allarticles': '全部文章',
     'foot.link.browsecategory': '按类别浏览',
-    'foot.copyright': '© 2026 PCCS Group Berhad（马交所代码：6068）。保留所有权利。',
+    'foot.copyright': '© 2026 PCCS Group Berhad（马来西亚交易所代码：6068）。保留所有权利。',
   });
 
   function setLang(lang) {
@@ -593,10 +595,10 @@
     }
 
     if (document.body.classList.contains('engineering-page')) {
-      document.title = '工程能力 · PCCS Group';
+      document.title = '工程能力 · 成工业集团';
       html('.eng-hero-kicker', '核心业务');
-      html('.eng-hero-h1', '<span class="line">你的概念</span><span class="line"><span class="accent">我们以工程实现</span></span>');
-      html('.eng-hero-lead', '你的灵感，是一切的起点。真正的挑战，在于将其转化为百万件经得起市场与消费者检验的成品——赋予其品牌质感，注入我们的技术内核；从面料甄选、版型设计到特殊工艺，每一个细节都缺一不可。成工业集团正不断强化对这条价值链的自主掌控。');
+      html('.eng-hero-h1', '<span class="line">您的概念<span class="hp">。</span></span><span class="line"><span class="accent">我们以工程实现<span class="hp">。</span></span></span>');
+      html('.eng-hero-lead', '您的灵感，是一切的起点。真正的挑战，在于将其转化为百万件经得起市场与消费者检验的成品——赋予其品牌质感，注入我们的技术内核；从面料甄选、版型设计到特殊工艺，每一个细节都缺一不可。成工业集团正不断强化对这条价值链的自主掌控。');
       if (document.querySelector('.eng-hero-lead')) document.querySelector('.eng-hero-lead').style.fontSize = 'clamp(15px,1.35vw,22px)';
       html('.eng-chain-header .sec-k', '价值链');
       html('.eng-chain-header .sec-h2', '从创意到量产，<br>成工业的工程能力覆盖全链路。');
@@ -607,10 +609,10 @@
       htmlAll('.eng-subsec-h2', ['创意不经过工程化，<br>终究只是创意。','性能，<br>始于品控把关。','您赋予装饰意义，<br>我们赋予它品质。','质量不是最后一道检验，<br>而是融入每一道工序。','开箱即卖，<br>准时交货。']);
       html('.eng-statement-body', '因此，成工业不断深化核心环节的自主把控。我们每多掌控一环，您的品牌就少一分风险。');
       html('.eng-explore-grid .eng-explore-card:nth-child(1) .eng-explore-h3', '永续未来');
-      html('.eng-explore-grid .eng-explore-card:nth-child(1) .eng-explore-p', '说到做到，数字为证。自 FY2018 起，按马来西亚证券交易所上市规则持续进行可持续发展报告。');
+      html('.eng-explore-grid .eng-explore-card:nth-child(1) .eng-explore-p', '说到做到，数字为证。自 2018 财年起，按马来西亚交易所上市规则持续进行可持续发展报告。');
       html('.eng-explore-grid .eng-explore-card:nth-child(1) .pill-btn', '查看我们的承诺 <span>&rarr;</span>');
       html('.eng-explore-grid .eng-explore-card:nth-child(2) .eng-explore-h3', '投资者关系');
-      html('.eng-explore-grid .eng-explore-card:nth-child(2) .eng-explore-p', '年报、财报与马交所公告，均按上市规则如实披露。');
+      html('.eng-explore-grid .eng-explore-card:nth-child(2) .eng-explore-p', '年报、财报与马来西亚交易所公告，均按上市规则如实披露。');
       html('.eng-explore-grid .eng-explore-card:nth-child(2) .pill-btn', '查看投资者关系 <span>&rarr;</span>');
       html('.eng-explore-grid .eng-explore-card:nth-child(3) .eng-explore-h3', '加入我们');
       html('.eng-explore-grid .eng-explore-card:nth-child(3) .eng-explore-p', '参与创造世界所穿的产品。无论身处哪个岗位，您的每个决定都是工程。');
@@ -618,15 +620,15 @@
     }
 
     if (document.body.classList.contains('page-document') && document.querySelector('.ow-hero')) {
-      document.title = '我们的作品 · PCCS Group';
+      document.title = '我们的作品 · 成工业集团';
       html('.ow-eyebrow', '我们的作品');
-      html('.ow-hero-h1', '<span class="line">我们的作品</span><span class="line g">成就他们的品牌</span>');
-      html('.ow-hero-sub', '五十年来，PCCS 为全球顶尖品牌制造专业运动服。他们的名字印在产品上，我们的标准融入产品中。这就是我们的工作。');
+      html('.ow-hero-h1', '<span class="line">我们的作品<span class="hp">。</span></span><span class="line g">成就他们的品牌<span class="hp">。</span></span>');
+      html('.ow-hero-sub', '五十多年来，成工业为全球顶尖品牌制造专业运动服。他们的名字印在产品上，我们的标准融入产品中。这就是我们的工作。');
       html('.ow-hero-statline', '<span>室内运动服供应商排名前三</span><span class="sep" aria-hidden="true">·</span><span>覆盖 30+ 个国家</span><span class="sep" aria-hidden="true">·</span><span>50+ 项专利</span><span class="sep" aria-hidden="true">·</span><span>四个生产国</span>');
       html('.ow-belief-quote', '每一个伟大品牌的印记，<br><em>背后都有我们的标准。</em>');
-      html('.ow-badge-h2', '你赋予徽章意义。<br>我们赋予它品质。');
+      html('.ow-badge-h2', '您赋予徽章意义。<br>我们赋予它品质。');
       html('.ow-badge-glass-quote', '一枚徽章，须经得起长年穿着与五十次洗涤，不开裂、不翘边、不褪色。这是工程，不是装饰。');
-      textAll('.ow-badge-item h3', ['这是工程，不是装饰','官方队徽，交给值得信赖的人','把标识工艺做成一门生意']);
+      textAll('.ow-badge-item h3', ['这是工程，不是装饰','官方队徽，交给值得信赖的人','把特殊工艺做成一门生意']);
       textAll('.ow-stat-l', ['室内运动服供应商排名前三','出口至 30 多个国家与地区','拥有 50 多项专利','四个生产国']);
       html('.ow-sectors-kicker', '业务领域');
       html('.ow-sectors-h2', '我们的制造，<br>无处不在。');
@@ -634,21 +636,21 @@
       html('.ow-how-h2', '带着标准规格来，<br>或者带着难题来。');
       html('.ow-how-p', '如果您有完整的工艺单，我们保质保量、准时交付；如果您遇到技术瓶颈或亟待开发的新品，我们同样能以工程实力与您协同攻关。从图纸到量产，我们都能接得住。');
       html('.ow-how .pill-btn', '了解工程能力 <span>&rarr;</span>');
-      html('.ow-manifesto-h2', '五十年的验证。<br>融入每一针每一线。');
-      html('.ow-manifesto-sub', '如果您的下一件产品需要规模化的精准制造，我们已经准备了五十年。欢迎与我们谈谈。');
+      html('.ow-manifesto-h2', '五十多年的验证。<br>融入每一针每一线。');
+      html('.ow-manifesto-sub', '如果您的下一件产品需要规模化的精准制造，我们已经准备了五十多年。欢迎与我们谈谈。');
       html('.ow-manifesto-btns .pill-btn-light', '了解工程能力 <span>&rarr;</span>');
     }
 
     if (document.body.classList.contains('page-document') && document.querySelector('.grp-hero')) {
-      document.title = 'PCCS 集团 · PCCS Group';
-      html('.grp-hero-eyebrow', 'PCCS 集团');
-      html('.grp-hero-h1', '<span class="line"><span class="line-inner">一套体系</span></span><span class="line"><span class="line-inner"><em>创造无限未来</em></span></span>');
+      document.title = '成工业集团';
+      html('.grp-hero-eyebrow', '成工业集团');
+      html('.grp-hero-h1', '<span class="line"><span class="line-inner">一套体系<span class="hp">。</span></span></span><span class="line"><span class="line-inner"><em>创造无限未来<span class="hp">。</span></em></span></span>');
       html('.grp-hero-card-label', '关于集团');
-      html('.grp-hero-foot', '<span>PCCS 集团有限公司 · 成立于 1973 年 · 马来西亚交易所 股票代码 6068</span><span>热忱 · 关怀 · 担当 · 永续</span>');
+      html('.grp-hero-foot', '<span>成工业集团 · 成立于 1973 年 · 马来西亚交易所 股票代码 6068</span><span>热忱 · 关怀 · 担当 · 永续</span>');
       html('.manifesto-kicker', '企业宣言');
       html('.manifesto-h2', '有些企业追逐未来，<br>而我们，<br>用工程造就未来。');
       html('.onesys-kicker', '集团业务');
-      html('.onesys-h2', '以工程，<br><em>创造未来。</em>');
+      html('.onesys-h2', '智造<br><em>未来。</em>');
       html('.story-kicker', '我们的故事');
       html('.story-h2', '从三台缝纫机，<br>走到世界的球场。');
       html('.footprint-kicker', '全球布局');
@@ -659,7 +661,7 @@
       html('.values-kicker', '我们的价值观');
       html('.values-intro', '以人为本，传承永续。');
       html('.group-cta-h2', '工程能力，<br>远不止于布料。');
-      html('.group-cta-sub', '探索 PCCS 背后的业务、数据与机会。');
+      html('.group-cta-sub', '探索成工业背后的业务、数据与机会。');
       textAll('.values-name', ['热忱','关怀','担当','永续']);
       textAll('.values-desc', ['我们解决问题，而非仅仅供货。','我们不留任何侥幸。','一单接一单，守住标准。','建设，但不花掉明天。']);
       html('.values-vision', '愿景 —— 一家让每位利益相关者都安心的永续企业集团。<br>使命 —— 为更美好的世界而投资。');
@@ -672,28 +674,28 @@
     }
 
     if (document.body.classList.contains('page-document') && document.querySelector('.inv-hero')) {
-      document.title = '投资者关系 · PCCS Group';
+      document.title = '投资者关系 · 成工业集团';
       html('.inv-hero-kicker', '马来西亚交易所 · 股票代码 6068');
-      html('.inv-hero-h1', '<span class="line">掌控更多</span><span class="line"><span class="accent">创造价值</span></span>');
+      html('.inv-hero-h1', '<span class="line">掌控更多<span class="hp">。</span></span><span class="line"><span class="accent">创造价值<span class="hp">。</span></span></span>');
       html('.inv-hero-sub', '成工业为全球顶尖品牌制造专业运动服饰，并不断向价值链上游延伸：涵盖研发、特殊工艺与面料协同开发。');
       if (document.querySelector('.inv-hero-sub')) document.querySelector('.inv-hero-sub').style.fontSize = 'clamp(14px,1.15vw,19px)';
       html('.inv-kicker', '股权故事');
       html('.inv-thesis-pull', '从成衣制造<br>走向<span class="accent">综合平台。</span>');
-      textAll('.inv-thesis-body > p:not(.zh-tag)', ['成工业集团起初是一家成衣代工企业。五十年来，我们持续向价值链上游延伸：从装饰工艺、产品开发，一路拓展至更专业的领域。价值链每完善一环，客户就少一道外包环节。','尽管市场仍常以传统成衣制造商来看待我们，但集团业务已实质性地转型为掌控设计研发、特殊工艺的综合平台。我们相信，随着核心价值链的不断完善，集团的长期内在价值将得到市场的进一步认可。']);
+      textAll('.inv-thesis-body > p:not(.zh-tag)', ['成工业集团起初是一家成衣代工企业。五十多年来，我们持续向价值链上游延伸：从特殊工艺、产品开发，一路拓展至更专业的领域。价值链每完善一环，客户就少一道外包环节。','尽管市场仍常以传统成衣制造商来看待我们，但集团业务已实质性地转型为掌控设计研发、特殊工艺的综合平台。我们相信，随着核心价值链的不断完善，集团的长期内在价值将得到市场的进一步认可。']);
       html('.inv-contact-intro', '投资者关系垂询：<br><span class="accent">面向投资者、媒体与分析师。</span>');
     }
 
     if (document.body.classList.contains('sustainability-page')) {
-      document.title = '永续未来 · PCCS Group';
+      document.title = '永续未来 · 成工业集团';
       html('.sustainability-hero .eyebrow', '永续未来');
-      html('.sustainability-hero h1', '<span class="line">说到做到</span><span class="line g">数字为证</span>');
+      html('.sustainability-hero h1', '<span class="line">说到做到<span class="hp">。</span></span><span class="line g">数字为证<span class="hp">。</span></span>');
       html('.belief-copy p', '永续发展，不只是衡量成果，更在于持续改善我们的生产方式、关怀员工，并回馈我们所在的社区。');
       textAll('.sec-k', ['报告指标','重点领域','社区案例与里程碑行动','超越生产线']);
       html('.giving-back-heading', '回馈社会。');
     }
 
     if (document.body.classList.contains('careers-page')) {
-      document.title = '加入 PCCS · PCCS Group';
+      document.title = '加入成工业 · 成工业集团';
     }
   })();
 
