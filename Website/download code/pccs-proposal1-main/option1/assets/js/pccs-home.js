@@ -687,7 +687,7 @@
       document.title = '永续未来 · PCCS Group';
       html('.sustainability-hero .eyebrow', '永续未来');
       html('.sustainability-hero h1', '<span class="line">说到做到</span><span class="line g">数字为证</span>');
-      html('.belief-copy p', '永续，不只是我们衡量的事情。更是我们回馈的行动。');
+      html('.belief-copy p', '永续发展，不只是衡量成果，更在于持续改善我们的生产方式、关怀员工，并回馈我们所在的社区。');
       textAll('.sec-k', ['报告指标','重点领域','社区案例与里程碑行动','超越生产线']);
       html('.giving-back-heading', '回馈社会。');
     }

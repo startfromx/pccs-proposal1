@@ -112,12 +112,16 @@
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 4px;
-  background: #edecea;
-  color: var(--muted);
+  background: #e7f1ed;
+  color: var(--green);
 }
 .chain-card.is-client .chain-card-tag {
-  background: transparent;
-  border: 1px solid var(--line);
+  background: #f0f0f0;
+  color: #666;
+}
+.chain-card.is-partner .chain-card-tag {
+  background: #fff4d6;
+  color: #7a5800;
 }
 .chain-card-arrow {
   position: absolute;

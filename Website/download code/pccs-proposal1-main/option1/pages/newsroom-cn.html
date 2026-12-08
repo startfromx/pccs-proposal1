@@ -7,15 +7,22 @@
   <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261129-10"><link rel="stylesheet" href="../assets/css/pccs-pages.css"><link rel="stylesheet" href="../assets/css/newsroom.css?v=17">
+  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261129-10"><link rel="stylesheet" href="../assets/css/pccs-pages.css"><link rel="stylesheet" href="../assets/css/newsroom.css?v=20261208-4">
 </head>
 <body class="page-document newsroom-page">
-  <main class="newsroom-main">
-    <header class="newsroom-head">
-      <p class="newsroom-kicker">成工业新闻中心</p>
-      <h1 class="newsroom-title">来自成工业的故事。</h1>
-      <p class="newsroom-intro">记录集团动态、团队成长、社区行动，以及我们共同创造的下一步。</p>
+  <div class="page newsroom-hero-page">
+    <header class="hero-stage newsroom-hero site-hero" id="heroStage" aria-labelledby="newsroom-hero-title">
+      <div class="hero-frame">
+        <img src="../images/newsroom/newsroom-hero.webp" alt="三名女子身穿同系列瑜伽服一同奔跑" data-parallax="1.0,0.22,18" loading="eager" fetchpriority="high">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="hero-content">
+        <h1 class="newsroom-hero-title" id="newsroom-hero-title"><span class="line">来自成工业的</span><span class="line g">故事。</span></h1>
+        <p class="hero-subline newsroom-hero-intro">记录集团动态、团队成长、社区行动，以及我们共同创造的下一步。</p>
+      </div>
     </header>
+  </div>
+  <main class="newsroom-main">
     <section class="newsroom-tools" id="newsroom-filters" aria-label="筛选新闻文章">
       <div class="newsroom-filter-row">
         <button class="newsroom-filter is-active" type="button" data-newsroom-category="all">全部</button>
@@ -40,6 +47,6 @@
     <p class="newsroom-empty" data-newsroom-empty hidden>暂时没有已发布的文章。</p>
     <button class="newsroom-more" type="button" data-newsroom-more hidden>加载更多</button>
   </main>
-  <script src="../assets/js/pccs-home.js?v=20261129-14"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="../admin/supabase-config.js"></script><script src="../assets/js/newsroom.js?v=10"></script>
+  <script src="../assets/js/pccs-home.js?v=20261208-2"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="../admin/supabase-config.js"></script><script src="../assets/js/newsroom.js?v=20261208-2"></script>
 </body>
 </html>

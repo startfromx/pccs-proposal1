@@ -76,12 +76,14 @@
   async function initArchive() {
     const feed = document.querySelector('[data-newsroom-feed]');
     if (!feed) return;
+    const tools = document.querySelector('.newsroom-tools');
     updateLanguageLinks('');
     const allArticles = await loadArticles();
     const countrySelect=document.querySelector('[data-newsroom-country]'); populateCountryFilter(countrySelect);
     let storedView = 'list';
     try { storedView = localStorage.getItem('pccs-newsroom-view') === 'grid' ? 'grid' : 'list'; } catch (error) { storedView = 'list'; }
-    const state = { category:'all', country:'all', year:'all', search:'', visible:8, view:storedView };
+    const state = { category:'all', country:'all', year:'all', search:'', visible:storedView === 'grid' ? 9 : 8, view:storedView };
+    function pageSize() { return state.view === 'grid' ? 9 : 8; }
     const years = [...new Set(allArticles.map((row) => { const value=newsroomDate(row); return value && Number(String(value).slice(0,4)); }).filter(Boolean))].sort((a,b) => b-a);
     const yearSelect = document.querySelector('[data-newsroom-year]');
     years.forEach((year) => { const option = document.createElement('option'); option.value=String(year); option.textContent=String(year); yearSelect?.appendChild(option); });
@@ -91,6 +93,7 @@
     }
     function applyView() {
       feed.classList.toggle('is-grid', state.view === 'grid');
+      tools?.classList.toggle('is-grid', state.view === 'grid');
       document.querySelectorAll('[data-newsroom-view]').forEach((button) => {
         const active = button.dataset.newsroomView === state.view;
         button.classList.toggle('is-active', active);
@@ -115,15 +118,18 @@
       const empty = document.querySelector('[data-newsroom-empty]'); if (empty) empty.hidden = rows.length > 0;
       const more = document.querySelector('[data-newsroom-more]'); if (more) more.hidden = state.visible >= rows.length;
     }
-    document.querySelectorAll('[data-newsroom-category]').forEach((button) => button.addEventListener('click', () => { state.category=button.dataset.newsroomCategory; state.visible=8; document.querySelectorAll('[data-newsroom-category]').forEach((item) => item.classList.toggle('is-active', item === button)); render(); }));
-    document.querySelector('[data-newsroom-country]')?.addEventListener('change', (event) => { state.country=event.target.value; state.visible=8; render(); });
-    document.querySelector('[data-newsroom-search]')?.addEventListener('input', (event) => { state.search=event.target.value.trim(); state.visible=8; render(); });
-    yearSelect?.addEventListener('change', (event) => { state.year=event.target.value; state.visible=8; render(); });
-    document.querySelector('[data-newsroom-more]')?.addEventListener('click', () => { state.visible += 8; render(); });
+    document.querySelectorAll('[data-newsroom-category]').forEach((button) => button.addEventListener('click', () => { state.category=button.dataset.newsroomCategory; state.visible=pageSize(); document.querySelectorAll('[data-newsroom-category]').forEach((item) => item.classList.toggle('is-active', item === button)); render(); }));
+    document.querySelector('[data-newsroom-country]')?.addEventListener('change', (event) => { state.country=event.target.value; state.visible=pageSize(); render(); });
+    document.querySelector('[data-newsroom-search]')?.addEventListener('input', (event) => { state.search=event.target.value.trim(); state.visible=pageSize(); render(); });
+    yearSelect?.addEventListener('change', (event) => { state.year=event.target.value; state.visible=pageSize(); render(); });
+    document.querySelector('[data-newsroom-more]')?.addEventListener('click', () => { state.visible += pageSize(); render(); });
     document.querySelectorAll('[data-newsroom-view]').forEach((button) => button.addEventListener('click', () => {
+      const loadedPages=Math.max(1,Math.ceil(state.visible / pageSize()));
       state.view=button.dataset.newsroomView === 'grid' ? 'grid' : 'list';
+      state.visible=loadedPages * pageSize();
       try { localStorage.setItem('pccs-newsroom-view',state.view); } catch (error) { /* Continue without persistence. */ }
       applyView();
+      render();
     }));
     applyView();
     render();
