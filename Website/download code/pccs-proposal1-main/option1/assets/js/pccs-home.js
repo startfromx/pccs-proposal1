@@ -179,8 +179,8 @@
             '<a href="' + contact + '" data-t="foot.nav.contact">Contact</a>' +
           '</div></div>' +
           '<div class="foot-lower"><div><div class="foot-desc" data-t="foot.desc">The trusted hand behind the world’s top brands. For fifty years we’ve designed, decorated and delivered the marks worth wearing with pride.</div><div class="foot-social"><span>✉  @pccs-group-berhad-pccs</span><a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/" target="_blank" rel="noopener noreferrer">in  linkedin.com/company/pccs-group-berhad-my</a></div></div>' +
-          '<div class="foot-lower-right"><div class="foot-col"><h4 data-t="nav.story">Story</h4><a href="' + story + '" data-t="foot.link.overview">Overview</a><a href="' + home + '#ourwork" data-t="foot.link.mark">The Mark</a><a href="' + home + '#faq" data-t="foot.link.faq">FAQ</a></div>' +
-          '<div class="foot-col"><h4 data-t="nav.whatwedo">What We Do</h4><a href="' + page('engineering.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('engineering.html') + '#development" data-t="foot.link.development">Development</a><a href="' + page('engineering.html') + '#material" data-t="foot.link.material">Material / Fabric</a><a href="' + page('engineering.html') + '#the-mark" data-t="foot.link.specialcraft">The Mark</a><a href="' + page('engineering.html') + '#make-quality" data-t="foot.link.quality">Make &amp; Quality</a><a href="' + page('engineering.html') + '#finish-deliver" data-t="foot.link.delivery">Finish &amp; Deliver</a></div>' +
+          '<div class="foot-lower-right"><div class="foot-col"><h4 data-t="nav.story">Story</h4><a href="' + story + '" data-t="foot.link.overview">Overview</a><a href="' + home + '#ourwork" data-t="foot.link.mark">Specialty Craft</a><a href="' + home + '#faq" data-t="foot.link.faq">FAQ</a></div>' +
+          '<div class="foot-col"><h4 data-t="nav.whatwedo">What We Do</h4><a href="' + page('engineering.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('engineering.html') + '#development" data-t="foot.link.development">Development</a><a href="' + page('engineering.html') + '#material" data-t="foot.link.material">Material / Fabric</a><a href="' + page('engineering.html') + '#the-mark" data-t="foot.link.specialcraft">Specialty Craft</a><a href="' + page('engineering.html') + '#make-quality" data-t="foot.link.quality">Make &amp; Quality</a><a href="' + page('engineering.html') + '#finish-deliver" data-t="foot.link.delivery">Finish &amp; Deliver</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.ourgroup">Our Group</h4><a href="' + page('group.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('group.html') + '#one-system" data-t="foot.link.onesystem">One System</a><a href="' + page('group.html') + '#group-story" data-t="foot.link.groupstory">Our Story</a><a href="' + page('group.html') + '#footprint" data-t="foot.link.footprint">Global Footprint</a><a href="' + page('group.html') + '#leadership" data-t="foot.link.groupleadership">Leadership</a><a href="' + page('group.html') + '#values" data-t="foot.link.values">Values</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.sustainability">Sustainability</h4><a href="' + page('sustainability.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('sustainability.html') + '#metrics" data-t="foot.link.metrics">Reported Metrics</a><a href="' + page('sustainability.html') + '#sustainability" data-t="foot.link.focusareas">Focus Areas</a><a href="' + page('sustainability.html') + '#community-stories" data-t="foot.link.community">Community Stories</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.newsroom">Newsroom</h4><a href="' + page('newsroom.html') + '#articles" data-t="foot.link.allarticles">All Articles</a><a href="' + page('newsroom.html') + '#newsroom-filters" data-t="foot.link.browsecategory">Browse by Category</a></div>' +
@@ -234,7 +234,7 @@
       'belief.body': 'Behind the brands people wear is a chain of ideas, details and delivery. From the kit on the pitch to the label inside the collar, we help turn concepts into products people can trust.',
       'belief.btn': 'The Engineering <span>→</span>',
 
-      'badge.eyebrow': 'The Mark',
+      'badge.eyebrow': 'Specialty Craft',
       'badge.h2': 'You own the badge.<br>We make it worthy of it.',
       'badge.quote': '<span class="w">A badge has to survive years of wear and fifty washes</span> <span class="g">without cracking, lifting or fading.</span>',
       'badge.cite': 'Engineering, not decoration',
@@ -277,7 +277,7 @@
       'grp.h2': 'One discipline.<br>Many futures.',
       'grp1.tag': 'Engineering Apparel',
       'grp1.title': 'Technical sportswear',
-      'grp1.body': 'From fabric to the mark — engineered, developed, prototyped, crafted, verified, manufactured, and delivered.',
+      'grp1.body': 'From fabric to specialty craft — engineered, developed, prototyped, crafted, verified, manufactured, and delivered.',
       'grp2.tag': 'Engineering Health',
       'grp2.title': 'La Prima Medical',
       'grp2.body': 'Medical devices and healthcare technologies, developed for better care across Asia-Pacific.',
@@ -287,7 +287,7 @@
 
       'inv.eyebrow': 'Investors',
       'inv.h2': 'We own more of the chain.<br><span class="g">Built as a platform.</span>',
-      'inv.body': 'PCCS manufactures technical sportswear for leading global brands and increasingly owns the higher-value parts of the chain: development, the mark and now fabric.',
+      'inv.body': 'PCCS manufactures technical sportswear for leading global brands and increasingly owns the higher-value parts of the chain: development, specialty craft and now fabric.',
       'inv.btn': 'Investor Relations <span>→</span>',
       'snap.title': 'Bursa Malaysia · 6068',
       'snap.tick': 'PCCS Group Berhad <b>6068</b>',
@@ -333,8 +333,8 @@
       'foot.link.overview': 'Overview',
       'foot.link.development': 'Development',
       'foot.link.material': 'Material / Fabric',
-      'foot.link.mark': 'The Mark',
-      'foot.link.specialcraft': 'The Mark',
+      'foot.link.mark': 'Specialty Craft',
+      'foot.link.specialcraft': 'Specialty Craft',
       'foot.link.quality': 'Make & Quality',
       'foot.link.delivery': 'Finish & Deliver',
       'foot.link.onesystem': 'One System',
@@ -380,24 +380,24 @@
     'hero.foot1': '成工业集团 · 创立于1973年 · 马来西亚交易所代码 6068',
     'hero.foot2': '设计 · 精工 · 交付',
 
-    'belief.body': '人们所穿的品牌背后，是由创意、细节与交付组成的完整链路。从球场上的球衣到领口里的标签，我们帮助客户将概念转化为值得信赖的产品。',
+    'belief.body': '在每一个品牌背后，都是创意、细节与交付的紧密串联。从赛场装备、日常成衣，到领口的一枚微小标签，我们将客户的构思，化作值得信赖的产品。',
     'belief.btn': '工程能力 <span>→</span>',
 
     'badge.eyebrow': '特殊工艺',
     'badge.h2': '您赋予徽章意义，<br>我们赋予它品质。',
-    'badge.quote': '<span class="w">一枚徽章，须经得起长年穿着与五十次洗涤，</span> <span class="g">不开裂、不翘边、不褪色。</span>',
-    'badge.cite': '这是工程，不是装饰',
-    'badge.body1': '特殊工艺，最见真章。一个标志须经得起长年穿着与五十次洗涤，不开裂、不翘边、不褪色。这是工程，而非装饰。',
-    'badge.body2': '裁布人人皆可，官方队徽却只托付给达到品牌标准的制造者——而这份资格，属于我们。',
+    'badge.quote': '<span class="w">这条链的强度，</span> <span class="g">取决于最薄弱的一环。</span>',
+    'badge.cite': '不仅是装饰，更是严苛的工程。',
+    'badge.body1': '一项工艺的瑕疵，足以毁掉整件成衣。无论是印花历经五十次水洗的不开裂，还是绣花与无缝贴合的平整牢固，我们都以严苛标准死磕细节。',
+    'badge.body2': '真正的品质，不仅在于单件样品的完美，更在于千万次量产的一致。我们以此为底线，补齐这最易出错的一环，这正是全球顶尖品牌的信赖之选。',
 
     'wtd.eyebrow': '工程能力',
     'wtd.h2': '您负责构想，<br>技术实现交给我们。',
     'wtd.btn': '完整工程能力 <span>→</span>',
-    'wtd1.title': '产品开发',
+    'wtd1.title': '产品研发',
     'wtd1.body': '好点子，只有变成可量产的技术方案，才算真正的好产品。我们将需求、草图或参考转化为工厂可投产的技术流程，以及供您审定的实物样品。',
-    'wtd2.title': '材料选型',
+    'wtd2.title': '材料统筹',
     'wtd2.body': '性能，始于纱线。弹力、吸湿、克重、耐用——每项性能都在面料中定型，早于第一片衣片的裁剪。',
-    'wtd3.title': '制造与质量',
+    'wtd3.title': '生产与品控',
     'wtd3.body': '质量并非最后一道检验，而是从裁剪起就融入每一道工序。我们于产线在线检验、生产途中抽检、出货之前终检。',
 
     'nums.eyebrow': '工程能力预览',
@@ -426,7 +426,7 @@
     'grp.h2': '一门专业，<br>多种未来。',
     'grp1.tag': '每一件，皆以工程铸就',
     'grp1.title': '科技运动服',
-    'grp1.body': '从面料到特殊工艺，一手包办——设计、研发、打样、制作、验证、生产与交付。',
+    'grp1.body': '从面料到特殊工艺，全链自持。',
     'grp2.tag': '以专业，护生命',
     'grp2.title': 'La Prima 医疗',
     'grp2.body': '专注医疗器械与健康科技，为亚太地区带来更好的医疗方案。',
@@ -436,7 +436,7 @@
 
     'inv.eyebrow': '投资者',
     'inv.h2': '掌握更多环节。<br><span class="g">以平台创造价值。</span>',
-    'inv.body': '成工业为全球最大的品牌制造技术运动服——并正逐步掌握产业链中更具价值的环节：开发、特殊工艺，如今还有面料。随着能力边界不断拓展，成工业正从裁剪缝纫制造商，走向更完整的产品与材料平台。',
+    'inv.body': '成工业集团为全球领先品牌制造专业技术运动服，并持续掌握价值链中更高价值的环节：研发、特殊工艺，以及如今的协同面料开发。',
     'inv.btn': '投资者关系 <span>→</span>',
     'snap.title': '马来西亚交易所 · 6068',
     'snap.lab1': '当前股价',
@@ -598,7 +598,7 @@
       document.title = '工程能力 · 成工业集团';
       html('.eng-hero-kicker', '核心业务');
       html('.eng-hero-h1', '<span class="line">您的概念<span class="hp">。</span></span><span class="line"><span class="accent">我们以工程实现<span class="hp">。</span></span></span>');
-      html('.eng-hero-lead', '您的灵感，是一切的起点。真正的挑战，在于将其转化为百万件经得起市场与消费者检验的成品——赋予其品牌质感，注入我们的技术内核；从面料甄选、版型设计到特殊工艺，每一个细节都缺一不可。成工业集团正不断强化对这条价值链的自主掌控。');
+      html('.eng-hero-lead', '灵感是起点。难的是把它做成一百万件能上架、能洗五十次的成衣——面料、版型、特殊工艺，一处都不能少。');
       if (document.querySelector('.eng-hero-lead')) document.querySelector('.eng-hero-lead').style.fontSize = 'clamp(15px,1.35vw,22px)';
       html('.eng-chain-header .sec-k', '价值链');
       html('.eng-chain-header .sec-h2', '从创意到量产，<br>成工业的工程能力覆盖全链路。');
@@ -606,7 +606,7 @@
       textAll('.chain-card-tag', ['客户提出','自有','协同','自有','自有','自有','自有','自有']);
       textAll('.eng-pill', ['100+ 名研发人员','每年 3,000+ 款样品','每年 340+ 个 3D 纸样','约 1,500 吨面料 / 月','GRS','RCS','OEKO-TEX','ZDHC','Higg FEM','越南面料厂扩建中','50+ 项专利','刺绣','印花','热升华','无缝工艺','官方队徽','在生产一线 50 年','10+ 个生产基地','360+ 条生产线','每月约 470 万件成衣']);
       textAll('.eng-subsec-kicker', ['产品研发','材料统筹','特殊工艺','制造与质量','后整与交付']);
-      htmlAll('.eng-subsec-h2', ['创意不经过工程化，<br>终究只是创意。','性能，<br>始于品控把关。','您赋予装饰意义，<br>我们赋予它品质。','质量不是最后一道检验，<br>而是融入每一道工序。','开箱即卖，<br>准时交货。']);
+      htmlAll('.eng-subsec-h2', ['创意不经过工程化，<br>终究只是创意。','性能，<br>始于纱线。','一枚标识，要熬过五十次水洗。','质量不是最后一道检验，<br>而是融入每一道工序。','开箱即卖，<br>准时交货。']);
       html('.eng-statement-body', '因此，成工业不断深化核心环节的自主把控。我们每多掌控一环，您的品牌就少一分风险。');
       html('.eng-explore-grid .eng-explore-card:nth-child(1) .eng-explore-h3', '永续未来');
       html('.eng-explore-grid .eng-explore-card:nth-child(1) .eng-explore-p', '说到做到，数字为证。自 2018 财年起，按马来西亚交易所上市规则持续进行可持续发展报告。');
@@ -648,13 +648,13 @@
       html('.grp-hero-card-label', '关于集团');
       html('.grp-hero-foot', '<span>成工业集团 · 成立于 1973 年 · 马来西亚交易所 股票代码 6068</span><span>热忱 · 关怀 · 担当 · 永续</span>');
       html('.manifesto-kicker', '企业宣言');
-      html('.manifesto-h2', '有些企业追逐未来，<br>而我们，<br>用工程造就未来。');
+      html('.manifesto-h2', '有些企业追逐未来。<br>我们，<br>用工程把它造出来。');
       html('.onesys-kicker', '集团业务');
       html('.onesys-h2', '智造<br><em>未来。</em>');
       html('.story-kicker', '我们的故事');
       html('.story-h2', '从三台缝纫机，<br>走到世界的球场。');
       html('.footprint-kicker', '全球布局');
-      html('.footprint-h2', '业务遍布<br>六个地区。');
+      html('.footprint-h2', '业务覆盖马来西亚、<br>中国、柬埔寨、越南等地。');
       html('.leadership-kicker', '领导层');
       html('.leadership-h2', '多元视角，稳健治理。');
       html('.leadership-intro', '董事会汇聚执行、非执行及独立董事，以专业判断与独立监督推动集团长期发展。');
@@ -665,7 +665,7 @@
       textAll('.values-name', ['热忱','关怀','担当','永续']);
       textAll('.values-desc', ['我们解决问题，而非仅仅供货。','我们不留任何侥幸。','一单接一单，守住标准。','建设，但不花掉明天。']);
       html('.values-vision', '愿景 —— 一家让每位利益相关者都安心的永续企业集团。<br>使命 —— 为更美好的世界而投资。');
-      textAll('.onesys-card h3', ['制造工程','医疗器械','金融服务','酒店 · 餐饮']);
+      textAll('.onesys-card h3', ['服装工程','医疗工程','金融（EZFY）','酒店 · 餐饮']);
       textAll('.timeline th', ['年份','里程碑','里程碑']);
       document.querySelectorAll('.group-cta-pills .pill-btn').forEach(function(el, i) {
         var labels = ['工程能力','我们的作品','永续未来','投资者关系','加入我们'];
@@ -677,11 +677,11 @@
       document.title = '投资者关系 · 成工业集团';
       html('.inv-hero-kicker', '马来西亚交易所 · 股票代码 6068');
       html('.inv-hero-h1', '<span class="line">掌控更多<span class="hp">。</span></span><span class="line"><span class="accent">创造价值<span class="hp">。</span></span></span>');
-      html('.inv-hero-sub', '成工业为全球顶尖品牌制造专业运动服饰，并不断向价值链上游延伸：涵盖研发、特殊工艺与面料协同开发。');
+      html('.inv-hero-sub', '成工业为全球顶尖品牌制造专业运动服饰，涵盖研发、面料协同开发与特殊工艺。');
       if (document.querySelector('.inv-hero-sub')) document.querySelector('.inv-hero-sub').style.fontSize = 'clamp(14px,1.15vw,19px)';
       html('.inv-kicker', '股权故事');
       html('.inv-thesis-pull', '从成衣制造<br>走向<span class="accent">综合平台。</span>');
-      textAll('.inv-thesis-body > p:not(.zh-tag)', ['成工业集团起初是一家成衣代工企业。五十多年来，我们持续向价值链上游延伸：从特殊工艺、产品开发，一路拓展至更专业的领域。价值链每完善一环，客户就少一道外包环节。','尽管市场仍常以传统成衣制造商来看待我们，但集团业务已实质性地转型为掌控设计研发、特殊工艺的综合平台。我们相信，随着核心价值链的不断完善，集团的长期内在价值将得到市场的进一步认可。']);
+      textAll('.inv-thesis-body > p:not(.zh-tag)', ['成工业集团起初是一家成衣制造企业。五十多年来，我们持续向价值链上游延伸：从特殊工艺、产品开发，一路拓展至更专业的领域。价值链每完善一环，客户就少一道外包环节。','集团业务已实质转型为掌控设计研发与特殊工艺的综合平台。']);
       html('.inv-contact-intro', '投资者关系垂询：<br><span class="accent">面向投资者、媒体与分析师。</span>');
     }
 

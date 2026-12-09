@@ -42,6 +42,9 @@
     .contact-location p{max-width:28em;color:var(--muted);font-size:clamp(16px,1.25vw,21px);line-height:1.55;margin:0}
     .contact-location strong{display:block;color:var(--ink);font-weight:500;margin-bottom:10px}
     .contact-note{margin-top:90px;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.55}
+    .contact-copy-btn{display:inline-block;margin-top:14px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .contact-copy-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .contact-copy-btn.is-copied{background:var(--green);color:#fff;border-color:var(--green)}
     @media(max-width:760px){
       .contact-main{padding-top:110px;padding-bottom:90px}
       .contact-intro{margin-bottom:70px}
@@ -99,11 +102,36 @@
     </section>
 
     <section class="contact-location" aria-labelledby="contact-location-title">
-      <h2 id="contact-location-title">Where the work<br><span class="accent">starts.</span></h2>
-      <p><strong>PCCS Group Berhad</strong>Our corporate office is based in Batu Pahat, Johor, Malaysia. For general enquiries, please email <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a> and the right team will respond.</p>
+      <h2 id="contact-location-title">Our head office.</h2>
+      <p>
+        <strong>PCCS Group Berhad<br></strong>Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang<br>83000 Batu Pahat, Johor, Malaysia<br>
+        <button type="button" class="contact-copy-btn" data-copy-address="PCCS Group Berhad, Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia">Copy address</button>
+        <br><br>For general enquiries, please email <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a> and the right team will respond.
+      </p>
     </section>
     <p class="contact-note">For product development and manufacturing enquiries, please include your brand, product category, target market, and the stage of development so we can route your message efficiently.</p>
   </main>
-  <script src="../assets/js/pccs-home.js?v=20261209-5"></script>
+  <script src="../assets/js/pccs-home.js?v=20261209-14"></script>
+  <script>
+    document.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-copy-address]');
+      if (!btn) return;
+      var address = btn.getAttribute('data-copy-address');
+      var original = btn.textContent;
+      var done = function () {
+        btn.classList.add('is-copied');
+        btn.textContent = btn.lang === 'zh-CN' || document.documentElement.lang === 'zh-CN' ? '已复制 ✓' : 'Copied ✓';
+        setTimeout(function () { btn.classList.remove('is-copied'); btn.textContent = original; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(done, function () {});
+      } else {
+        var temp = document.createElement('textarea'); temp.value = address; temp.setAttribute('readonly', ''); temp.style.position = 'absolute'; temp.style.left = '-9999px';
+        document.body.appendChild(temp); temp.select();
+        try { document.execCommand('copy'); done(); } catch (err) { /* noop */ }
+        document.body.removeChild(temp);
+      }
+    });
+  </script>
 </body>
 </html>

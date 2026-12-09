@@ -817,6 +817,8 @@
     .leaders-meta { display:flex; justify-content:space-between; gap:20px; align-items:center; border-top:1px solid var(--line); padding:16px 0; margin-bottom:2px; }
     .leaders-filter,.leaders-count { font-size:clamp(10px,.75cqw,12px); letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--muted); }
     .leaders-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+    .leaders-section-label { grid-column:1 / -1; padding:28px 0 14px; color:var(--green); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .leaders-section-label:first-child { padding-top:0; }
     .leader-card { appearance:none; border:0; padding:0; margin:0; text-align:left; background:#fff; color:var(--ink); cursor:pointer; overflow:hidden; border-radius:16px; transition:transform .3s ease,background .3s ease; }
     .leader-card:hover,.leader-card:focus-visible { transform:translateY(-6px); outline:none; }
     .leader-card:focus-visible { box-shadow:0 0 0 3px var(--green); }
@@ -885,7 +887,7 @@
       <span class="line"><span class="accent">创造价值<span class="hp">。</span></span></span>
     </h1>
     <p class="hero-subline inv-hero-sub">
-      成工业为全球顶尖品牌制造专业运动服饰，并不断向价值链上游延伸：涵盖研发、特殊工艺与面料协同开发。
+      成工业为全球顶尖品牌制造专业运动服饰，涵盖研发、面料协同开发与特殊工艺。
     </p>
   </div>
 
@@ -915,8 +917,8 @@
             <span class="block">走向<span class="accent">综合平台。</span></span>
           </h2>
           <div class="inv-thesis-body rv" style="--d:.1s;">
-            <p>成工业集团起初是一家成衣代工企业。五十多年来，我们持续向价值链上游延伸：从特殊工艺、产品开发，一路拓展至更专业的领域。价值链每完善一环，客户就少一道外包环节。</p>
-            <p>尽管市场仍常以传统成衣制造商来看待我们，但集团业务已实质性地转型为掌控设计研发、特殊工艺的综合平台。我们相信，随着核心价值链的不断完善，集团的长期内在价值将得到市场的进一步认可。</p>
+            <p>成工业集团起初是一家成衣制造企业。五十多年来，我们持续向价值链上游延伸：从特殊工艺、产品开发，一路拓展至更专业的领域。价值链每完善一环，客户就少一道外包环节。</p>
+            <p>集团业务已实质转型为掌控设计研发与特殊工艺的综合平台。</p>
             <a class="pill-btn" href="https://www.bursamalaysia.com/bm/trade/trading_resources/listing_directory/company-profile?stock_code=6068" target="_blank" rel="noopener noreferrer">马来西亚交易所资料&nbsp;&rarr;</a>
           </div>
         </div>
@@ -983,8 +985,9 @@
         <h2 class="leadership-h2" id="leadership-h2">作出决策的<br>核心团队。</h2>
         <p class="leadership-intro">共同坚持责任、问责与长期判断的标准。</p>
       </div>
-      <div class="leaders-meta rv-g" style="--d:.08s"><span class="leaders-filter">领导团队</span><span class="leaders-count">8 位成员</span></div>
+      <div class="leaders-meta rv-g" style="--d:.08s"><span class="leaders-filter">领导团队</span><span class="leaders-count">7 位董事 · 1 位管理层</span></div>
       <div class="leaders-grid rv-g" style="--d:.1s" role="list">
+        <div class="leaders-section-label" role="presentation">董事会</div>
         <button class="leader-card" type="button" role="listitem" data-leader-image="../images/group/leaders/piong-yew-peng.webp" data-leader-name="Piong Yew Peng" data-leader-role="高级独立非执行主席" data-leader-bio="Piong Yew Peng 于 2015 年以独立非执行董事身份加入董事会，并于 2023 年出任高级独立非执行主席。他毕业于澳大利亚 RMIT 大学，获商业（会计）学士学位，是马来西亚会计师协会会员及澳洲注册会计师协会资深会员，拥有超过 30 年审计与会计服务经验。他也担任 The Pay Fong School Berhad、Premier Pay Fong Foundation 及 Memorial Venture Berhad 董事，并出席了 2026 财年的全部四次董事会会议。"><span class="leader-photo"><img src="../images/group/leaders/piong-yew-peng.webp" alt="Piong Yew Peng"></span><span class="leader-card-body"><span class="leader-card-name">Piong Yew Peng</span><span class="leader-card-role">高级独立非执行主席</span></span></button>
         <button class="leader-card" type="button" role="listitem" data-leader-image="../images/group/leaders/chan-wee-kiang.webp" data-leader-name="Chan Wee Kiang" data-leader-role="集团董事总经理" data-leader-bio="Chan Wee Kiang 于 2020 年加入董事会并出任集团董事总经理。他毕业于澳大利亚莫纳什大学，获商业（会计与金融）学士学位，并于 2002 年加入 La Prima Medtech，从市场营销主管一路晋升至集团市场营销经理、副集团总经理及集团董事总经理。他是成工业的主要股东，并出席了 2026 财年的全部四次董事会会议。"><span class="leader-photo"><img src="../images/group/leaders/chan-wee-kiang.webp" alt="Chan Wee Kiang"></span><span class="leader-card-body"><span class="leader-card-name">Chan Wee Kiang</span><span class="leader-card-role">集团董事总经理</span></span></button>
         <button class="leader-card" type="button" role="listitem" data-leader-image="../images/group/leaders/chan-wee-boon.webp" data-leader-name="Chan Wee Boon" data-leader-role="执行董事" data-leader-bio="Chan Wee Boon 于 2020 年加入董事会并出任执行董事。他毕业于澳大利亚莫纳什大学，获土木工程学士学位，曾在中国及槟城担任项目经理，并于 2010 年加入成工业。2014 年，他晋升为集团总经理，随后于 2020 年出任执行董事，并出席了 2026 财年的全部四次董事会会议。"><span class="leader-photo"><img src="../images/group/leaders/chan-wee-boon.webp" alt="Chan Wee Boon"></span><span class="leader-card-body"><span class="leader-card-name">Chan Wee Boon</span><span class="leader-card-role">执行董事</span></span></button>
@@ -993,6 +996,7 @@
         <button class="leader-card" type="button" role="listitem" data-leader-image="../images/group/leaders/chan-chor-ang.webp" data-leader-name="Chan Chor Ang" data-leader-role="非独立非执行董事" data-leader-bio="Chan Chor Ang 自 1995 年起担任非独立非执行董事。他于 1981 年加入 La Prima Medtech，并于 1985 年转任 Jusca Garments 工厂经理，在纺织与服装行业拥有超过 40 年经验。他出席了 2026 财年的全部四次董事会会议。"><span class="leader-photo"><img src="../images/group/leaders/chan-chor-ang.webp" alt="Chan Chor Ang"></span><span class="leader-card-body"><span class="leader-card-name">Chan Chor Ang</span><span class="leader-card-role">非独立非执行董事</span></span></button>
         <button class="leader-card" type="button" role="listitem" data-leader-image="../images/group/leaders/joyce-wong-ai-may.webp" data-leader-name="Joyce Wong Ai May" data-leader-role="独立非执行董事" data-leader-bio="Joyce Wong Ai May 于 2020 年加入董事会，并担任审计委员会及提名委员会主席，同时为薪酬委员会成员。她毕业于塔斯马尼亚大学，获商业学士学位，是马来西亚会计师协会、马来西亚内部审计师协会及澳洲注册会计师协会会员。她创立 JWC Consulting，并在多家上市公司担任独立非执行董事及审计委员会职务，出席了 2026 财年的全部四次董事会会议。"><span class="leader-photo"><img src="../images/group/leaders/joyce-wong-ai-may.webp" alt="Joyce Wong Ai May"></span><span class="leader-card-body"><span class="leader-card-name">Joyce Wong Ai May</span><span class="leader-card-role">独立非执行董事</span></span></button>
 
+        <div class="leaders-section-label" role="presentation">管理层</div>
         <button class="leader-card" type="button" role="listitem" data-leader-image="../images/group/leaders/tang-lai-huat.webp" data-leader-name="Tang Lai Huat" data-leader-role="企业财务总监" data-leader-bio="Dr. Tang Lai Huat 于 2016 年获委任为成工业集团财务总监，并于 2018 年出任企业财务总监。他负责领导企业办公室以及集团财务与会计职能，工作范围涵盖战略部署、信贷、医疗设备及新业务。他拥有多个工商管理博士学位、清华大学公共管理硕士及工商管理硕士、香港城市大学行政人员工商管理硕士、工商管理硕士及 ACCA 资格，并取得哈佛商学院与北京大学跨境扩张财务策略证书。他的职业经历包括审计与咨询、制造业运营、林国荣创意科技大学及 JIT Textiles。他也是马来西亚崇德经典教育协会副主席，并担任 Faire Berhad 董事。"><span class="leader-photo"><img src="../images/group/leaders/tang-lai-huat.webp" alt="Tang Lai Huat"></span><span class="leader-card-body"><span class="leader-card-name">Tang Lai Huat</span><span class="leader-card-role">企业财务总监</span></span></button>
       </div>
       <div class="leader-modal" data-leader-modal aria-hidden="true">
@@ -1041,16 +1045,11 @@
           <div class="inv-frameworks">
           <div class="inv-frameworks-label">管治框架与标准</div>
             <ul>
-              <li>Bursa Malaysia MMLR（马来西亚交易所主板上市规定）</li>
-              <li>IFRS S2（气候相关披露准则）</li>
-              <li>GRI Standards（全球报告倡议组织标准）</li>
-              <li>GHG Protocol（温室气体核算体系：范围 1、2、3）</li>
-              <li>TCFD（气候相关财务披露工作组建议）</li>
-              <li>UN SDGs（已采用 5 项联合国可持续发展目标）</li>
-              <li>WRAP Gold 2025（WRAP 2025 金级认证）</li>
-              <li>Cambodia Green Industry Awards 2025（柬埔寨绿色工业奖银奖）</li>
-              <li>Better Factories Cambodia（改善柬埔寨工厂计划）</li>
-              <li>GRS、RCS、OEKO-TEX、ZDHC、Higg FEM</li>
+              <li>GRS（全球回收标准）</li>
+              <li>RCS（回收声明标准）</li>
+              <li>OEKO-TEX（有害物质检测）</li>
+              <li>ZDHC（零排放有害化学品）</li>
+              <li>Higg FEM（环境模块自评）</li>
             </ul>
           </div>
           <p style="font-size:12px; color:#999; margin-top:14px;">
@@ -1078,9 +1077,8 @@
             <h3>一般投资者关系咨询</h3>
             <p>电邮：<a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a></p>
             <p>
-              总部：<br>
-              PCCS Group Berhad<br>
-              马来西亚柔佛州峇株巴辖
+              总部：PCCS Group Berhad<br>
+              <a href="contact-cn.html#contact-location-title">查看完整地址 →</a>
             </p>
             <p>领英：<a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/"
                             rel="noopener" target="_blank">pccs-group-berhad-my</a></p>
@@ -1094,8 +1092,8 @@
 
 <!-- ===== PAGE FOOTER ===== -->
 
-<script src="../assets/js/pccs-home.js?v=20261209-5"></script>
-<script src="../assets/js/investor-documents.js?v=20261208-5"></script>
+<script src="../assets/js/pccs-home.js?v=20261209-14"></script>
+<script src="../assets/js/investor-documents.js?v=20261209-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
 <script src="../admin/supabase-config.js"></script>
 <script src="../assets/js/group-content.js?v=6"></script>

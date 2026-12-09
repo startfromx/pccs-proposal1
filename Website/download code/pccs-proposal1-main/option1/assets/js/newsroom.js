@@ -1,7 +1,8 @@
 (function () {
   'use strict';
-  if (!window.supabase || !window.PCCS_SUPABASE_URL) return;
-  const client = window.PCCS_SUPABASE_CLIENT || (window.PCCS_SUPABASE_CLIENT = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY));
+  const client = window.supabase && window.PCCS_SUPABASE_URL
+    ? (window.PCCS_SUPABASE_CLIENT || (window.PCCS_SUPABASE_CLIENT = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY)))
+    : null;
   const language = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
   const params = new URLSearchParams(window.location.search);
   const demoMode = params.get('demo') === '1';
@@ -40,21 +41,62 @@
       excerpt_en:'Practical environmental action across the communities where PCCS operates.', excerpt_zh:'记录 PCCS 运营所在地社区的环保实践。', body_en:[], body_zh:[]
     }
   ];
+  const sustainabilityFallbackArticles = [
+    {
+      slug:'archive-2026-09-30-1et0g2u', category:'community', country:'KH', event_date:'2026-09-30', published_at:'2026-09-29T16:00:00+00:00',
+      cover_image_url:'https://dgorcusvenmgbfbglaff.supabase.co/storage/v1/object/public/pccs-media/newsroom/archive-2026-09-30-1et0g2u/1795887215724.webp',
+      title_en:'Community Care｜BSSL 走访 Koun Kok Primary School，共筑教育微光', title_zh:'Community Care｜BSSL 走访 Koun Kok Primary School，共筑教育微光', excerpt_en:'', excerpt_zh:''
+    },
+    {
+      slug:'archive-2025-11-14-15jevnv', category:'community', country:'KH', event_date:'2025-11-14', published_at:'2025-11-13T16:00:00+00:00',
+      cover_image_url:'https://dgorcusvenmgbfbglaff.supabase.co/storage/v1/object/public/pccs-media/newsroom/archive-2025-11-14-15jevnv/1795886896430.webp',
+      title_en:'传递微笑，播种希望 | PCCS集团柬埔寨金边公益手术行动刷新46个新微笑', title_zh:'传递微笑，播种希望 | PCCS集团柬埔寨金边公益手术行动刷新46个新微笑', excerpt_en:'', excerpt_zh:''
+    },
+    {
+      slug:'archive-2025-09-16-zxw9ev', category:'community', country:'KH', event_date:'2025-09-16', published_at:'2025-09-15T16:00:00+00:00',
+      cover_image_url:'https://dgorcusvenmgbfbglaff.supabase.co/storage/v1/object/public/pccs-media/newsroom/archive-2025-09-16-zxw9ev/1795887232262.webp',
+      title_en:'PCCS集团柬埔寨慈善活动纪实——BSSL团队为柬埔寨Kirirom小学点亮未来', title_zh:'PCCS集团柬埔寨慈善活动纪实——BSSL团队为柬埔寨Kirirom小学点亮未来', excerpt_en:'', excerpt_zh:''
+    }
+  ];
 
   function local(row, field) { return String(row[field + '_' + language] || row[field + '_en'] || row[field + '_zh'] || '').trim(); }
   function labels() { return categoryLabels[language]; }
   function normalizeCountry(value) { const text=String(value || '').trim(); return legacyCountryCodes[text.toLowerCase()] || (/^[a-z]{2}$/i.test(text) ? text.toUpperCase() : 'GROUP'); }
   function countryLabel(row) { const code=normalizeCountry(row.country); return code === 'GROUP' ? (language === 'zh' ? '全集团' : 'Group-wide') : (regionNames?.of(code) || code); }
   function newsroomDate(row) { return row.event_date || row.published_at || ''; }
-  function populateCountryFilter(select) {
-    if (!select) return; const fragment=document.createDocumentFragment();
-    regionCodes.map((code) => ({ code,label:regionNames?.of(code) || code })).sort((a,b) => a.label.localeCompare(b.label,language === 'zh' ? 'zh-CN' : 'en')).forEach(({ code,label }) => { const option=document.createElement('option'); option.value=code; option.textContent=label; fragment.appendChild(option); });
+  function populateCountryFilter(select, articles) {
+    if (!select) return;
+    const codes=[...new Set((articles || []).map((row) => normalizeCountry(row.country)))].filter(Boolean);
+    const groupLabel=language === 'zh' ? '全集团' : 'Group-wide';
+    const entries=codes.map((code) => ({ code, label:code === 'GROUP' ? groupLabel : (regionNames?.of(code) || code) }));
+    entries.sort((a,b) => {
+      if (a.code === 'GROUP') return -1;
+      if (b.code === 'GROUP') return 1;
+      return a.label.localeCompare(b.label, language === 'zh' ? 'zh-CN' : 'en');
+    });
+    const fragment=document.createDocumentFragment();
+    entries.forEach(({ code,label }) => { const option=document.createElement('option'); option.value=code; option.textContent=label; fragment.appendChild(option); });
     select.appendChild(fragment);
   }
   function formatDate(value) {
     if (!value) return '';
     const dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(value); const date=new Date(dateOnly ? value + 'T12:00:00Z' : value);
-    return new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en-GB', { day:'2-digit', month:language === 'zh' ? '2-digit' : 'short', year:'numeric', timeZone:dateOnly ? 'UTC' : undefined }).format(date);
+    if (isNaN(date.getTime())) return '';
+    const opts={ year:'numeric', month:'long', day:'numeric', timeZone:dateOnly ? 'UTC' : undefined };
+    return new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en-US', opts).format(date);
+  }
+  function excerptFromBody(row) {
+    const body=row['body_' + language] || row.body_en || row.body_zh;
+    if (!Array.isArray(body)) return '';
+    const first=body.find((block) => block && block.type === 'paragraph' && String(block.content || '').trim());
+    if (!first) return '';
+    const text=String(first.content).replace(/\s+/g,' ').trim();
+    const limit=language === 'zh' ? 60 : 160;
+    return text.length > limit ? text.slice(0, limit).replace(/[,，。.;；:：\s]+$/, '') + '…' : text;
+  }
+  function entryExcerpt(row) {
+    const raw=local(row, 'excerpt');
+    return raw || excerptFromBody(row);
   }
   function articleHref(slug) { return (language === 'zh' ? 'article-cn.html' : 'article.html') + '?slug=' + encodeURIComponent(slug) + (demoMode ? '&demo=1' : ''); }
   function updateLanguageLinks(slug) {
@@ -66,8 +108,9 @@
 
   async function loadArticles() {
     if (demoMode) return demoArticles;
-    let result=await client.from('pccs_news_articles').select('*').eq('status','published').lte('published_at', new Date().toISOString()).order('featured', { ascending:false }).order('event_date', { ascending:false, nullsFirst:false }).order('published_at', { ascending:false });
-    if (result.error && /event_date/i.test(result.error.message || '')) result=await client.from('pccs_news_articles').select('*').eq('status','published').lte('published_at', new Date().toISOString()).order('featured', { ascending:false }).order('published_at', { ascending:false });
+    if (!client) return [];
+    let result=await client.from('pccs_news_articles').select('*').eq('status','published').lte('published_at', new Date().toISOString()).order('event_date', { ascending:false, nullsFirst:false }).order('published_at', { ascending:false });
+    if (result.error && /event_date/i.test(result.error.message || '')) result=await client.from('pccs_news_articles').select('*').eq('status','published').lte('published_at', new Date().toISOString()).order('published_at', { ascending:false });
     const { data, error }=result;
     if (error) return [];
     return (data || []).filter((row) => local(row, 'title'));
@@ -79,7 +122,7 @@
     const tools = document.querySelector('.newsroom-tools');
     updateLanguageLinks('');
     const allArticles = await loadArticles();
-    const countrySelect=document.querySelector('[data-newsroom-country]'); populateCountryFilter(countrySelect);
+    const countrySelect=document.querySelector('[data-newsroom-country]'); populateCountryFilter(countrySelect, allArticles);
     let storedView = 'list';
     try { storedView = localStorage.getItem('pccs-newsroom-view') === 'grid' ? 'grid' : 'list'; } catch (error) { storedView = 'list'; }
     const state = { category:'all', country:'all', year:'all', search:'', visible:storedView === 'grid' ? 9 : 8, view:storedView };
@@ -105,12 +148,15 @@
       rows.slice(0,state.visible).forEach((row,index) => {
         const hasCover=Boolean(row.cover_image_url); const article = element('article','newsroom-entry ' + (hasCover ? 'newsroom-entry--has-media' : 'newsroom-entry--no-media'));
         const copy = element('div','newsroom-entry-copy');
-        const meta = element('div','newsroom-entry-meta'); meta.append(element('span','newsroom-entry-category',labels()[row.category] || row.category), element('span','newsroom-entry-separator','·'), element('span','newsroom-entry-country',countryLabel(row)), element('span','newsroom-entry-separator','·'), element('time','',formatDate(newsroomDate(row))));
+        const meta = element('div','newsroom-entry-meta');
+        if (index === 0) meta.appendChild(element('span','newsroom-entry-badge', language === 'zh' ? '最新' : 'NEW'));
+        meta.append(element('span','newsroom-entry-category',labels()[row.category] || row.category), element('span','newsroom-entry-separator','·'), element('span','newsroom-entry-country',countryLabel(row)), element('span','newsroom-entry-separator','·'), element('time','',formatDate(newsroomDate(row))));
         const title = element('h2','newsroom-entry-title'); const titleLink = element('a','',local(row,'title')); titleLink.href=articleHref(row.slug); title.appendChild(titleLink);
-        const excerpt = element('p','newsroom-entry-excerpt',local(row,'excerpt'));
-        const read = element('a','newsroom-entry-link',language === 'zh' ? '阅读全文 ↗' : 'Read story ↗'); read.href=articleHref(row.slug);
+        const excerptText = entryExcerpt(row);
+        const excerpt = element('p','newsroom-entry-excerpt', excerptText);
+        const read = element('a','newsroom-entry-link',language === 'zh' ? '阅读全文 →' : 'Read story →'); read.href=articleHref(row.slug);
         copy.append(meta,title); article.appendChild(copy);
-        if (hasCover) { const media=element('a','newsroom-entry-media'); media.href=articleHref(row.slug); const image=element('img'); image.src=row.cover_image_url; image.alt=local(row,'cover_alt') || local(row,'title'); image.loading=index < 2 ? 'eager' : 'lazy'; media.appendChild(image); article.appendChild(media); }
+        if (hasCover) { const media=element('a','newsroom-entry-media'); media.href=articleHref(row.slug); media.setAttribute('tabindex','-1'); media.setAttribute('aria-hidden','true'); const image=element('img'); image.src=row.cover_image_url; image.alt=local(row,'cover_alt') || local(row,'title'); image.loading=index < 2 ? 'eager' : 'lazy'; media.appendChild(image); article.appendChild(media); }
         if (excerpt.textContent) article.appendChild(excerpt);
         article.appendChild(read);
         feed.appendChild(article);
@@ -148,7 +194,7 @@
     const slug = params.get('slug') || '';
     updateLanguageLinks(slug);
     let row = demoMode ? demoArticles.find((item) => item.slug === slug) || demoArticles[0] : null;
-    if (!row && slug) {
+    if (!row && slug && client) {
       let query = client.from('pccs_news_articles').select('*').eq('slug',slug);
       if (params.get('preview') !== '1') query = query.eq('status','published').lte('published_at',new Date().toISOString());
       const result = await query.maybeSingle(); if (!result.error) row=result.data;
@@ -169,8 +215,15 @@
     if (!feed || !section) return;
     document.querySelector('.sustainability-community-slider-section')?.remove();
     const givingBack=document.querySelector('.sustainability-community'); if (givingBack?.parentNode) givingBack.parentNode.insertBefore(section,givingBack);
-    const rows=(await loadArticles()).filter((row) => row.category === 'community').slice(0,6); feed.replaceChildren();
-    if (!rows.length) { feed.appendChild(element('p','sustainability-newsroom-empty',language === 'zh' ? '暂无已发布的公益与可持续发展文章。' : 'No published Community & Sustainability stories yet.')); return; }
+    const publishedRows=(await loadArticles()).filter((row) => row.category === 'community').slice(0,3);
+    const rows=publishedRows.length ? publishedRows : sustainabilityFallbackArticles;
+    feed.replaceChildren();
+    if (!publishedRows.length) {
+      const empty=element('p','sustainability-newsroom-empty');
+      const link=element('a','',language === 'zh' ? '暂无更新，查看新闻中心 →' : 'No updates yet. Visit the Newsroom →');
+      link.href=language === 'zh' ? 'newsroom-cn.html' : 'newsroom.html';
+      empty.appendChild(link); feed.appendChild(empty);
+    }
     rows.forEach((row,index) => {
       const card=element('article','sustainability-newsroom-card' + (row.cover_image_url ? '' : ' sustainability-newsroom-card--no-media'));
       if (row.cover_image_url) { const media=element('a','sustainability-newsroom-media'); media.href=articleHref(row.slug); const image=element('img'); image.src=row.cover_image_url; image.alt=local(row,'cover_alt') || local(row,'title'); image.loading=index < 3 ? 'eager' : 'lazy'; media.appendChild(image); card.appendChild(media); }

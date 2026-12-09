@@ -42,6 +42,9 @@
     .contact-location p{max-width:28em;color:var(--muted);font-size:clamp(16px,1.25vw,21px);line-height:1.55;margin:0}
     .contact-location strong{display:block;color:var(--ink);font-weight:500;margin-bottom:10px}
     .contact-note{margin-top:90px;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.65}
+    .contact-copy-btn{display:inline-block;margin-top:14px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .contact-copy-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .contact-copy-btn.is-copied{background:var(--green);color:#fff;border-color:var(--green)}
     @media(max-width:760px){.contact-main{padding-top:110px;padding-bottom:90px}.contact-intro{margin-bottom:70px}.contact-grid,.contact-location{grid-template-columns:1fr;gap:0}.contact-card{min-height:0}.contact-location{margin-top:70px;gap:32px}.contact-location h2{margin-bottom:6px}.contact-note{margin-top:60px}}
   </style>
 </head>
@@ -63,13 +66,34 @@
     <div class="contact-rule"></div>
     <section class="contact-grid" aria-label="成工业联系方式">
       <article class="contact-card"><div class="contact-card-kicker">一般咨询</div><h2>开启沟通。</h2><p>告诉我们您的构想、您对生产环节的把控需求，以及产品的最终预期。</p><a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net <span aria-hidden="true">↗</span></a></article>
-      <article class="contact-card"><div class="contact-card-kicker">投资者关系</div><h2>了解公司信息。</h2><p>获取股东信息、马来西亚交易所公告披露及投资者关系服务。</p><a href="investors-cn.html">前往投资者关系 <span aria-hidden="true">→</span></a><span class="contact-meta">PCCS Group Berhad（马来西亚交易所代码：6068）</span></article>
-      <article class="contact-card"><div class="contact-card-kicker">职业机会</div><h2>创造非凡，成就价值。</h2><p>探索打造全球服饰产品背后的团队、岗位与实力。</p><a href="careers-cn.html">查看招聘岗位 <span aria-hidden="true">→</span></a></article>
-      <article class="contact-card"><div class="contact-card-kicker">我们的集团</div><h2>了解我们如何整合设计、面料、制造、技术与交付。</h2><a href="group-cn.html">探索集团更多信息 <span aria-hidden="true">→</span></a></article>
+      <article class="contact-card"><div class="contact-card-kicker">投资者关系</div><h2>了解公司。</h2><p>获取股东信息、马来西亚交易所公告披露及投资者关系服务。</p><a href="investors-cn.html">前往投资者关系 <span aria-hidden="true">→</span></a><span class="contact-meta">PCCS Group Berhad（马来西亚交易所代码：6068）</span></article>
+      <article class="contact-card"><div class="contact-card-kicker">职业机会</div><h2>加入我们。</h2><p>探索打造全球服饰产品背后的团队、岗位与实力。</p><a href="careers-cn.html">查看招聘岗位 <span aria-hidden="true">→</span></a></article>
+      <article class="contact-card"><div class="contact-card-kicker">我们的集团</div><h2>找到对的团队。</h2><p>了解集团如何把设计、材料、制造、技术与交付串起来。</p><a href="group-cn.html">探索集团更多信息 <span aria-hidden="true">→</span></a></article>
     </section>
-    <section class="contact-location" aria-labelledby="contact-location-title"><h2 id="contact-location-title">这里是工作的起点。</h2><p><strong>PCCS Group Berhad<br>成工业集团</strong>Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia. 请发送邮件至 <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a>，相关部门会尽快与您联系。</p></section>
+    <section class="contact-location" aria-labelledby="contact-location-title"><h2 id="contact-location-title">我们的总部。</h2><p><strong>PCCS Group Berhad（成工业集团）<br></strong>Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang<br>83000 Batu Pahat, Johor, Malaysia<br><button type="button" class="contact-copy-btn" data-copy-address="PCCS Group Berhad, Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia">复制地址</button><br><br>请发送邮件至 <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a>，相关部门会尽快与您联系。</p></section>
     <p class="contact-note">如咨询产品开发与制造合作，请提供您的品牌、产品类别、目标市场及开发现状，以便我们精准对接、高效回复。</p>
   </main>
-  <script src="../assets/js/pccs-home.js?v=20261209-5"></script>
+  <script src="../assets/js/pccs-home.js?v=20261209-14"></script>
+  <script>
+    document.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-copy-address]');
+      if (!btn) return;
+      var address = btn.getAttribute('data-copy-address');
+      var original = btn.textContent;
+      var done = function () {
+        btn.classList.add('is-copied');
+        btn.textContent = document.documentElement.lang === 'zh-CN' ? '已复制 ✓' : 'Copied ✓';
+        setTimeout(function () { btn.classList.remove('is-copied'); btn.textContent = original; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(done, function () {});
+      } else {
+        var temp = document.createElement('textarea'); temp.value = address; temp.setAttribute('readonly', ''); temp.style.position = 'absolute'; temp.style.left = '-9999px';
+        document.body.appendChild(temp); temp.select();
+        try { document.execCommand('copy'); done(); } catch (err) { /* noop */ }
+        document.body.removeChild(temp);
+      }
+    });
+  </script>
 </body>
 </html>

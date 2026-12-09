@@ -233,7 +233,21 @@
   }
   function renderCategory(type, historyMode) {
     var groups = groupFiles(type);
-    documentPanel.innerHTML = '<div class="investor-doc-head"><div><div class="page-card-kicker">' + (isZh ? '文件库' : 'Document library') + '</div><h2>' + labels[type] + '</h2><p>' + descriptions[type] + '</p></div></div>' + groups.map(function (group) { return '<section class="investor-doc-group investor-doc-group-open"><h3 class="investor-year-heading">' + escapeHtml(group.label) + '</h3><div class="investor-doc-list">' + group.files.map(function (file) { return '<a class="investor-doc-row" href="../documents/' + type.replace('governance', 'corporate-governance') .replace('agm', 'agm-summary').replace('annual', 'annual-reports').replace('quarterly', 'quarterly-reports') + '/' + encodeURIComponent(file) + '" target="_blank" rel="noopener"><span class="investor-doc-title">' + escapeHtml(titleOf(file)) + '</span><span class="investor-doc-meta">PDF <span aria-hidden="true">↗</span></span></a>'; }).join('') + '</div></section>'; }).join('');
+    var yearGrouped = (type === 'annual' || type === 'quarterly');
+    var folder = type.replace('governance', 'corporate-governance').replace('agm', 'agm-summary').replace('annual', 'annual-reports').replace('quarterly', 'quarterly-reports');
+    var header = '<div class="investor-doc-head"><div><div class="page-card-kicker">' + (isZh ? '文件库' : 'Document library') + '</div><h2>' + labels[type] + '</h2><p>' + descriptions[type] + '</p></div></div>';
+    var body = groups.map(function (group, index) {
+      var rows = group.files.map(function (file) {
+        return '<a class="investor-doc-row" href="../documents/' + folder + '/' + encodeURIComponent(file) + '" target="_blank" rel="noopener"><span class="investor-doc-title">' + escapeHtml(titleOf(file)) + '</span><span class="investor-doc-meta">PDF <span aria-hidden="true">↗</span></span></a>';
+      }).join('');
+      if (yearGrouped) {
+        var openAttr = index < 3 ? ' open' : '';
+        var count = group.files.length;
+        return '<details class="investor-doc-group"' + openAttr + '><summary class="investor-year-heading">' + escapeHtml(group.label) + '<b>' + count + '</b></summary><div class="investor-doc-list">' + rows + '</div></details>';
+      }
+      return '<section class="investor-doc-group investor-doc-group-open"><h3 class="investor-year-heading">' + escapeHtml(group.label) + '</h3><div class="investor-doc-list">' + rows + '</div></section>';
+    }).join('');
+    documentPanel.innerHTML = header + body;
     root.querySelectorAll('[data-investor-category]').forEach(function (button) { button.classList.toggle('active', button.getAttribute('data-investor-category') === type); });
     if (select) select.value = type;
     if (historyMode) showLegacyUrl(type, historyMode);
