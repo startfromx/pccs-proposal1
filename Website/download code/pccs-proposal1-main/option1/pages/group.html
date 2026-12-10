@@ -731,6 +731,7 @@
     .leaders-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
     .leaders-section-label { grid-column:1 / -1; padding:28px 0 14px; color:var(--green); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
     .leaders-section-label:first-child { padding-top:0; }
+    .leaders-section-label:not(:has(~ .leader-card)) { display:none; }
     .leader-card { appearance:none; border:0; padding:0; margin:0; text-align:left; background:#fff; color:var(--ink); cursor:pointer; overflow:hidden; border-radius:16px; transition:transform .3s ease, background .3s ease; }
     .leader-card:hover,.leader-card:focus-visible { transform:translateY(-6px); background:#fff; outline:none; }
     .leader-card:focus-visible { box-shadow:0 0 0 3px var(--green); }
