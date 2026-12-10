@@ -74,6 +74,28 @@
       const group = window.PCCS_LEADER_GROUP ? window.PCCS_LEADER_GROUP(leader.name, leader.role, language, leader.classification) : ((leader.classification === 'management' || (!leader.classification && (leader.name === 'Tang Lai Huat' || /Corporate Controller|企业财务总监/i.test(leader.role || '')))) ? (language === 'zh' ? '管理层' : 'Management') : (language === 'zh' ? '董事会' : 'Board of Directors'));
       card.dataset.leaderGroup = group; if (groupLabel) groupLabel.textContent = group;
     });
+    if (grid) {
+      grid.querySelectorAll('.leaders-section-label').forEach((node) => node.remove());
+      const isManagement = (card) => (card.dataset.leaderClassification || '').toLowerCase() === 'management';
+      const boardCards = cards.filter((card) => !isManagement(card));
+      const mgmtCards = cards.filter(isManagement);
+      const labelFor = (kind) => {
+        const node = document.createElement('div');
+        node.className = 'leaders-section-label'; node.setAttribute('role', 'presentation');
+        node.textContent = kind === 'management' ? (language === 'zh' ? '管理层' : 'Management') : (language === 'zh' ? '董事会' : 'Board');
+        return node;
+      };
+      grid.replaceChildren();
+      if (boardCards.length) { grid.appendChild(labelFor('board')); boardCards.forEach((card) => grid.appendChild(card)); }
+      if (mgmtCards.length) { grid.appendChild(labelFor('management')); mgmtCards.forEach((card) => grid.appendChild(card)); }
+      const boardCount = boardCards.length, mgmtCount = mgmtCards.length;
+      const countEl = document.querySelector('.leaders-count');
+      if (countEl) {
+        if (mgmtCount && boardCount) countEl.textContent = language === 'zh' ? boardCount + ' 位董事 · ' + mgmtCount + ' 位管理层' : boardCount + (boardCount === 1 ? ' director · ' : ' directors · ') + mgmtCount + ' management';
+        else if (boardCount) countEl.textContent = boardCount + (language === 'zh' ? ' 位董事' : (boardCount === 1 ? ' director' : ' directors'));
+        else if (mgmtCount) countEl.textContent = mgmtCount + (language === 'zh' ? ' 位管理层' : ' management');
+      }
+    }
     const modal = document.querySelector('[data-leader-modal]');
     const modalImage = modal?.querySelector('[data-leader-modal-image]');
     const modalName = modal?.querySelector('[data-leader-modal-name]');
@@ -86,6 +108,5 @@
       modalName.textContent = card.dataset.leaderName || ''; modalRole.textContent = card.dataset.leaderRole || ''; modalBio.textContent = card.dataset.leaderBio || '';
       modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('leader-modal-open'); modalClose?.focus();
     }));
-    const count = document.querySelector('.leaders-count'); if (count && leaders.length) count.textContent = leaders.length + (language === 'zh' ? ' 位成员' : ' profiles');
   }).catch(function () { /* Static HTML remains the fallback. */ });
 }());
