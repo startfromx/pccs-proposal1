@@ -124,6 +124,30 @@ If you're about to suggest a command that touches a **live Aliyun server**, stat
 (a) what it does, (b) what the rollback is, (c) whether it's reversible.
 If any of those three are unclear, stop and ask.
 
-## 11. Right-now next step
+## 11. Staging environment (decided 2026-12-12)
 
-Prep item A — build the Supabase → JSON snapshot GitHub Actions step. **Do NOT touch Aliyun servers until PCCS IT replies.**
+To test the new build before any live-server swap, we stand up **one staging URL** rather than editing production.
+
+- **Staging URL:** `https://staging.pccsgroup.cn`
+- **Points at:** HK server `47.238.4.142` (same box as `pccsgroup.net`) — nginx server block + folder are separate from the live `pccsgroup.net` serving.
+- **Why HK not Hangzhou:** avoids the ICP subdomain-coverage question. One shareable URL is enough for "does the build work" review; mainland performance is validated on prod after swap.
+- **Why one subdomain not two:** `pccsgroup.net` DNS is at GoDaddy (needs PCCS IT or a GoDaddy login); `pccsgroup.cn` DNS is at Aliyun. One is enough for a plumbing/preview test.
+- **Rejected alternatives:**
+  - Subfolder (`pccsgroup.net/new/`) — absolute-path HTML links would break under a base path.
+  - Custom port — ugly URL, SSL on custom ports is awkward.
+  - SSH tunnel — great for solo preview but can't share with PCCS.
+
+### Prep item D — set up staging subdomain (blocked on DNS)
+
+1. Add A record `staging.pccsgroup.cn` → `47.238.4.142` in Aliyun Cloud DNS. **Blocked:** owner's RAM user (`201127096960496409`) lacks `alidns:*` permissions. Need either PCCS IT to add the record or grant `AliyunDNSFullAccess`.
+2. Create folder `/www/wwwroot/staging.pccsgroup.cn/` on HK server.
+3. Add nginx server block for `staging.pccsgroup.cn` via BT Panel "Add Site".
+4. Issue Let's Encrypt SSL cert via BT Panel.
+5. Drop placeholder `<h1>Hello staging</h1>` HTML to verify plumbing.
+6. Later: deploy actual snapshot build (from prep item A) to this folder.
+
+While DNS is pending, steps 2–5 can proceed in "parallel folder" mode with hosts-file / SSH-tunnel preview — folder sits on disk, flip nginx on once DNS resolves.
+
+## 12. Right-now next step
+
+Prep item A (snapshot build) and Prep item D (staging plumbing) can proceed in parallel. **Do NOT touch Aliyun server production folders until PCCS IT replies to the 4 blocker questions.**
