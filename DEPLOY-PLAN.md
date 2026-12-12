@@ -87,13 +87,16 @@ Public key → `/root/.ssh/authorized_keys` on both Aliyun servers (later).
 
 **C. GitHub Actions workflow** for dual-server rsync deploy.
 
-## 7. Blockers
+## 7. PCCS IT responses (status of blockers)
 
-Waiting on PCCS IT (4 WeChat questions sent):
-1. Replace entirely, or run alongside at a subdomain first? (preference: replace)
-2. Who at PCCS actively edits the current ThinkPHP site?
-3. Any content needing migration (news, team, PDFs)?
-4. Does IT already have a recent backup?
+Status of the WeChat questions sent to PCCS IT:
+1. ✅ Replace entirely, or run alongside at a subdomain first? → **Direct replace approved** (2026-12-12)
+2. ⏭ Who at PCCS actively edits the current ThinkPHP site? → Deferred; ask when wiring admin handoff.
+3. ✅ Any content needing migration? → **No archive needed.** SOGA confirmed screenshots of current pages are sufficient as record. The 220 MB of `public/uploads/` on `pccsgroup.net` can be dropped after swap.
+4. ⏭ Does PCCS IT already hold recent backups? → Deferred; irrelevant since we take fresh `tar` + Aliyun snapshot before swap regardless.
+5. ✅ DNS request (`staging.pccsgroup.cn` A record) → Added by PCCS IT (2026-12-12).
+
+Pre-swap action item: **take screenshots of all current `pccsgroup.cn` and `pccsgroup.net` pages** (EN + CN) before swap day as the agreed archival record.
 
 ## 8. Security
 
@@ -137,17 +140,19 @@ To test the new build before any live-server swap, we stand up **one staging URL
   - Custom port — ugly URL, SSL on custom ports is awkward.
   - SSH tunnel — great for solo preview but can't share with PCCS.
 
-### Prep item D — set up staging subdomain (blocked on DNS)
+### Prep item D — staging subdomain ✅ DONE 2026-12-12
 
-1. Add A record `staging.pccsgroup.cn` → `47.238.4.142` in Aliyun Cloud DNS. **Blocked:** owner's RAM user (`201127096960496409`) lacks `alidns:*` permissions. Need either PCCS IT to add the record or grant `AliyunDNSFullAccess`.
-2. Create folder `/www/wwwroot/staging.pccsgroup.cn/` on HK server.
-3. Add nginx server block for `staging.pccsgroup.cn` via BT Panel "Add Site".
-4. Issue Let's Encrypt SSL cert via BT Panel.
-5. Drop placeholder `<h1>Hello staging</h1>` HTML to verify plumbing.
-6. Later: deploy actual snapshot build (from prep item A) to this folder.
+1. ✅ DNS A record `staging.pccsgroup.cn` → `47.238.4.142` added by PCCS IT in Aliyun Cloud DNS.
+2. ✅ Aliyun snapshot of HK server taken as pre-change safety net: `before-staging-setup-2026-12-12` (80 GiB system disk). Delete this snapshot a week after production swap confirms stable.
+3. ✅ BT Panel URL discovered via `sudo bt default`; URL `https://47.238.4.142:17358/29da8b4c`, username `dza48qsy`. Password rotated and stored in 1Password.
+4. ✅ Site `staging.pccsgroup.cn` added via BT Panel → webroot `/www/wwwroot/staging.pccsgroup.cn/`, PHP version 纯静态 (pure static), no FTP, no DB.
+5. ✅ Let's Encrypt SSL cert issued via BT Panel; 强制HTTPS (force HTTPS redirect) enabled.
+6. ✅ Placeholder `<h1>Hello staging</h1>` HTML rendering at `https://staging.pccsgroup.cn` with trusted browser padlock.
 
-While DNS is pending, steps 2–5 can proceed in "parallel folder" mode with hosts-file / SSH-tunnel preview — folder sits on disk, flip nginx on once DNS resolves.
+Next on this folder: deploy real build (from prep item A) via GitHub Actions rsync once that workflow exists.
 
 ## 12. Right-now next step
 
-Prep item A (snapshot build) and Prep item D (staging plumbing) can proceed in parallel. **Do NOT touch Aliyun server production folders until PCCS IT replies to the 4 blocker questions.**
+Prep item A — build the Supabase → JSON snapshot GitHub Actions step. Outputs will first rsync to `/www/wwwroot/staging.pccsgroup.cn/` for review, then only hit live `pccsgroup.net` / `pccsgroup.cn` webroots on swap day.
+
+**Do NOT touch live production webroots (`/www/wwwroot/pccsgroup.net/`, `/www/wwwroot/pccsgroup.cn/`) until the swap plan is executed.**
