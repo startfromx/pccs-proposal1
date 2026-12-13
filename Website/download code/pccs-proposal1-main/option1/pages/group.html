@@ -15,13 +15,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://startfromx.github.io/pccs-proposal1/pages/group.html">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006450'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/pccs.css">
-  <link rel="stylesheet" href="../assets/css/pccs-pages.css">
+  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261209-6">
+  <link rel="stylesheet" href="../assets/css/pccs-pages.css?v=20261126-1">
 
   <style>
     /* ═══════════════════════════════════════════════════════════════════════════
@@ -527,16 +527,10 @@
       letter-spacing: -.048em;
       color: var(--ink);
     }
-    .story-sub {
-      margin-top: 16px;
-      font-size: clamp(14px, 1.1cqw, 18px);
-      font-weight: 300;
-      color: var(--muted);
-      letter-spacing: -.01em;
-    }
     /* Timeline table */
     .timeline {
-      width: 100%;
+      width: min(100%, 1120px);
+      margin: 0 auto;
       border-collapse: collapse;
     }
     .timeline thead tr { border-bottom: 2px solid var(--ink); }
@@ -580,21 +574,6 @@
     }
     .timeline tbody tr.tl-today td:first-child { color: var(--ink); font-weight: 700; }
     .timeline tbody tr.tl-today td { background: #eeeee9; }
-
-    /* Desktop timeline: use the available width without repeating the header. */
-    @media (min-width: 761px) {
-      .timeline { display: block; }
-      .timeline thead, .timeline thead tr { display: grid; width: 100%; grid-template-columns: 110px minmax(0, 1fr); }
-      .timeline thead th { min-width: 0; white-space: nowrap; }
-      .timeline thead th:first-child { width: auto; }
-      .timeline thead th:last-child { grid-column: 2; }
-      .timeline tbody { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 72px); }
-      .timeline tbody tr { display: grid; grid-template-columns: 110px minmax(0, 1fr); min-width: 0; }
-      .timeline tbody tr:nth-child(odd) { grid-column: 1; }
-      .timeline tbody tr:nth-child(even) { grid-column: 2; }
-      .timeline tbody tr:last-child { border-bottom: 1px solid var(--line); }
-      .timeline tbody tr.tl-today { border-bottom: 2px solid var(--ink); }
-    }
 
     /* ─────────────────────────────────────────────────────────────────────────
        SECTION 6 — GLOBAL FOOTPRINT
@@ -690,21 +669,49 @@
       font-weight: 300;
     }
     .footprint-logos {
-      min-height: 78px;
+      display: grid;
+      gap: 18px;
+      margin: 10px 0 2px;
+    }
+    .footprint-company {
+      display: grid;
+      grid-template-columns: minmax(82px, 29%) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(14px, 1.4cqw, 24px);
+    }
+    .footprint-company + .footprint-company {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .footprint-company-mark {
+      min-height: 66px;
       display: flex;
       align-items: center;
-      gap: clamp(14px, 1.6cqw, 28px);
-      margin: 4px 0 2px;
+    }
+    .footprint-company-copy { min-width: 0; }
+    .footprint-company-name {
+      font-size: clamp(13px, .9cqw, 16px);
+      line-height: 1.35;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .footprint-company-address {
+      margin-top: 6px;
+      font-size: clamp(11px, .72cqw, 13px);
+      line-height: 1.5;
+      font-style: normal;
+      font-weight: 300;
+      color: var(--muted);
     }
     .footprint-logo {
       width: auto;
-      max-width: 42%;
+      max-width: 100%;
       height: clamp(42px, 4.4cqw, 72px);
       object-fit: contain;
       object-position: left center;
       mix-blend-mode: multiply;
     }
-    .footprint-logo--wide { max-width: 58%; }
+    .footprint-logo--wide { max-width: 100%; }
     .footprint-logo--small { height: clamp(34px, 3.4cqw, 58px); }
     .footprint-unit { margin-top: 2px; }
     .footprint-unit + .footprint-unit { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -722,6 +729,9 @@
     .leaders-meta { display:flex; justify-content:space-between; gap:20px; align-items:center; border-top:1px solid var(--line); padding:16px 0; margin-bottom:2px; }
     .leaders-filter,.leaders-count { font-size:clamp(10px,.75cqw,12px); letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--muted); }
     .leaders-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+    .leaders-section-label { grid-column:1 / -1; padding:28px 0 14px; color:var(--green); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .leaders-section-label:first-child { padding-top:0; }
+    .leaders-section-label:not(:has(~ .leader-card)) { display:none; }
     .leader-card { appearance:none; border:0; padding:0; margin:0; text-align:left; background:#fff; color:var(--ink); cursor:pointer; overflow:hidden; border-radius:16px; transition:transform .3s ease, background .3s ease; }
     .leader-card:hover,.leader-card:focus-visible { transform:translateY(-6px); background:#fff; outline:none; }
     .leader-card:focus-visible { box-shadow:0 0 0 3px var(--green); }
@@ -1044,9 +1054,11 @@
     .grp-hero.hero-stage.expanded .grp-hero-card { opacity: 1; transform: none; }
     @media (max-width: 680px) {
       .grp-hero.hero-stage { height: 88vh; min-height: 680px; aspect-ratio: auto; }
+      .grp-hero.hero-stage .hero-frame img { object-position: 62% 38%; }
       .grp-hero.hero-stage .grp-hero-card {
         position: absolute;
-        right: 16px;
+        left: 16px;
+        right: auto;
         bottom: 16px;
         width: min(340px, calc(100% - 32px));
         margin: 0;
@@ -1056,6 +1068,7 @@
       .grp-hero.hero-stage { min-height: 620px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/css/leadership-modal.css?v=20261208-1">
 </head>
 <body class="page-document">
 
@@ -1068,7 +1081,6 @@
       </div>
 
       <div class="hero-content">
-        <div class="eyebrow grp-hero-eyebrow">PCCS Group</div>
         <h1 class="grp-hero-h1">
           <span class="line">One system.</span>
           <span class="line g">Many futures.</span>
@@ -1140,7 +1152,7 @@
     </section>
 
     <!-- ── SECTION 3: ONE SYSTEM (dark) ──────────────────────────────────── -->
-    <section class="onesys-sec" aria-labelledby="onesys-h2">
+    <section class="onesys-sec" id="one-system" aria-labelledby="onesys-h2">
       <div class="onesys-wrap">
 
         <div class="onesys-header">
@@ -1161,7 +1173,7 @@
             <div class="onesys-card-body">
               <div class="onesys-card-tag onesys-card-tag--this">This site</div>
               <h3>Engineering Apparel</h3>
-              <p>Technical sportswear, from fibre to the mark. The full chain: fabric, development, the badge, quality and delivery for the world&rsquo;s leading sport and lifestyle brands.</p>
+              <p>Technical sportswear, from fibre to specialty craft. The full chain: fabric, development, specialty craft, quality and delivery for the world&rsquo;s leading sport and lifestyle brands.</p>
               <div class="onesys-card-link">
                 Explore this site <span class="ar" aria-hidden="true">↗</span>
               </div>
@@ -1204,38 +1216,8 @@
       </div>
     </section>
 
-    <!-- ── SECTION 4: PROOF NUMBERS ──────────────────────────────────────── -->
-    <section class="proof-strip" aria-label="Engineering proof — by the numbers">
-      <div class="proof-wrap">
-
-        <div class="proof-statement rv-g">
-          Fifty years.<br><em>Engineered,</em><br>every day.
-        </div>
-
-        <div class="proof-nums" role="list">
-          <div class="proof-num rv-g" style="--d:.06s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="50">50</span><span class="plus">+</span></div>
-            <div class="proof-num-l">patents</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.12s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="100">100</span><span class="plus">+</span></div>
-            <div class="proof-num-l">R&amp;D staff</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.18s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="1800">1,800</span></div>
-            <div class="proof-num-l">styles / yr</div>
-          </div>
-          <div class="proof-num rv-g" style="--d:.24s" role="listitem">
-            <div class="proof-num-n"><span class="nv" data-to="67000">67,000</span></div>
-            <div class="proof-num-l">samples / yr</div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- ── SECTION 5: OUR STORY TIMELINE ─────────────────────────────────── -->
-    <section class="story-sec" aria-labelledby="story-h2">
+    <section class="story-sec" id="group-story" aria-labelledby="story-h2">
       <div class="story-wrap">
 
         <div class="story-head rv-g">
@@ -1300,7 +1282,7 @@
     </section>
 
     <!-- ── SECTION 6: GLOBAL FOOTPRINT ───────────────────────────────────── -->
-    <section class="footprint-sec" aria-labelledby="footprint-h2">
+    <section class="footprint-sec" id="footprint" aria-labelledby="footprint-h2">
       <div class="footprint-wrap">
 
         <div class="footprint-head">
@@ -1322,45 +1304,55 @@
           <div class="footprint-card footprint-card--china rv-g" style="--d:.05s">
             <div class="footprint-num">01</div>
             <div class="footprint-location">China</div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Suzhou · Manufacturing</div><div class="footprint-logos"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-suzhou-2048.webp" alt="SGL PCCS Garments Suzhou"></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Shandong · Manufacturing</div><div class="footprint-logos"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-shandong-2048.webp" alt="SGL PCCS Garments Shandong"></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Shanghai · Design &amp; development</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/thirty-three-2048.webp" alt="Thirty Three"></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Suzhou · Manufacturing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-suzhou-2048.webp" alt="SGL PCCS Garments Suzhou"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Suzhou) Ltd.</div><address class="footprint-company-address">No. 2188 Di Tang Road, Zhenze Development Area, Zhenze, Wujiang, Jiangsu, China</address></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Shandong · Manufacturing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-shandong-2048.webp" alt="SGL PCCS Garments Shandong"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Shandong) Ltd.</div><address class="footprint-company-address">East of Nanfan Road Extension to Nanhuan Road, Shanxian Economic Development Zone, Shandong Province, China</address></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Shanghai · Design &amp; development</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/thirty-three-2048.webp" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three (Shanghai) Ltd.</div><address class="footprint-company-address">Room 210, No. 31, 28 Danba Road, Putuo District, Shanghai 200062, China</address></div></div></div></div>
           </div>
 
           <div class="footprint-card footprint-card--cambodia rv-g" style="--d:.1s">
             <div class="footprint-num">02</div>
             <div class="footprint-location">Cambodia</div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Manufacturing</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/whd-2048.webp" alt="WHD"><img class="footprint-logo" src="../images/group/subsidiaries/thirty-three-2048.webp" alt="Thirty Three"></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Embellishment</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/bs-2048.webp" alt="BS"><img class="footprint-logo" src="../images/group/subsidiaries/pg-perfect-seamless-2048.webp" alt="PG Perfect Seamless"></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Manufacturing</div><div class="footprint-logos">
+              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/whd-2048.webp" alt="WHD"></div><div class="footprint-company-copy"><div class="footprint-company-name">Wan He Da Manufacturing Co. Ltd.</div><address class="footprint-company-address">National Road No. 4, Phum Ang, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address></div></div>
+              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/thirty-three-2048.webp" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three Apparels (Cambodia) Co. Ltd.</div><address class="footprint-company-address">Plots P2-067 and P2-068, Royal Group Phnom Penh Special Economic Zone, National Road No. 4, Phnom Penh, Cambodia</address></div></div>
+              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/dong-du.png" alt="Dong Du"></div><div class="footprint-company-copy"><div class="footprint-company-name">Dong Du Textile (Cambodia) Co., Ltd.</div><address class="footprint-company-address">Buildings 16–17, Vattanac Industrial Park II, National Road No. 3, Phnom Penh, Cambodia</address></div></div>
+            </div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Embellishment</div><div class="footprint-logos">
+              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/bs-2048.webp" alt="Beauty Silk Screen"></div><div class="footprint-company-copy"><div class="footprint-company-name">Beauty Silk Screen Ltd.</div><address class="footprint-company-address">No. 3, Confederation of Russia, Sangkat Tuk Thla, Khan Russey Keo, Phnom Penh, Cambodia</address></div></div>
+              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/pg-perfect-seamless-2048.webp" alt="Perfect Seamless Garment"></div><div class="footprint-company-copy"><div class="footprint-company-name">Perfect Seamless Garment (Cambodia) Ltd.</div><address class="footprint-company-address">28A, Street Veng Sreng, Phum Traparng Thleung, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address></div></div>
+            </div></div>
           </div>
 
           <div class="footprint-card footprint-card--vietnam rv-g" style="--d:.15s">
             <div class="footprint-num">03</div>
             <div class="footprint-location">Vietnam</div>
             <div class="footprint-role">Manufacturing facilities</div>
-            <div class="footprint-detail">Binh Thuan garment and fabric operations.</div>
+            <div class="footprint-logos">
+              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/nhabe-corporation.png" alt="NBC Nhabe Corporation"></div><div class="footprint-company-copy"><div class="footprint-company-name">Binh Thuan – Nha Be Garment Joint Stock Company</div><address class="footprint-company-address">204 Thong Nhat Street, Tan Thien Ward, La Gi Town, Binh Thuan, Vietnam</address></div></div>
+              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/nhabe-corporation.png" alt="NBC Nhabe Corporation"></div><div class="footprint-company-copy"><div class="footprint-company-name">Tuy Phong Garment Factory</div><address class="footprint-company-address">North Tuy Phong Industrial Zone, Lac Tri Village, Phu Lac Commune, Tuy Phong District, Binh Thuan Province, Vietnam</address></div></div>
+            </div>
           </div>
 
           <div class="footprint-card footprint-card--malaysia rv-g" style="--d:.2s">
             <div class="footprint-num">04</div>
             <div class="footprint-location">Malaysia</div>
-            <div class="footprint-unit"><div class="footprint-unit-label">HQ &amp; corporate office · Marketing</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/pccs-logo-color-2048.webp" alt="PCCS"></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Medical equipment</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Financing &amp; insurance</div><div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/ezfy-2048.webp" alt="Ezfy"></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">HQ &amp; corporate office · Marketing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/pccs-logo-color-2048.webp" alt="PCCS"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Group Berhad</div><address class="footprint-company-address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Medical equipment</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medtech Sdn. Bhd.</div><address class="footprint-company-address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Financing &amp; insurance</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/ezfy-2048.webp" alt="EZFY"></div><div class="footprint-company-copy"><div class="footprint-company-name">Southern Auto Capital Sdn. Bhd.</div><address class="footprint-company-address">28A (Upstairs), Jalan Kencana 1A/21, Taman Pura Kencana, 83300 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
           </div>
 
           <div class="footprint-card footprint-card--hongkong rv-g" style="--d:.25s">
             <div class="footprint-num">05</div>
             <div class="footprint-location">Hong Kong</div>
             <div class="footprint-role">Financial hub</div>
-            <div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/hk-2048.webp" alt="HK"></div>
+            <div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/hk-2048.webp" alt="HK"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS (Hong Kong) Ltd.</div><address class="footprint-company-address">Room 806P, 8/F, First Group Centre, 23 Wang Chiu Road, Kowloon Bay, Kowloon, Hong Kong, China</address></div></div></div>
           </div>
 
           <div class="footprint-card footprint-card--singapore rv-g" style="--d:.3s">
             <div class="footprint-num">06</div>
             <div class="footprint-location">Singapore</div>
             <div class="footprint-role">Medical equipment</div>
-            <div class="footprint-logos"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div>
+            <div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medicare Pte. Ltd.</div><address class="footprint-company-address">Unit SO-27-01, Level 27, Menara 1, KL Eco City, No. 3 Jalan Bangsar, 59200 Kuala Lumpur, Malaysia</address></div></div></div>
           </div>
 
         </div>
@@ -1369,15 +1361,15 @@
     </section>
 
     <!-- ── SECTION 7: LEADERSHIP ─────────────────────────────────────────── -->
-    <section class="leadership-sec" aria-labelledby="leadership-h2" data-leadership-component>
+    <section class="leadership-sec" id="leadership" aria-labelledby="leadership-h2" data-leadership-component>
       <div class="leadership-wrap">
 
         <div class="leadership-head rv-g">
           <div class="leadership-kicker">Leadership</div>
-          <h2 class="leadership-h2" id="leadership-h2">The people behind<br>the decisions.</h2>
+          <h2 class="leadership-h2" id="leadership-h2">The people behind <br>the decisions.</h2>
           <p class="leadership-intro">Eight directors. One standard of care, accountability and long-term judgment.</p>
         </div>
-        <div class="leaders-meta rv-g" style="--d:.08s"><span class="leaders-filter">Board of Directors</span><span class="leaders-count">8 profiles</span></div>
+        <div class="leaders-meta rv-g" style="--d:.08s"><span class="leaders-filter">Leadership Team</span><span class="leaders-count">7 directors · 1 management</span></div>
         <div class="leaders-grid rv-g" style="--d:.1s" role="list">
           <button class="leader-card" type="button" role="listitem" data-leader-image="../images/group/leaders/piong-yew-peng.webp" data-leader-name="Piong Yew Peng" data-leader-role="Senior Independent Non-Executive Chairman" data-leader-bio="Piong Yew Peng joined the Board as an Independent Non-Executive Director in 2015 and was redesignated Senior Independent Non-Executive Chairman in 2023. He holds a Bachelor of Business (Accounting) from RMIT University, is a member of the Malaysian Institute of Accountants and a fellow of CPA Australia, and has more than 30 years of audit and accounting experience. He also serves as a director of The Pay Fong School Berhad, Premier Pay Fong Foundation and Memorial Venture Berhad, and attended all four Board meetings in FY2026."><span class="leader-photo"><img src="../images/group/leaders/piong-yew-peng.webp" alt="Piong Yew Peng"></span><span class="leader-card-body"><span class="leader-card-name">Piong Yew Peng</span><span class="leader-card-role">Senior Independent Non-Executive Chairman</span></span></button>
           <button class="leader-card" type="button" role="listitem" data-leader-image="../images/group/leaders/chan-wee-kiang.webp" data-leader-name="Chan Wee Kiang" data-leader-role="Group Managing Director" data-leader-bio="Chan Wee Kiang joined the Board as Group Managing Director in 2020. He holds a Bachelor of Commerce (Accounting and Finance) from Monash University and began his career with La Prima Medtech in 2002. He progressed from Marketing Executive to Group Marketing Manager, Deputy Group General Manager and then Group Managing Director. He is a substantial shareholder of PCCS and attended all four Board meetings in FY2026."><span class="leader-photo"><img src="../images/group/leaders/chan-wee-kiang.webp" alt="Chan Wee Kiang"></span><span class="leader-card-body"><span class="leader-card-name">Chan Wee Kiang</span><span class="leader-card-role">Group Managing Director</span></span></button>
@@ -1409,12 +1401,12 @@
     </section>
 
     <!-- ── SECTION 8: VALUES (PCCS acronym) ──────────────────────────────── -->
-    <section class="values-sec" aria-labelledby="values-h2">
+    <section class="values-sec" id="values" aria-labelledby="values-h2">
       <div class="values-wrap">
 
         <div class="values-kicker rv-g">Our Values</div>
         <p class="values-intro rv-g" id="values-h2" style="--d:.1s">
-          Our values spell our name.
+          People first. A sustainable legacy.
         </p>
 
         <div class="values-grid" role="list">
@@ -1448,37 +1440,11 @@
       </div>
     </section>
 
-    <!-- ── SECTION 9: CTA BRIDGE ──────────────────────────────────────────── -->
-    <section class="group-cta-sec" aria-label="Explore more of PCCS">
-      <div class="group-cta-wrap">
-        <div class="group-cta-inner">
-
-          <div class="rv-g">
-            <h2 class="group-cta-h2">
-              Engineering that reaches<br>further than cloth.
-            </h2>
-            <p class="group-cta-sub">
-              Explore the work, the numbers, and the opportunity behind PCCS.
-            </p>
-          </div>
-
-          <div class="group-cta-pills rv-g" style="--d:.12s">
-            <a class="pill-btn" href="engineering.html">The Engineering <span>&rarr;</span></a>
-            <a class="pill-btn" href="our-work.html">Our Work <span>&rarr;</span></a>
-            <a class="pill-btn" href="sustainability.html">Sustainability <span>&rarr;</span></a>
-            <a class="pill-btn" href="investors.html">Investors <span>&rarr;</span></a>
-            <a class="pill-btn" href="careers.html">Careers <span>&rarr;</span></a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- ══ Footer ══════════════════════════════════════════════════════════════ -->
 
-  <script src="../assets/js/pccs-home.js"></script>
+  <script src="../assets/js/pccs-home.js?v=20261209-14"></script>
   <script>
   (function () {
     'use strict';
@@ -1583,8 +1549,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
   <script src="../admin/supabase-config.js"></script>
-  <script src="../assets/js/group-content.js?v=3"></script>
-  <script src="../assets/js/leadership-profiles.js"></script>
+  <script src="../assets/js/group-content.js?v=20261210-1"></script>
+  <script src="../assets/js/leadership-profiles.js?v=20261126-1"></script>
   <script src="../assets/js/leadership-copy.js"></script>
 </body>
 </html>

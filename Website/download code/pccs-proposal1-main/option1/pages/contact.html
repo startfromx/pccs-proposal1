@@ -15,10 +15,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://startfromx.github.io/pccs-proposal1/pages/contact.html">
   <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/pccs.css">
+  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261209-6">
   <link rel="stylesheet" href="../assets/css/pccs-pages.css">
   <style>
     .contact-page{background:#fff;color:var(--ink)}
@@ -41,6 +42,9 @@
     .contact-location p{max-width:28em;color:var(--muted);font-size:clamp(16px,1.25vw,21px);line-height:1.55;margin:0}
     .contact-location strong{display:block;color:var(--ink);font-weight:500;margin-bottom:10px}
     .contact-note{margin-top:90px;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.55}
+    .contact-copy-btn{display:inline-block;margin-top:14px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .contact-copy-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .contact-copy-btn.is-copied{background:var(--green);color:#fff;border-color:var(--green)}
     @media(max-width:760px){
       .contact-main{padding-top:110px;padding-bottom:90px}
       .contact-intro{margin-bottom:70px}
@@ -57,17 +61,16 @@
     <div class="hero-stage site-hero" id="heroStage">
       <div class="hero-frame"><img src="../images/contact/contact-hero-activewear.webp" alt="Layered activewear in mint, red, and teal" data-parallax="1.0,0.22,18"><div class="hero-scrim"></div></div>
       <div class="hero-content">
-        <div class="eyebrow">Contact PCCS</div>
-        <h1><span class="line">Let’s build what</span><span class="line g">the world wears.</span></h1>
-        <p class="hero-subline">For capabilities, partnerships, careers, or investor relations, start with the conversation that fits.</p>
+        <h1><span class="line">Made together.</span><span class="line g">Trusted worldwide.</span></h1>
+        <p class="hero-subline">Wherever you are, we look forward to creating what’s next with you.</p>
       </div>
     </div>
     <div class="hero-foot-in"><span>PCCS Group &nbsp;·&nbsp; Contact</span><span>Ask &nbsp;·&nbsp; Build &nbsp;·&nbsp; Connect</span></div>
   </div>
   <main class="contact-main">
     <div class="contact-kicker">Contact PCCS</div>
-    <h2 class="contact-title">The right conversation<br><span class="accent">starts here.</span></h2>
-    <p class="contact-intro">For capabilities, partnerships, careers, or investor relations, start with the conversation that fits.</p>
+    <h2 class="contact-title">The right<br>conversation<br><span class="accent">starts here.</span></h2>
+    <p class="contact-intro">For business enquiries, partnerships, careers, or investor relations, choose the route that best suits your needs and get in touch.</p>
 
     <div class="contact-rule"></div>
     <section class="contact-grid" aria-label="PCCS contact routes">
@@ -99,11 +102,36 @@
     </section>
 
     <section class="contact-location" aria-labelledby="contact-location-title">
-      <h2 id="contact-location-title">Where the work<br><span class="accent">starts.</span></h2>
-      <p><strong>PCCS Group Berhad</strong>Our corporate office is based in Batu Pahat, Johor, Malaysia. For general enquiries, please email <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a> and the right team will respond.</p>
+      <h2 id="contact-location-title">Our head office.</h2>
+      <p>
+        <strong>PCCS Group Berhad<br></strong>Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang<br>83000 Batu Pahat, Johor, Malaysia<br>
+        <button type="button" class="contact-copy-btn" data-copy-address="PCCS Group Berhad, Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia">Copy address</button>
+        <br><br>For general enquiries, please email <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a> and the right team will respond.
+      </p>
     </section>
     <p class="contact-note">For product development and manufacturing enquiries, please include your brand, product category, target market, and the stage of development so we can route your message efficiently.</p>
   </main>
-  <script src="../assets/js/pccs-home.js"></script>
+  <script src="../assets/js/pccs-home.js?v=20261209-14"></script>
+  <script>
+    document.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-copy-address]');
+      if (!btn) return;
+      var address = btn.getAttribute('data-copy-address');
+      var original = btn.textContent;
+      var done = function () {
+        btn.classList.add('is-copied');
+        btn.textContent = btn.lang === 'zh-CN' || document.documentElement.lang === 'zh-CN' ? '已复制 ✓' : 'Copied ✓';
+        setTimeout(function () { btn.classList.remove('is-copied'); btn.textContent = original; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(done, function () {});
+      } else {
+        var temp = document.createElement('textarea'); temp.value = address; temp.setAttribute('readonly', ''); temp.style.position = 'absolute'; temp.style.left = '-9999px';
+        document.body.appendChild(temp); temp.select();
+        try { document.execCommand('copy'); done(); } catch (err) { /* noop */ }
+        document.body.removeChild(temp);
+      }
+    });
+  </script>
 </body>
 </html>

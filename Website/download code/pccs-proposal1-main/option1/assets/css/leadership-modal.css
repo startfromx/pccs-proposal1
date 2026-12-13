@@ -1,0 +1,117 @@
+/* Shared leadership profile modal used by Our Group and Investors. */
+.leader-modal-panel {
+  grid-template-columns: minmax(260px,31%) minmax(0,1fr);
+  grid-template-rows: auto auto minmax(0,1fr);
+  column-gap: clamp(28px,5cqw,88px);
+  row-gap: clamp(16px,2cqw,28px);
+  height: min(96dvh,1120px);
+  max-height: calc(100dvh - 8px);
+}
+
+.leader-modal-name {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-right: clamp(58px,6vw,92px);
+  font-size: clamp(44px,7cqw,126px);
+  line-height: .92;
+  white-space: nowrap;
+}
+
+.leader-modal-photo {
+  align-self: stretch;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+}
+
+.leader-modal-copy {
+  align-self: stretch;
+  max-width: 680px;
+  max-height: 100%;
+  padding: 0 10px 8px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.24) transparent;
+}
+
+.leader-modal-copy::-webkit-scrollbar { width: 5px; }
+.leader-modal-copy::-webkit-scrollbar-track { background: transparent; }
+.leader-modal-copy::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255,255,255,.24);
+}
+
+.leader-modal-close {
+  width: clamp(48px,5vw,76px);
+  height: clamp(48px,5vw,76px);
+}
+
+@media (max-width:1050px) {
+  .leader-modal { padding: 10px; }
+
+  .leader-modal-panel {
+    display: block;
+    width: min(760px,100%);
+    height: min(94dvh,900px);
+    max-height: calc(100dvh - 20px);
+    padding: clamp(20px,4vw,34px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 20px;
+  }
+
+  .leader-modal-top {
+    padding-right: 58px;
+    margin-bottom: clamp(22px,4vw,36px);
+  }
+
+  .leader-modal-name {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    height: auto;
+    margin-bottom: clamp(24px,4vw,36px);
+    padding-right: 52px;
+    font-size: clamp(34px,7vw,64px);
+    line-height: .96;
+    letter-spacing: -.055em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .leader-modal-photo {
+    width: min(100%,520px);
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    margin-bottom: clamp(28px,5vw,44px);
+  }
+
+  .leader-modal-copy {
+    max-width: none;
+    max-height: none;
+    padding: 0 2px 4px;
+    overflow: visible;
+  }
+
+  .leader-modal-close {
+    top: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width:520px) {
+  .leader-modal-panel { padding: 20px 18px 28px; }
+  .leader-modal-top { gap: 16px; }
+  .leader-modal-company { max-width: 13ch; }
+  .leader-modal-name {
+    margin-bottom: 22px;
+    padding-right: 34px;
+    font-size: clamp(30px,10vw,44px);
+  }
+  .leader-modal-photo { margin-bottom: 28px; }
+  .leader-modal-bio { margin-top: 22px; }
+}

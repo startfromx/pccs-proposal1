@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://startfromx.github.io/pccs-proposal1/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006450'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="images/PCCS_logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pccs.css">
+  <link rel="stylesheet" href="assets/css/pccs.css?v=20261209-6">
 
 </head>
 <body>
@@ -28,17 +28,19 @@
 <div class="page">
   <div class="hero-stage site-hero" id="heroStage">
     <div class="hero-frame">
-      <img src="images/engineering/engineering-hero-soccer.webp" alt="Green and red football kits in motion" data-parallax="1.0,0.22,18">
+      <img class="hero-slide is-active" src="images/engineering/engineering-hero-soccer.webp" alt="Green and red football kits in motion" data-parallax="1.0,0.22,18" data-hero-slide>
+      <img class="hero-slide" src="images/engineering/engineering-hero-cycling.webp" alt="Green and red performance cycling kits in motion" data-parallax="1.0,0.22,18" data-hero-slide aria-hidden="true">
+      <img class="hero-slide" src="images/engineering/Hollow Ghost Mannequin Activewear Collection.webp" alt="Green, coral and red activewear collection" data-parallax="1.0,0.22,18" data-hero-slide aria-hidden="true">
       <div class="hero-scrim"></div>
     </div>
 
     <div class="hero-content">
-      <div class="eyebrow" data-t="hero.eyebrow">PCCS Group</div>
       <h1>
         <span class="line" data-t="hero.line1">Engineering</span>
-        <span class="line" data-t="hero.line2"><span class="g">Future</span></span>
+        <span class="line" data-t="hero.line2"><span class="g">Future.</span></span>
       </h1>
       <p class="hero-subline" data-t="hero.subline">The world wears our work.</p>
+      <div class="hero-slider-controls" role="group" aria-label="Hero image selector"><div class="hero-slider-dots"><button type="button" data-hero-dot="0" aria-label="Show football apparel" aria-current="true"></button><button type="button" data-hero-dot="1" aria-label="Show cycling apparel"></button><button type="button" data-hero-dot="2" aria-label="Show activewear collection"></button></div></div>
     </div>
 
     <a class="news-card hero-tile" href="pages/engineering.html">
@@ -116,7 +118,7 @@
 
 <section class="badge-section" id="ourwork">
   <div class="badge-head">
-    <div class="k" data-t="badge.eyebrow">The Mark</div>
+    <div class="k" data-t="badge.eyebrow">Specialty Craft</div>
     <h2 data-t="badge.h2">The Smallest Mark<br>Carries Everything.</h2>
   </div>
 
@@ -252,7 +254,7 @@
     </div>
     <div class="inv-grid">
       <div class="inv-copy">
-        <p data-t="inv.body">PCCS manufactures technical sportswear for leading global brands and increasingly owns the higher-value parts of the chain: development, the mark and now fabric.</p>
+        <p data-t="inv.body">PCCS manufactures technical sportswear for leading global brands and increasingly owns the higher-value parts of the chain: development, specialty craft and now fabric.</p>
         <a class="pill-btn" href="pages/investors.html" data-t="inv.btn">Investor Relations <span>&rarr;</span></a>
       </div>
       <div class="inv-rel-card">
@@ -307,7 +309,7 @@
 
 <!-- ===== SEC 10: FOOTER ===== -->
 
-<script src="assets/js/pccs-home.js"></script>
+  <script src="assets/js/pccs-home.js?v=20261209-14"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
 <script src="admin/supabase-config.js"></script>
 <script src="assets/js/home-faq.js"></script>
