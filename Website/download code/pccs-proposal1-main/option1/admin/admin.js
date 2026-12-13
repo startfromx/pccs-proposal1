@@ -325,6 +325,37 @@
       .catch((error) => showStatus('Reset failed: ' + error.message));
   });
 
+  function formatRelative(ms) {
+    if (ms < 0) return 'just now';
+    if (ms < 60000) return 'just now';
+    const mins = Math.floor(ms / 60000);
+    if (mins < 60) return mins + ' minute' + (mins === 1 ? '' : 's') + ' ago';
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return hours + ' hour' + (hours === 1 ? '' : 's') + ' ago';
+    const days = Math.floor(hours / 24);
+    return days + ' day' + (days === 1 ? '' : 's') + ' ago';
+  }
+
+  async function updateLastPublishedLabel() {
+    const span = document.querySelector('#last-published');
+    if (!span) return;
+    const { data } = await supabase
+      .from('pccs_settings')
+      .select('value')
+      .eq('key', 'last_published_at')
+      .maybeSingle();
+    if (!data || !data.value) {
+      span.textContent = 'never';
+      return;
+    }
+    const ts = new Date(data.value).getTime();
+    if (Number.isNaN(ts)) {
+      span.textContent = 'never';
+      return;
+    }
+    span.textContent = formatRelative(Date.now() - ts);
+  }
+
   async function publishToGithub() {
     const { data, error } = await supabase
       .from('pccs_settings')
@@ -347,14 +378,28 @@
       const text = await response.text();
       throw new Error('GitHub dispatch ' + response.status + ': ' + text);
     }
+
+    await supabase
+      .from('pccs_settings')
+      .upsert({
+        key: 'last_published_at',
+        value: new Date().toISOString(),
+        description: 'Timestamp of last Publish click (admin UI)'
+      });
   }
 
   document.querySelector('#publish-button').addEventListener('click', () => {
     const button = document.querySelector('#publish-button');
     buttonFeedback(button, 'Publishing…', 'Triggered!', publishToGithub)
-      .then(() => showStatus('Publish triggered. Site updates in ~1–2 minutes.'))
+      .then(() => {
+        showStatus('Publish triggered. Site updates in ~1–2 minutes.');
+        updateLastPublishedLabel();
+      })
       .catch((error) => showStatus('Publish failed: ' + error.message));
   });
+
+  updateLastPublishedLabel();
+  setInterval(updateLastPublishedLabel, 30000);
 
   supabase.auth.getSession().then(({ data }) => {
     if (data.session) showAdmin(data.session.user);
