@@ -40,6 +40,9 @@ jobs:
       - name: Snapshot pccs_investor_documents_shared from Supabase (+ mirror PDFs)
         run: node scripts/snapshot-pccs-investor-documents.mjs
 
+      - name: Snapshot pccs_group_story + pccs_group_leaders (+ mirror portraits)
+        run: node scripts/snapshot-pccs-group.mjs
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
