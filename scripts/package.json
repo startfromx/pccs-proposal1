@@ -1,0 +1,10 @@
+{
+  "name": "pccs-snapshot-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Supabase -> JSON snapshot scripts for the PCCS public site",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4"
+  }
+}
