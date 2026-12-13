@@ -325,6 +325,37 @@
       .catch((error) => showStatus('Reset failed: ' + error.message));
   });
 
+  async function publishToGithub() {
+    const { data, error } = await supabase
+      .from('pccs_settings')
+      .select('value')
+      .eq('key', 'github_dispatch_token')
+      .maybeSingle();
+    if (error) throw new Error('Cannot read pccs_settings: ' + error.message);
+    if (!data || !data.value) throw new Error('Set pccs_settings row key=github_dispatch_token with the PAT.');
+
+    const response = await fetch('https://api.github.com/repos/startfromx/pccs-proposal1/dispatches', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + data.value,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      },
+      body: JSON.stringify({ event_type: 'publish' })
+    });
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error('GitHub dispatch ' + response.status + ': ' + text);
+    }
+  }
+
+  document.querySelector('#publish-button').addEventListener('click', () => {
+    const button = document.querySelector('#publish-button');
+    buttonFeedback(button, 'Publishing…', 'Triggered!', publishToGithub)
+      .then(() => showStatus('Publish triggered. Site updates in ~1–2 minutes.'))
+      .catch((error) => showStatus('Publish failed: ' + error.message));
+  });
+
   supabase.auth.getSession().then(({ data }) => {
     if (data.session) showAdmin(data.session.user);
     else showLogin();

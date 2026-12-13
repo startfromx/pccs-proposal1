@@ -5,6 +5,9 @@ on:
     branches:
       - current-design
       - cleanup/site-structure
+  repository_dispatch:
+    types:
+      - publish
   workflow_dispatch:
 
 permissions:
