@@ -11,6 +11,10 @@ create table if not exists public.pccs_settings (
 
 alter table public.pccs_settings enable row level security;
 
+-- Give the authenticated role table-level privileges. RLS policies below
+-- further restrict which rows they can touch.
+grant select, insert, update, delete on public.pccs_settings to authenticated;
+
 drop policy if exists "Authenticated users can read settings" on public.pccs_settings;
 create policy "Authenticated users can read settings"
   on public.pccs_settings
