@@ -1,17 +1,14 @@
 (function () {
   'use strict';
-  if (!window.supabase || !window.PCCS_SUPABASE_URL) return;
   const root = document.querySelector('[data-investor-library]');
   if (!root) return;
-  const client = window.PCCS_SUPABASE_CLIENT || (window.PCCS_SUPABASE_CLIENT = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY));
+  const source = new URL('../../content/investor-documents.json', document.currentScript.src).href;
   const language = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
   const labels = language === 'zh' ? { annual: '年度财务报告', quarterly: '季度财务报告', governance: '企业管治', agm: '股东大会（AGM/EGM）' } : { annual: 'Annual Financial Report', quarterly: 'Quarterly Financial Report', governance: 'Corporate Governance', agm: 'AGM/EGM' };
   const descriptions = language === 'zh' ? { annual: '年度报告、声明、管治报告及股东大会相关文件。', quarterly: '按报告期间整理的季度财务报告。', governance: '政策、章程及委员会职权范围。', agm: '股东大会会议记录、摘要及股东问询回复。' } : { annual: 'Annual reports, statements, governance reports and supporting AGM documents.', quarterly: 'Quarterly financial reports arranged by reporting period.', governance: 'Policies, charters and committee terms of reference.', agm: 'AGM minutes, summaries and responses to shareholder queries.' };
-  const folders = { annual: 'annual-reports', quarterly: 'quarterly-reports', governance: 'corporate-governance', agm: 'agm-summary' };
   const legacyPages = { annual: '10.html', quarterly: '14.html', agm: '27.html', governance: '48.html' };
   const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const yearOf = (title) => { const text = String(title || ''); const match = text.match(/[12][0-9]{3}/); if (match) return match[0]; if (/Notice of the 32nd AGM/i.test(text)) return '2026'; if (/Notice of the 31st AGM/i.test(text)) return '2025'; if (/Notice of the 30th AGM/i.test(text)) return '2024'; if (/Notice of the 29th AGM/i.test(text)) return '2023'; if (/^(Administrative Guide|Requisite Form for the Circular|Requisition Form)$/i.test(text)) return '2022'; return ''; };
-  const sourceRank = (title) => { const text = String(title || ''); if (/Notice of the .* AGM/i.test(text)) return 10; if (/Form of Proxy/i.test(text)) return 20; if (/^Annual Report/i.test(text)) return 30; if (/Statement to Shareholders/i.test(text)) return 40; if (/Corporate Governance Report/i.test(text)) return 50; if (/Request Form for Annual Report/i.test(text)) return 60; if (/RRPT Circular and SBB Statements/i.test(text)) return 10; if (/Request form for Annual Report/i.test(text)) return 20; if (/PCCS AR2022/i.test(text)) return 30; return 100; };
   function render(rows) {
     const byCategory = { annual: [], quarterly: [], governance: [], agm: [] };
     rows.forEach((row) => { if (byCategory[row.category]) byCategory[row.category].push(row); });
@@ -45,5 +42,8 @@
       renderCategory(type);
     });
   }
-  client.from('pccs_investor_documents_shared').select('*').eq('published', true).order('category').order('year', { ascending: false }).order('sort_order').then(({ data, error }) => { if (!error && data && data.length) render(data); });
+  fetch(source)
+    .then((response) => { if (!response.ok) throw new Error('Investor documents JSON request failed'); return response.json(); })
+    .then((rows) => { if (Array.isArray(rows) && rows.length) render(rows); })
+    .catch((err) => { console.error('investor-documents-remote:', err); });
 }());

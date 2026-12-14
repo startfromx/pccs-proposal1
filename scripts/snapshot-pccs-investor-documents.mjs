@@ -1,0 +1,73 @@
+import { createClient } from '@supabase/supabase-js';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+
+const SUPABASE_URL = 'https://dgorcusvenmgbfbglaff.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnb3JjdXN2ZW5tZ2JmYmdsYWZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5MjMwMDcsImV4cCI6MjEwODQ5OTAwN30.l_e18dy-QIit4geBWx1Be8u-WK_Ybik_-EnEQNezKq8';
+
+const SITE_ROOT = 'Website/download code/pccs-proposal1-main/option1';
+const OUTPUT_JSON = `${SITE_ROOT}/content/investor-documents.json`;
+const CMS_DISK_ROOT = `${SITE_ROOT}/assets/cms`;
+const CMS_PUBLIC_PREFIX = '../assets/cms'; // relative to pages/*.html
+const STORAGE_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/pccs-media/`;
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const { data, error } = await supabase
+  .from('pccs_investor_documents_shared')
+  .select('*')
+  .eq('published', true)
+  .order('category')
+  .order('year', { ascending: false })
+  .order('sort_order');
+
+if (error) {
+  console.error('Supabase query failed:', error);
+  process.exit(1);
+}
+
+if (!data || data.length === 0) {
+  console.error('pccs_investor_documents_shared returned 0 published rows — refusing to overwrite JSON.');
+  process.exit(1);
+}
+
+let downloaded = 0;
+let kept = 0;
+let failed = 0;
+
+async function mirrorFile(url) {
+  if (!url || typeof url !== 'string') return url;
+  if (!url.startsWith(STORAGE_PREFIX)) {
+    kept += 1;
+    return url;
+  }
+  const relativePath = url.slice(STORAGE_PREFIX.length).split('?')[0];
+  const diskPath = join(CMS_DISK_ROOT, relativePath);
+  const publicUrl = `${CMS_PUBLIC_PREFIX}/${relativePath}`;
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    console.error(`Download failed (${response.status}): ${url}`);
+    failed += 1;
+    return url;
+  }
+  const buffer = Buffer.from(await response.arrayBuffer());
+  await mkdir(dirname(diskPath), { recursive: true });
+  await writeFile(diskPath, buffer);
+  downloaded += 1;
+  return publicUrl;
+}
+
+const mirrored = [];
+for (const row of data) {
+  const newUrl = await mirrorFile(row.file_url);
+  mirrored.push({ ...row, file_url: newUrl });
+}
+
+await mkdir(dirname(OUTPUT_JSON), { recursive: true });
+await writeFile(OUTPUT_JSON, JSON.stringify(mirrored, null, 2) + '\n');
+
+console.log(`Wrote ${mirrored.length} investor-documents rows -> ${OUTPUT_JSON}`);
+console.log(`  Files downloaded: ${downloaded}, kept external: ${kept}, failed: ${failed}`);
+
+if (failed > 0) process.exit(2);
