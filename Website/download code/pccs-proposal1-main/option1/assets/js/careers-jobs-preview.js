@@ -2,6 +2,7 @@
   'use strict';
   const root = document.querySelector('[data-career-jobs]');
   if (!root) return;
+  const source = new URL('../../content/career-jobs.json', document.currentScript.src).href;
   const zh = document.documentElement.lang === 'zh-CN';
   let jobs = [
     { en:['Production Planning Executive','Batu Pahat, Johor','Production · Full-time','Oct 26, 2026','Coordinate production plans, capacity and delivery schedules across operating teams.','Plan production orders, monitor output and work with merchandising and factory teams.','Diploma or degree in production, operations, supply chain or a related field.'], zh:['生产计划主管','柔佛州峇株巴辖','生产 · 全职','2026年10月26日','协调生产计划、产能与交付时间表，支持各运营团队。','安排生产订单、跟进产量，并与商品及工厂团队合作。','生产、运营、供应链或相关领域的文凭或学位。'] },
@@ -63,10 +64,14 @@
   }
   function useRemoteJobs(rows) { if (!rows.length) return; jobs = rows.map(fromRemote); refreshFilters(); currentPage = 1; renderList(); }
   async function loadRemoteJobs() {
-    if (!window.supabase || !window.PCCS_SUPABASE_URL || !window.PCCS_SUPABASE_ANON_KEY) return;
-    const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
-    const { data, error } = await client.from('pccs_career_jobs').select('*').eq('status', 'published').order('sort_order').order('posted_date', { ascending:false });
-    if (!error && data && data.length) useRemoteJobs(data);
+    try {
+      const response = await fetch(source);
+      if (!response.ok) return;
+      const data = await response.json();
+      if (Array.isArray(data) && data.length) useRemoteJobs(data);
+    } catch (_) {
+      // Keep the hardcoded preview jobs as a graceful fallback.
+    }
   }
   function renderList() {
     const query = (root.querySelector('[data-job-search]')?.value || '').toLowerCase().trim();
