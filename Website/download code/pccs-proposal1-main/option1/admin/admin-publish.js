@@ -3,6 +3,12 @@
 
   if (!window.supabase || !window.PCCS_SUPABASE_URL || !window.PCCS_SUPABASE_ANON_KEY) return;
 
+  const REPO = 'startfromx/pccs-proposal1';
+  const WORKFLOW_FILE = 'deploy-current-design.yml';
+  const EVENT_TYPE = 'publish';
+  const POLL_INTERVAL_MS = 7000;
+  const POLL_TIMEOUT_MS = 10 * 60 * 1000;
+
   const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
 
   function formatRelative(ms) {
@@ -29,50 +35,145 @@
     span.textContent = formatRelative(Date.now() - ts);
   }
 
+  async function getToken() {
+    const { data, error } = await client
+      .from('pccs_settings')
+      .select('value')
+      .eq('key', 'github_dispatch_token')
+      .maybeSingle();
+    if (error) throw new Error('Cannot read pccs_settings: ' + error.message);
+    if (!data || !data.value) throw new Error('No publish token set in pccs_settings.');
+    return data.value;
+  }
+
+  async function githubFetch(path, token, init) {
+    const response = await fetch(`https://api.github.com${path}`, Object.assign({
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    }, init || {}));
+    return response;
+  }
+
+  async function findRunAfter(token, triggeredAtMs) {
+    const resp = await githubFetch(`/repos/${REPO}/actions/workflows/${WORKFLOW_FILE}/runs?event=repository_dispatch&per_page=10`, token);
+    if (!resp.ok) throw new Error('Cannot list runs: ' + resp.status);
+    const body = await resp.json();
+    const runs = Array.isArray(body.workflow_runs) ? body.workflow_runs : [];
+    return runs.find((r) => new Date(r.created_at).getTime() >= triggeredAtMs - 5000) || null;
+  }
+
+  async function getRunStatus(token, runId) {
+    const resp = await githubFetch(`/repos/${REPO}/actions/runs/${runId}`, token);
+    if (!resp.ok) throw new Error('Cannot read run: ' + resp.status);
+    return resp.json();
+  }
+
+  function setStatusLine(text) {
+    const widget = document.querySelector('.publish-widget');
+    if (!widget) return;
+    let line = widget.querySelector('.publish-widget-progress');
+    if (!line) {
+      line = document.createElement('p');
+      line.className = 'publish-widget-progress';
+      const hint = widget.querySelector('.publish-widget-hint');
+      if (hint) widget.insertBefore(line, hint);
+      else widget.appendChild(line);
+    }
+    if (!text) { line.remove(); return; }
+    line.textContent = text;
+  }
+
+  async function pollUntilDone(token, triggeredAtMs, onPhase) {
+    const deadline = Date.now() + POLL_TIMEOUT_MS;
+    let runId = null;
+    let htmlUrl = null;
+    while (Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
+      try {
+        if (!runId) {
+          const run = await findRunAfter(token, triggeredAtMs);
+          if (run) {
+            runId = run.id;
+            htmlUrl = run.html_url;
+            onPhase('building', htmlUrl);
+          } else {
+            onPhase('queued', null);
+            continue;
+          }
+        }
+        const run = await getRunStatus(token, runId);
+        if (run.status === 'completed') {
+          return { conclusion: run.conclusion, htmlUrl: run.html_url };
+        }
+        onPhase('building', run.html_url);
+      } catch (err) {
+        console.warn('poll error:', err.message);
+      }
+    }
+    return { conclusion: 'timeout', htmlUrl };
+  }
+
   async function onPublish(ev) {
     const button = ev.currentTarget;
     const originalLabel = button.textContent;
     button.disabled = true;
     button.textContent = 'Publishing…';
+    setStatusLine('Sending publish signal to GitHub…');
+
+    let token;
     try {
-      const { data, error } = await client
-        .from('pccs_settings')
-        .select('value')
-        .eq('key', 'github_dispatch_token')
-        .maybeSingle();
-      if (error) throw new Error('Cannot read pccs_settings: ' + error.message);
-      if (!data || !data.value) throw new Error('No publish token set in pccs_settings.');
-
-      const response = await fetch('https://api.github.com/repos/startfromx/pccs-proposal1/dispatches', {
+      token = await getToken();
+      const dispatchResp = await githubFetch(`/repos/${REPO}/dispatches`, token, {
         method: 'POST',
-        headers: {
-          'Authorization': 'Bearer ' + data.value,
-          'Accept': 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28'
-        },
-        body: JSON.stringify({ event_type: 'publish' })
+        body: JSON.stringify({ event_type: EVENT_TYPE })
       });
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error('GitHub dispatch ' + response.status + ': ' + text);
+      if (!dispatchResp.ok) {
+        const text = await dispatchResp.text();
+        throw new Error('GitHub dispatch ' + dispatchResp.status + ': ' + text);
       }
+    } catch (err) {
+      button.disabled = false;
+      button.textContent = originalLabel;
+      setStatusLine('✗ ' + err.message);
+      return;
+    }
 
-      await client.from('pccs_settings').upsert({
-        key: 'last_published_at',
-        value: new Date().toISOString(),
-        description: 'Timestamp of last Publish click (admin UI)'
-      });
+    const triggeredAtMs = Date.now();
+    button.textContent = 'Building…';
+    setStatusLine('Build queued… (usually ~1–2 min)');
 
-      button.textContent = 'Triggered!';
+    const { conclusion, htmlUrl } = await pollUntilDone(token, triggeredAtMs, (phase, url) => {
+      if (phase === 'queued') setStatusLine('Waiting for GitHub to pick it up…');
+      else if (phase === 'building') setStatusLine('Build running' + (url ? ' · ' : '…'));
+    });
+
+    if (conclusion === 'success') {
+      try {
+        await client.from('pccs_settings').upsert({
+          key: 'last_published_at',
+          value: new Date().toISOString(),
+          description: 'Timestamp of last successful Publish (admin UI)'
+        });
+      } catch { /* ignore timestamp write failure */ }
+      button.textContent = '✓ Done!';
+      setStatusLine('Site updated.');
       await updateLabel();
       window.setTimeout(() => {
         button.disabled = false;
         button.textContent = originalLabel;
-      }, 1600);
-    } catch (err) {
+        setStatusLine('');
+      }, 3000);
+    } else if (conclusion === 'timeout') {
       button.disabled = false;
       button.textContent = originalLabel;
-      window.alert('Publish failed: ' + err.message);
+      setStatusLine('⚠ Still running after 10 min — check Actions tab' + (htmlUrl ? '.' : '.'));
+    } else {
+      button.disabled = false;
+      button.textContent = originalLabel;
+      setStatusLine('✗ Build ' + conclusion + ' — check Actions tab.');
     }
   }
 

@@ -34,6 +34,14 @@ jobs:
       - name: Install snapshot dependencies
         run: npm install --prefix scripts
 
+      - name: Cache mirrored CMS assets (PDFs, portraits, etc.)
+        uses: actions/cache@v4
+        with:
+          path: "Website/download code/pccs-proposal1-main/option1/assets/cms"
+          key: cms-assets-v1-${{ github.ref_name }}
+          restore-keys: |
+            cms-assets-v1-
+
       - name: Snapshot pccs_faq from Supabase
         run: node scripts/snapshot-pccs-faq.mjs
 
