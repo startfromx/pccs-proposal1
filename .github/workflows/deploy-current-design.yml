@@ -38,9 +38,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: "Website/download code/pccs-proposal1-main/option1/assets/cms"
-          key: cms-assets-v1-${{ github.ref_name }}
+          key: cms-assets-v2-${{ github.ref_name }}
           restore-keys: |
-            cms-assets-v1-
+            cms-assets-v2-
 
       - name: Snapshot pccs_faq from Supabase
         run: node scripts/snapshot-pccs-faq.mjs

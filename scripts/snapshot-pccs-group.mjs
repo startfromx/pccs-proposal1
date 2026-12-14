@@ -28,9 +28,10 @@ async function mirrorFile(url) {
     kept += 1;
     return url;
   }
-  const relativePath = url.slice(STORAGE_PREFIX.length).split('?')[0];
-  const diskPath = join(CMS_DISK_ROOT, relativePath);
-  const publicUrl = `${CMS_PUBLIC_PREFIX}/${relativePath}`;
+  const encodedRelativePath = url.slice(STORAGE_PREFIX.length).split('?')[0];
+  const decodedRelativePath = decodeURIComponent(encodedRelativePath);
+  const diskPath = join(CMS_DISK_ROOT, decodedRelativePath);
+  const publicUrl = `${CMS_PUBLIC_PREFIX}/${encodedRelativePath}`;
 
   const existingSize = await localSize(diskPath);
   if (existingSize > 0) {
