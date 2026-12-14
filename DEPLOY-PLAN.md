@@ -1,6 +1,45 @@
 # PCCS China Deploy — Plan
 
-Last updated: 2026-12-11. Future sessions should read this file first.
+Last updated: 2026-12-14. **New session? Read §0 (Current status) first, then §11 (Right-now next step).**
+
+## 0. Current status (snapshot 2026-12-14)
+
+**Done:**
+
+- ✅ Staging URL live: `https://staging.pccsgroup.cn` on HK server (Let's Encrypt SSL, serves placeholder HTML).
+- ✅ Supabase `pccs_settings` table created (RLS: authenticated read/write only). Holds two rows:
+  - `github_dispatch_token` — fine-grained PAT `PCCS-publish-button`, Contents + Actions R/W on `startfromx/pccs-proposal1`, expires 2027-12-12.
+  - `last_published_at` — ISO timestamp updated after every successful Publish.
+- ✅ Admin UI (`option1/admin/`) polished:
+  - `Save to Supabase` → renamed `Save` (primary, black). `Export JSON` demoted to secondary.
+  - Global `Publish to website` widget in sidebar on all 5 admin pages (via `admin-publish.js`). Click → `repository_dispatch` → polls Actions API → button cycles `Publishing… → Building… → ✓ Done!`.
+- ✅ GitHub Actions workflow (`.github/workflows/deploy-current-design.yml`):
+  - Triggers: push to `current-design` / `cleanup/site-structure`, `workflow_dispatch`, `repository_dispatch: publish`.
+  - Node 22 + `actions/cache@v4` for `assets/cms/` (key `cms-assets-v2-<ref>`).
+  - Runs snapshot scripts in order: FAQ → investor-documents → group → news-articles.
+  - Uploads `option1/` to GitHub Pages.
+- ✅ Snapshot pipelines complete for 4 tables (all read JSON only on public, zero Supabase SDK calls):
+  - `pccs_faq` → `content/home-faq.json` (text only). Public JS: `home-faq.js`.
+  - `pccs_investor_documents_shared` → `content/investor-documents.json` + mirror PDFs to `assets/cms/investor-documents/`. Public JS: `investor-documents-remote.js`.
+  - `pccs_group_story` + `pccs_group_leaders` → `content/group-content.json` + mirror portraits to `assets/cms/group/leaders/`. Public JS: `group-content.js`.
+  - `pccs_news_articles` → `content/news-articles.json` + mirror cover + body images to `assets/cms/newsroom/`. Public JS: `newsroom.js`.
+- ✅ 160 investor PDFs migrated from committed `option1/documents/` → Supabase Storage `pccs-media/investor-documents/`. Repo folder deleted. One-time script: `scripts/migrate-investor-pdfs-to-storage.mjs` (needs `SUPABASE_EMAIL` + `SUPABASE_PASSWORD` env vars).
+- ✅ Snapshot scripts URL-decode Supabase Storage paths when writing to disk (bug fix: previously files landed as `Annual%20Report%202026.pdf` literally, causing 404).
+- ✅ PCCS IT WeChat answers (recorded in §7):
+  - Q1 launch approach → direct replace approved.
+  - Q3 content migration → no archive needed (SOGA confirmed).
+  - DNS record `staging.pccsgroup.cn` → added.
+
+**Not yet done (ordered by Jan 1 target):**
+
+1. **Snapshot `pccs_career_jobs`** (last table). Pattern: same as FAQ (text only). Public JS: `careers-jobs-preview.js`. ~20 min.
+2. **Strip unused Supabase SDK + config loads** from public pages (admin keeps them). Optional cleanup.
+3. **Prep item B — SSH deploy keypair:** generate locally, private key → GitHub Actions secret `ALIYUN_DEPLOY_KEY`, public key → `/root/.ssh/authorized_keys` on both Aliyun servers.
+4. **Prep item C — rsync step in workflow:** push built `option1/` to `staging.pccsgroup.cn` on HK server first for review, then prod webroots on swap day.
+5. **Pre-swap polish:** SEO audit + 301 redirect map (see `SEO-CHECKLIST.md`), Supabase dashboard security audit (see `SECURITY-CHECKLIST.md`), take screenshots of current `.cn` / `.net` pages (SOGA archival requirement), Aliyun snapshot of Hangzhou server (we already have one for HK).
+6. **The swap:** `pccsgroup.cn` first (mainland), observe 24h, then `pccsgroup.net` (HK). Per §5.
+
+**Branch state:** `main` has everything above merged. No open PRs at time of writing.
 
 ## 1. Project context
 
@@ -126,4 +165,6 @@ If any of those three are unclear, stop and ask.
 
 ## 11. Right-now next step
 
-Prep item A — build the Supabase → JSON snapshot GitHub Actions step. **Do NOT touch Aliyun servers until PCCS IT replies.**
+Snapshot `pccs_career_jobs` — last public-read table still calling Supabase. Pattern mirrors `snapshot-pccs-faq.mjs` (text only, no media). See §0 (Current status) for the full picture.
+
+After careers → Prep B (SSH keys) → Prep C (rsync to Aliyun) → pre-swap polish → the swap.
