@@ -16,3 +16,4 @@ download finance/
 
 # Build output from Supabase snapshot scripts (generated in CI)
 Website/download code/pccs-proposal1-main/option1/assets/cms/
+scripts/node_modules/

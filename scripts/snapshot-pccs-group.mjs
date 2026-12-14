@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const SUPABASE_URL = 'https://dgorcusvenmgbfbglaff.supabase.co';
@@ -14,8 +14,13 @@ const STORAGE_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/pccs-media/`;
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let downloaded = 0;
+let cached = 0;
 let kept = 0;
 let failed = 0;
+
+async function localSize(path) {
+  try { return (await stat(path)).size; } catch { return -1; }
+}
 
 async function mirrorFile(url) {
   if (!url || typeof url !== 'string') return url;
@@ -26,6 +31,20 @@ async function mirrorFile(url) {
   const relativePath = url.slice(STORAGE_PREFIX.length).split('?')[0];
   const diskPath = join(CMS_DISK_ROOT, relativePath);
   const publicUrl = `${CMS_PUBLIC_PREFIX}/${relativePath}`;
+
+  const existingSize = await localSize(diskPath);
+  if (existingSize > 0) {
+    try {
+      const head = await fetch(url, { method: 'HEAD' });
+      if (head.ok) {
+        const remoteLen = Number(head.headers.get('content-length') || '-1');
+        if (remoteLen > 0 && remoteLen === existingSize) {
+          cached += 1;
+          return publicUrl;
+        }
+      }
+    } catch { /* fall through to full download */ }
+  }
 
   const response = await fetch(url);
   if (!response.ok) {
@@ -75,6 +94,6 @@ await writeFile(OUTPUT_JSON, JSON.stringify(out, null, 2) + '\n');
 console.log(`Wrote group JSON -> ${OUTPUT_JSON}`);
 console.log(`  story: en=${!!out.en.story} zh=${!!out.zh.story}`);
 console.log(`  leaders: en=${out.en.leaders.length} zh=${out.zh.leaders.length}`);
-console.log(`  portraits downloaded: ${downloaded}, kept external: ${kept}, failed: ${failed}`);
+console.log(`  portraits downloaded: ${downloaded}, cached: ${cached}, kept external: ${kept}, failed: ${failed}`);
 
 if (failed > 0) process.exit(2);
