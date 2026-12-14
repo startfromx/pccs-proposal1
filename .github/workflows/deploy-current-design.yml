@@ -65,6 +65,23 @@ jobs:
         with:
           path: "Website/download code/pccs-proposal1-main/option1"
 
+      - name: Set up SSH for Aliyun deploy
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.ALIYUN_DEPLOY_KEY }}" > ~/.ssh/pccs_aliyun_deploy
+          chmod 600 ~/.ssh/pccs_aliyun_deploy
+          ssh-keyscan -H 47.238.4.142 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync to staging.pccsgroup.cn (HK)
+        run: |
+          rsync -avz \
+            --exclude='.well-known/' \
+            --exclude='.user.ini' \
+            --exclude='.htaccess' \
+            -e "ssh -i ~/.ssh/pccs_aliyun_deploy -o StrictHostKeyChecking=yes" \
+            "Website/download code/pccs-proposal1-main/option1/" \
+            root@47.238.4.142:/www/wwwroot/staging.pccsgroup.cn/
+
   deploy:
     needs: build
     environment:
