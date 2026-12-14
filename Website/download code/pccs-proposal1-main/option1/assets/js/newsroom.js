@@ -1,8 +1,15 @@
 (function () {
   'use strict';
-  const client = window.supabase && window.PCCS_SUPABASE_URL
-    ? (window.PCCS_SUPABASE_CLIENT || (window.PCCS_SUPABASE_CLIENT = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY)))
-    : null;
+  const source = new URL('../../content/news-articles.json', document.currentScript.src).href;
+  let cachedArticlesPromise = null;
+  function fetchArticles() {
+    if (!cachedArticlesPromise) {
+      cachedArticlesPromise = fetch(source)
+        .then((response) => { if (!response.ok) throw new Error('news-articles.json request failed'); return response.json(); })
+        .catch((err) => { console.error('newsroom:', err); return []; });
+    }
+    return cachedArticlesPromise;
+  }
   const language = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
   const params = new URLSearchParams(window.location.search);
   const demoMode = params.get('demo') === '1';
@@ -108,12 +115,8 @@
 
   async function loadArticles() {
     if (demoMode) return demoArticles;
-    if (!client) return [];
-    let result=await client.from('pccs_news_articles').select('*').eq('status','published').lte('published_at', new Date().toISOString()).order('event_date', { ascending:false, nullsFirst:false }).order('published_at', { ascending:false });
-    if (result.error && /event_date/i.test(result.error.message || '')) result=await client.from('pccs_news_articles').select('*').eq('status','published').lte('published_at', new Date().toISOString()).order('published_at', { ascending:false });
-    const { data, error }=result;
-    if (error) return [];
-    return (data || []).filter((row) => local(row, 'title'));
+    const rows = await fetchArticles();
+    return (rows || []).filter((row) => local(row, 'title'));
   }
 
   async function initArchive() {
@@ -194,10 +197,9 @@
     const slug = params.get('slug') || '';
     updateLanguageLinks(slug);
     let row = demoMode ? demoArticles.find((item) => item.slug === slug) || demoArticles[0] : null;
-    if (!row && slug && client) {
-      let query = client.from('pccs_news_articles').select('*').eq('slug',slug);
-      if (params.get('preview') !== '1') query = query.eq('status','published').lte('published_at',new Date().toISOString());
-      const result = await query.maybeSingle(); if (!result.error) row=result.data;
+    if (!row && slug) {
+      const rows = await fetchArticles();
+      row = (rows || []).find((item) => item.slug === slug) || null;
     }
     if (!row || !local(row,'title')) { document.querySelector('[data-article-content]').hidden=true; document.querySelector('[data-article-error]').hidden=false; return; }
     document.querySelector('[data-article-category]').textContent=(labels()[row.category] || row.category) + ' · ' + countryLabel(row);
