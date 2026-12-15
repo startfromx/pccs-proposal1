@@ -1,6 +1,63 @@
 # PCCS China Deploy — Plan
 
-Last updated: 2026-12-11. Future sessions should read this file first.
+Last updated: 2026-12-15. **New session? Read §0 (Current status) first, then §11 (Right-now next step).**
+
+## 0. Current status (snapshot 2026-12-15)
+
+**Done:**
+
+- ✅ **Staging serves the real site:** `https://staging.pccsgroup.cn` on HK Aliyun now shows the live PCCS site (not a placeholder). Rsynced automatically on every Publish.
+- ✅ Supabase `pccs_settings` table created (RLS: authenticated read/write only). Holds two rows:
+  - `github_dispatch_token` — fine-grained PAT `PCCS-publish-button`, Contents + Actions R/W on `startfromx/pccs-proposal1`, expires 2027-12-12.
+  - `last_published_at` — ISO timestamp updated after every successful Publish.
+- ✅ Admin UI (`option1/admin/`) polished:
+  - `Save to Supabase` → renamed `Save` (primary, black). `Export JSON` demoted to secondary.
+  - Global `Publish to website` widget in sidebar on all 5 admin pages (via `admin-publish.js`). Click → `repository_dispatch` → polls Actions API → button cycles `Publishing… → Building… → ✓ Done!`.
+- ✅ GitHub Actions workflow (`.github/workflows/deploy-current-design.yml`):
+  - Triggers: push to `current-design` / `cleanup/site-structure`, `workflow_dispatch`, `repository_dispatch: publish`.
+  - Node 22 + `actions/cache@v4` for `assets/cms/` (key `cms-assets-v2-<ref>`).
+  - Runs snapshot scripts in order: FAQ → investor-documents → group → news-articles → **career-jobs**.
+  - Uploads `option1/` to GitHub Pages.
+  - **Rsync step pushes built site to `staging.pccsgroup.cn` on HK** (added 2026-12-15, Prep C).
+- ✅ **Snapshot pipelines complete for ALL 5 public-read tables** (all read JSON only on public, zero Supabase SDK calls):
+  - `pccs_faq` → `content/home-faq.json` (text only). Public JS: `home-faq.js`.
+  - `pccs_investor_documents_shared` → `content/investor-documents.json` + mirror PDFs to `assets/cms/investor-documents/`. Public JS: `investor-documents-remote.js`.
+  - `pccs_group_story` + `pccs_group_leaders` → `content/group-content.json` + mirror portraits to `assets/cms/group/leaders/`. Public JS: `group-content.js`.
+  - `pccs_news_articles` → `content/news-articles.json` + mirror cover + body images to `assets/cms/newsroom/`. Public JS: `newsroom.js`.
+  - **`pccs_career_jobs` → `content/career-jobs.json` (text only). Public JS: `careers-jobs-preview.js`.** (added 2026-12-15)
+- ✅ **Supabase SDK + config stripped from 13 public pages** (index.html + 12 pages). jsdelivr + supabase-config.js `<script>` tags removed. Admin `/admin/*.html` untouched. (added 2026-12-15)
+- ✅ 160 investor PDFs migrated from committed `option1/documents/` → Supabase Storage `pccs-media/investor-documents/`. Repo folder deleted. One-time script: `scripts/migrate-investor-pdfs-to-storage.mjs` (needs `SUPABASE_EMAIL` + `SUPABASE_PASSWORD` env vars).
+- ✅ Snapshot scripts URL-decode Supabase Storage paths when writing to disk (bug fix: previously files landed as `Annual%20Report%202026.pdf` literally, causing 404).
+- ✅ **Prep B — SSH deploy keypair complete** (2026-12-15):
+  - Keypair: `~/.ssh/pccs_aliyun_deploy` (private) + `.pub` (public), ed25519.
+  - Private key in GitHub Secrets as `ALIYUN_DEPLOY_KEY` on `startfromx/pccs-proposal1`.
+  - Public key installed on both Aliyun servers at `/root/.ssh/authorized_keys` (appended, existing keys preserved).
+  - SSH verified: `ssh -i ~/.ssh/pccs_aliyun_deploy root@47.238.4.142` (HK) and `root@121.40.51.225` (Hangzhou) both land as root.
+- ✅ **Prep C — rsync to staging complete** (2026-12-15):
+  - Workflow step `Rsync to staging.pccsgroup.cn (HK)` added after `Upload option1 website`.
+  - Target: `/www/wwwroot/staging.pccsgroup.cn/` on HK.
+  - `--exclude='.well-known/'` (Let's Encrypt), `--exclude='.user.ini'`, `--exclude='.htaccess'` (BT Panel defaults). NO `--delete` on first iteration.
+  - Verified end-to-end: Publish click → 1 min later staging.pccsgroup.cn shows the updated site.
+- ✅ PCCS IT WeChat answers (recorded in §7):
+  - Q1 launch approach → direct replace approved.
+  - Q3 content migration → no archive needed (SOGA confirmed).
+  - DNS record `staging.pccsgroup.cn` → added.
+
+**Not yet done (ordered by Jan 1 target):**
+
+1. **Pre-swap polish:**
+   - SEO audit + 301 redirect map (see `SEO-CHECKLIST.md`).
+   - Supabase dashboard security audit (see `SECURITY-CHECKLIST.md`).
+   - Take screenshots of current `.cn` / `.net` pages (SOGA archival requirement).
+   - Aliyun snapshot of Hangzhou server (we already have one for HK).
+   - **Replace Google Fonts with self-hosted fonts** (see §12).
+   - Optional: hide `/admin/` on `staging.pccsgroup.cn` (nginx rule or `rsync --exclude='admin/'`).
+   - Optional: get a mainland-China tester to confirm `staging.pccsgroup.cn` loads cleanly.
+2. **The swap:** `pccsgroup.cn` first (mainland), observe 24h, then `pccsgroup.net` (HK). Per §5. Needs prod rsync target added to workflow (or run rsync manually from the Mac for the swap).
+
+**Target LIVE date:** Dec 19–22 (realistic), Dec 26–29 (with slippage). Comfortably before Jan 1.
+
+**Branch state:** `main` has all of the above merged. No open code PRs at time of writing. This `DEPLOY-PLAN.md` update is on `docs/status-after-prep-bc`.
 
 ## 1. Project context
 
@@ -74,18 +131,14 @@ Order: pccsgroup.cn first, observe 24 hours, then pccsgroup.net.
 
 ## 6. Prep work (do BEFORE touching servers)
 
-**A. Supabase → JSON snapshot build step in GitHub Actions** ← current task
-Writes JSON per public-read table at build time. Public pages fetch these JSON files instead of calling Supabase. Zero server impact — safe to start now.
+**A. ✅ DONE** — Supabase → JSON snapshot build step in GitHub Actions. All 5 public-read tables snapshot on every Publish; public pages fetch static JSON.
 
-Open scope questions (asked owner, awaiting answer):
-- Snapshot all 6 public-read tables (recommended), or start with `pccs_news_articles` only?
-- Mirror `pccs-media` bucket files into `/assets/cms/` during the snapshot so China can serve images/PDFs locally, or leave media for a later step?
+**B. ✅ DONE** (2026-12-15) — SSH deploy keypair:
+- Private key: GitHub Secret `ALIYUN_DEPLOY_KEY` on `startfromx/pccs-proposal1`.
+- Public key: appended to `/root/.ssh/authorized_keys` on both HK (47.238.4.142) and Hangzhou (121.40.51.225).
+- Local copy also kept at `~/.ssh/pccs_aliyun_deploy` on owner's Mac.
 
-**B. Generate SSH deploy keypair** (local).
-Private key → GitHub Actions secret.
-Public key → `/root/.ssh/authorized_keys` on both Aliyun servers (later).
-
-**C. GitHub Actions workflow** for dual-server rsync deploy.
+**C. ✅ DONE for staging** (2026-12-15) — GitHub Actions workflow rsync step pushes to `staging.pccsgroup.cn` on HK. Prod webroots (`pccsgroup.cn` on Hangzhou, `pccsgroup.net` on HK) still need their own rsync step OR a manual rsync on swap day — decide during swap planning.
 
 ## 7. Blockers
 
@@ -126,4 +179,25 @@ If any of those three are unclear, stop and ask.
 
 ## 11. Right-now next step
 
-Prep item A — build the Supabase → JSON snapshot GitHub Actions step. **Do NOT touch Aliyun servers until PCCS IT replies.**
+**Pre-swap polish.** Prep A/B/C are all done; `staging.pccsgroup.cn` serves the real site via auto-rsync on every Publish. See §0 "Not yet done" item 1 for the polish checklist; §12 for the Google Fonts self-host task (biggest item, ~3h).
+
+After polish → the swap (§5): `pccsgroup.cn` first (mainland), observe 24h, then `pccsgroup.net` (HK).
+
+## 12. Google Fonts → self-host (pre-swap polish item, 2026-12-14)
+
+**Problem:** `fonts.googleapis.com` and `fonts.gstatic.com` are blocked in mainland China. Pages hang on timeout, then fall back to system fonts — not broken, but slow and ugly.
+
+**Scope (grep-verified 2026-12-14):** 19 HTML files link to `fonts.googleapis.com` — public pages, admin pages, `index.html`. Two families:
+- **Inter** — weights used: 300, 400, 500, 600, 700, 800 (not all pages use 800).
+- **Noto Sans SC** — weights used: 300, 400, 500, 600, 700.
+
+**Decision owed from owner:** self-host (owner's preference TBD; Fable recommended self-host for zero third-party dependency long-term). Two options were offered:
+- A. Swap to a China mirror (`fonts.font.im` etc.) — ~1 hour, keeps Google's subsetting, depends on mirror's uptime.
+- B. Self-host via Fontsource (or equivalent pre-subsetted files) — ~2–3 hours, adds ~1–2 MB to repo, zero third-party dependency.
+
+**Implementation shape (option B):**
+1. Add `assets/fonts/` with pre-subsetted woff2 files (Fontsource `@fontsource/inter` and `@fontsource/noto-sans-sc` ship them ready to copy).
+2. Add `assets/css/fonts.css` with `@font-face` rules using `unicode-range` so Noto Sans SC subsets lazy-load per page (same mechanism Google uses).
+3. In all 19 HTML files, replace the Google Fonts `<link>` tags with ONE `<link rel="stylesheet" href="<path>/assets/css/fonts.css">`.
+
+**Verify after:** DevTools Network tab on any public page → filter `googleapis` → list empty. Check at least one CJK page (`/pages/careers-cn.html`) to confirm Chinese characters still render.
