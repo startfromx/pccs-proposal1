@@ -15,18 +15,19 @@
 <style>
 /* Subsidiary detail page — scoped overrides. Reuses pccs.css tokens and nav/footer styles. */
 body.sub-page{background:#fff;color:var(--ink);margin:0;}
-.sub-hero{position:relative;padding:160px clamp(16px,2.6vw,40px) 80px;background:var(--deep,#083a2f);color:#fff;border-radius:0 0 28px 28px;margin:0 clamp(12px,2vw,28px);overflow:hidden;}
-.sub-hero-inner{width:min(100%,1480px);margin:0 auto;}
-.sub-crumbs{color:rgba(255,255,255,.72);font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;margin-bottom:20px;}
-.sub-crumbs a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s;}
-.sub-crumbs a:hover{color:var(--mint);border-color:var(--mint);}
-.sub-crumbs .sep{display:inline-block;margin:0 10px;color:rgba(255,255,255,.4);}
+.sub-hero{position:relative;margin:0 clamp(12px,2vw,28px);padding:clamp(124px,12vw,170px) clamp(20px,4vw,64px) clamp(40px,5vw,72px);background:var(--deep,#083a2f);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;}
+.sub-hero-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);align-items:center;gap:clamp(36px,6vw,96px);width:min(100%,1320px);margin:0 auto;}
+.sub-hero-copy{min-width:0;}
 .sub-eyebrow{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;margin-bottom:18px;}
-.sub-hero h1{font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-weight:300;font-size:clamp(38px,6vw,96px);line-height:.98;letter-spacing:-.045em;margin:0 0 22px;max-width:18em;color:#fff;}
+.sub-hero h1{font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-weight:300;font-size:clamp(38px,4.8vw,72px);line-height:1;letter-spacing:-.045em;margin:0 0 22px;max-width:13em;color:#fff;}
 .sub-hero-addr{color:rgba(255,255,255,.72);font-size:clamp(14px,1.15vw,19px);line-height:1.55;max-width:48em;margin:0;}
-
-.sub-feature{margin:clamp(-40px,-5vw,-80px) clamp(12px,2vw,28px) 0;position:relative;z-index:1;border-radius:24px;overflow:hidden;background:#111;}
-.sub-feature img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;}
+.sub-hero-media{width:100%;max-width:600px;justify-self:end;border-radius:20px;overflow:hidden;background:#082d25;box-shadow:0 24px 60px rgba(0,0,0,.2);aspect-ratio:4/3;}
+.sub-hero-media img{display:block;width:100%;height:100%;object-fit:cover;}
+.sub-website{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;width:min(calc(100% - clamp(40px,8vw,128px)),1320px);margin:0 auto;padding:24px 0;border-bottom:1px solid var(--line);}
+.sub-website-label{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.sub-website a{display:inline-flex;align-items:baseline;min-width:0;gap:8px;color:var(--ink);font-size:15px;font-weight:500;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;word-break:break-word;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s;}
+.sub-website a:hover{color:var(--green);border-color:var(--green);}
+.sub-website-arrow{flex:none;font-size:.85em;}
 
 .sub-main{width:min(100%,1480px);margin:0 auto;padding:clamp(60px,8vw,120px) clamp(20px,3.6vw,60px) 80px;}
 .sub-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;margin-bottom:72px;}
@@ -48,7 +49,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 .sub-contact-card a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s,color .2s;}
 .sub-contact-card a:hover{color:var(--green);border-color:var(--green);}
 
-.sub-people{display:flex;flex-direction:column;gap:18px;}
+.sub-people{display:flex;flex-direction:column;gap:18px;margin:0;}
 .sub-person{white-space:pre-line;}
 .sub-person-role{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;}
 .sub-person-name{font-weight:600;margin-bottom:2px;}
@@ -62,10 +63,6 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 
 .sub-inline-img{margin:36px 0;border-radius:16px;overflow:hidden;background:#f3f3f1;}
 .sub-inline-img img{display:block;width:100%;height:auto;}
-
-.sub-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
-.sub-gallery-item{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:4/3;}
-.sub-gallery-item img{display:block;width:100%;height:100%;object-fit:cover;}
 
 .sub-files{display:flex;flex-direction:column;gap:12px;max-width:560px;}
 .sub-file-link{display:inline-flex;align-items:center;gap:12px;padding:16px 22px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3;transition:border-color .2s,background .2s,transform .2s;}
@@ -88,9 +85,10 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 .foot-sub-bottom{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:34px;font-size:11.5px;letter-spacing:.09em;color:#888;}
 
 @media (max-width:900px){
-  .sub-hero{padding:120px 20px 56px;margin:0 12px;border-radius:0 0 20px 20px;}
-  .sub-feature{margin:-28px 12px 0;border-radius:18px;}
-  .sub-feature img{max-height:360px;}
+  .sub-hero{padding:112px 20px 28px;margin:0 12px;border-radius:0 0 20px 20px;}
+  .sub-hero-inner{grid-template-columns:1fr;gap:32px;}
+  .sub-hero-media{max-width:none;justify-self:stretch;border-radius:15px;}
+  .sub-website{width:calc(100% - 40px);padding:20px 0;gap:6px 14px;}
   .sub-main{padding:60px 20px 56px;}
   .sub-facts{padding:26px 0;gap:22px;margin-bottom:56px;}
   .sub-sec{margin-bottom:56px;}
@@ -116,7 +114,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     <span>菜单</span><span class="menu-symbol" aria-hidden="true">+</span>
   </button>
 </div></nav>
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true"><div class="mobile-menu-inner">
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert><div class="mobile-menu-inner">
   <div class="mobile-menu-links">
       <a href="../../index-cn.html">品牌故事</a>
       <a href="../../pages/engineering-cn.html">我们所做</a>
@@ -139,14 +137,14 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 <main>
   <section class="sub-hero">
     <div class="sub-hero-inner">
-      <div class="sub-crumbs"><a href="../../pages/group-cn.html">我们的集团</a><span class="sep">›</span><a href="../../pages/group-cn.html#footprint">制造 — 柬埔寨</a><span class="sep">›</span>Thirty Three Apparels (Cambodia) Co. Ltd.</div>
-      <div class="sub-eyebrow">柬埔寨 · 金边</div>
-      <h1>Thirty Three Apparels (Cambodia) Co. Ltd.</h1>
-      <p class="sub-hero-addr">Plot P2-067 and P2-068, Royal Group Phnom Penh Special Economic Zone, National Road No. 4, Phnom Penh, Cambodia</p>
+      <div class="sub-hero-copy">
+        <div class="sub-eyebrow">柬埔寨 · 金边</div>
+        <h1>Thirty Three Apparels (Cambodia) Co. Ltd.</h1>
+        <p class="sub-hero-addr">Plot P2-067 and P2-068, Royal Group Phnom Penh Special Economic Zone, National Road No. 4, Phnom Penh, Cambodia</p>
+      </div>
+      <figure class="sub-hero-media"><img src="../../images/subsidiaries/thirty-three-cambodia/a156729f203ad01f80e4186ea0f72f7e.png" alt="Thirty Three Apparels (Cambodia) Co. Ltd." loading="eager"></figure>
     </div>
   </section>
-
-  <section class="sub-feature" aria-hidden="false"><img src="../../images/subsidiaries/thirty-three-cambodia/a156729f203ad01f80e4186ea0f72f7e.png" alt="Thirty Three Apparels (Cambodia) Co. Ltd." loading="eager"></section>
 
   <div class="sub-main">
     <div class="sub-facts">
@@ -154,7 +152,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     </div>
 
     <section class="sub-sec">
-      <div class="sub-sec-k">使命、愿景与核心价值观</div>
+      <h2>使命、愿景与核心价值观</h2>
       <div class="sub-mvv">
         <div class="sub-mvv-card"><div class="sub-mvv-k">使命</div><div class="sub-mvv-v">改革创新 追求卓越</div></div>
         <div class="sub-mvv-card"><div class="sub-mvv-k">愿景</div><div class="sub-mvv-v">成为客户最佳选择</div></div>
@@ -163,50 +161,35 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     </section>
 
     <section class="sub-sec">
-      <div class="sub-sec-k">公司简介</div>
-      <h2>公司简介.</h2>
+      <h2>公司简介</h2>
       <div class="sub-body">
         <p>Thirty Three Apparel Ltd. 是成工业集团在柬埔寨的多家成衣制造工厂之一，专注于高性价比的大规模生产，月产能达25万件，服务于全球运动服饰及快时尚品牌。</p>
       </div>
     </section>
 
     <section class="sub-sec">
-      <div class="sub-sec-k">我们的服务</div>
-      <h2>我们的服务.</h2>
+      <h2>我们的服务</h2>
       <div class="sub-body">
         <p>产品</p>
       <p>各类成人及儿童针织与梭织服装，包括夹克、运动套装、衬衫、Polo衫、睡衣及冬季服装等全线产品。</p>
       </div>
     </section>
 
-    
-
     <section class="sub-sec">
-      <div class="sub-sec-k">联系方式</div>
-      <h2>联系方式.</h2>
+      <h2>联系方式</h2>
       <div class="sub-contact">
         <dl class="sub-contact-card">
           <dt>地址</dt><dd>Plot P2-067 and P2-068 Royal Group Phnom Penh Special Economic Zone, National Road No.4, Phnom Penh</dd>
           <dt>电话</dt><dd><a href="tel:+85524398888">+ 855 24 398 888</a></dd>
           <dt>传真</dt><dd>+855 24 393 995</dd>
         </dl>
-        <div class="sub-contact-card">
+        <dl class="sub-contact-card">
           <dt>主要联系人</dt>
-          <div class="sub-people">
+          <dd class="sub-people">
             <div class="sub-person"><div class="sub-person-role"></div><div class="sub-person-meta">邮箱</div></div>
             <div class="sub-person"><div class="sub-person-role"></div><div class="sub-person-meta">Mr.KL Png / Email： <a href="mailto:klpng@pccsgroup.net">klpng@pccsgroup.net</a></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
-
-    <section class="sub-sec">
-      <div class="sub-sec-k">图库</div>
-      <h2>图库.</h2>
-      <div class="sub-gallery">
-        <div class="sub-gallery-item"><img src="../../images/subsidiaries/thirty-three-cambodia/36af3c244def845dd8502fdb6b852811.jpg" alt="Thirty Three Apparels (Cambodia) Co. Ltd." loading="lazy"></div>
+          </dd>
+        </dl>
       </div>
     </section>
 
@@ -250,6 +233,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     nav.classList.toggle('menu-open', open);
     mobileMenu.classList.toggle('open', open);
     mobileMenu.setAttribute('aria-hidden', String(!open));
+    mobileMenu.toggleAttribute('inert', !open);
     menuToggle.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('menu-open', open);
   }

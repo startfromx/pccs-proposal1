@@ -5,9 +5,9 @@ Content comes from extractions in research/pccsgroup-current-site/extract/, whic
 were parsed directly from the live legacy pages (research/.../raw/). Images are
 served locally from option1/images/subsidiaries/<slug>/<filename>.
 
-The HTML output mirrors the new-site layout (same CSS/classes as pages/engineering.html),
-with a dark hero, feature photo, facts strip, MVV, overview, services, strength,
-contact, files, and a gallery of any remaining article images.
+The HTML output mirrors the approved subsidiary-detail layout, with a restrained
+two-column opening, facts strip, MVV, overview, services, strength, contact, and
+files. Only content images that belong inside a section are retained.
 """
 from __future__ import annotations
 
@@ -15,9 +15,14 @@ import json
 import os
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path("/Users/a2021/orca/workspaces/pccs-proposal/threadfin/Website/download code/pccs-proposal1-main/option1")
 EXTRACT = Path("/Users/a2021/orca/workspaces/pccs-proposal/threadfin/research/pccsgroup-current-site/extract")
+INVENTORIES = {
+    "en": Path("/Users/a2021/orca/workspaces/pccs-proposal/threadfin/research/pccsgroup-current-site/subsidiary-link-inventory.json"),
+    "cn": Path("/Users/a2021/orca/workspaces/pccs-proposal/threadfin/research/pccsgroup-current-site/subsidiary-link-inventory-cn.json"),
+}
 SHOWS = ROOT / "shows"
 IMG_DIR = ROOT / "images" / "subsidiaries"
 
@@ -78,22 +83,21 @@ L = {
         "belief": "Engineering Future",
         "copyright": "© 2026 PCCS Group Berhad (Bursa: 6068). All rights reserved.",
         "proposal": "Proposal by Startfrom X Sdn Bhd. Design mockup — for internal review only.",
-        "crumbs_root": "Our Group",
-        "crumbs_root_href": "../../pages/group.html",
         "back": "Back to Our Group",
         "back_href": "../../pages/group.html#footprint",
         "label_facts_k": "At a glance",
-        "label_mvv_k": "Mission, Vision & Values",
-        "label_overview_k": "About",
-        "label_services_k": "What we do",
+        "label_mvv_k": "Mission, vision & values",
+        "label_overview_k": "Introduction",
+        "label_services_k": "Our service",
         "label_strength_k": "Our strength",
         "label_contact_k": "Contact",
         "label_files_k": "Documents",
-        "label_gallery_k": "Gallery",
         "label_address": "Address",
         "label_tel": "Telephone",
         "label_fax": "Fax",
         "label_people": "Key contacts",
+        "website_label": "Website",
+        "website_link_label": "Visit {domain} (opens in a new tab)",
     },
     "cn": {
         "lang_attr": "zh-CN",
@@ -113,8 +117,6 @@ L = {
         "belief": "Engineering Future",
         "copyright": "© 2026 成工业集团有限公司 (Bursa: 6068)。保留所有权利。",
         "proposal": "由 Startfrom X Sdn Bhd 提议。设计稿 — 仅供内部评审。",
-        "crumbs_root": "我们的集团",
-        "crumbs_root_href": "../../pages/group-cn.html",
         "back": "返回「我们的集团」",
         "back_href": "../../pages/group-cn.html#footprint",
         "label_facts_k": "关键数据",
@@ -124,11 +126,12 @@ L = {
         "label_strength_k": "我们的优势",
         "label_contact_k": "联系方式",
         "label_files_k": "下载文件",
-        "label_gallery_k": "图库",
         "label_address": "地址",
         "label_tel": "电话",
         "label_fax": "传真",
         "label_people": "主要联系人",
+        "website_label": "网站",
+        "website_link_label": "访问 {domain}（在新标签页中打开）",
     },
 }
 
@@ -190,18 +193,19 @@ FILES = {
 CSS_INLINE = """
 /* Subsidiary detail page — scoped overrides. Reuses pccs.css tokens and nav/footer styles. */
 body.sub-page{background:#fff;color:var(--ink);margin:0;}
-.sub-hero{position:relative;padding:160px clamp(16px,2.6vw,40px) 80px;background:var(--deep,#083a2f);color:#fff;border-radius:0 0 28px 28px;margin:0 clamp(12px,2vw,28px);overflow:hidden;}
-.sub-hero-inner{width:min(100%,1480px);margin:0 auto;}
-.sub-crumbs{color:rgba(255,255,255,.72);font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;margin-bottom:20px;}
-.sub-crumbs a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s;}
-.sub-crumbs a:hover{color:var(--mint);border-color:var(--mint);}
-.sub-crumbs .sep{display:inline-block;margin:0 10px;color:rgba(255,255,255,.4);}
+.sub-hero{position:relative;margin:0 clamp(12px,2vw,28px);padding:clamp(124px,12vw,170px) clamp(20px,4vw,64px) clamp(40px,5vw,72px);background:var(--deep,#083a2f);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;}
+.sub-hero-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);align-items:center;gap:clamp(36px,6vw,96px);width:min(100%,1320px);margin:0 auto;}
+.sub-hero-copy{min-width:0;}
 .sub-eyebrow{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;margin-bottom:18px;}
-.sub-hero h1{font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-weight:300;font-size:clamp(38px,6vw,96px);line-height:.98;letter-spacing:-.045em;margin:0 0 22px;max-width:18em;color:#fff;}
+.sub-hero h1{font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-weight:300;font-size:clamp(38px,4.8vw,72px);line-height:1;letter-spacing:-.045em;margin:0 0 22px;max-width:13em;color:#fff;}
 .sub-hero-addr{color:rgba(255,255,255,.72);font-size:clamp(14px,1.15vw,19px);line-height:1.55;max-width:48em;margin:0;}
-
-.sub-feature{margin:clamp(-40px,-5vw,-80px) clamp(12px,2vw,28px) 0;position:relative;z-index:1;border-radius:24px;overflow:hidden;background:#111;}
-.sub-feature img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;}
+.sub-hero-media{width:100%;max-width:600px;justify-self:end;border-radius:20px;overflow:hidden;background:#082d25;box-shadow:0 24px 60px rgba(0,0,0,.2);aspect-ratio:4/3;}
+.sub-hero-media img{display:block;width:100%;height:100%;object-fit:cover;}
+.sub-website{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;width:min(calc(100% - clamp(40px,8vw,128px)),1320px);margin:0 auto;padding:24px 0;border-bottom:1px solid var(--line);}
+.sub-website-label{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.sub-website a{display:inline-flex;align-items:baseline;min-width:0;gap:8px;color:var(--ink);font-size:15px;font-weight:500;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;word-break:break-word;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s;}
+.sub-website a:hover{color:var(--green);border-color:var(--green);}
+.sub-website-arrow{flex:none;font-size:.85em;}
 
 .sub-main{width:min(100%,1480px);margin:0 auto;padding:clamp(60px,8vw,120px) clamp(20px,3.6vw,60px) 80px;}
 .sub-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;margin-bottom:72px;}
@@ -223,7 +227,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 .sub-contact-card a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s,color .2s;}
 .sub-contact-card a:hover{color:var(--green);border-color:var(--green);}
 
-.sub-people{display:flex;flex-direction:column;gap:18px;}
+.sub-people{display:flex;flex-direction:column;gap:18px;margin:0;}
 .sub-person{white-space:pre-line;}
 .sub-person-role{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;}
 .sub-person-name{font-weight:600;margin-bottom:2px;}
@@ -237,10 +241,6 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 
 .sub-inline-img{margin:36px 0;border-radius:16px;overflow:hidden;background:#f3f3f1;}
 .sub-inline-img img{display:block;width:100%;height:auto;}
-
-.sub-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
-.sub-gallery-item{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:4/3;}
-.sub-gallery-item img{display:block;width:100%;height:100%;object-fit:cover;}
 
 .sub-files{display:flex;flex-direction:column;gap:12px;max-width:560px;}
 .sub-file-link{display:inline-flex;align-items:center;gap:12px;padding:16px 22px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3;transition:border-color .2s,background .2s,transform .2s;}
@@ -263,9 +263,10 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 .foot-sub-bottom{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:34px;font-size:11.5px;letter-spacing:.09em;color:#888;}
 
 @media (max-width:900px){
-  .sub-hero{padding:120px 20px 56px;margin:0 12px;border-radius:0 0 20px 20px;}
-  .sub-feature{margin:-28px 12px 0;border-radius:18px;}
-  .sub-feature img{max-height:360px;}
+  .sub-hero{padding:112px 20px 28px;margin:0 12px;border-radius:0 0 20px 20px;}
+  .sub-hero-inner{grid-template-columns:1fr;gap:32px;}
+  .sub-hero-media{max-width:none;justify-self:stretch;border-radius:15px;}
+  .sub-website{width:calc(100% - 40px);padding:20px 0;gap:6px 14px;}
   .sub-main{padding:60px 20px 56px;}
   .sub-facts{padding:26px 0;gap:22px;margin-bottom:56px;}
   .sub-sec{margin-bottom:56px;}
@@ -284,6 +285,7 @@ SCRIPT_INLINE = """
     nav.classList.toggle('menu-open', open);
     mobileMenu.classList.toggle('open', open);
     mobileMenu.setAttribute('aria-hidden', String(!open));
+    mobileMenu.toggleAttribute('inert', !open);
     menuToggle.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('menu-open', open);
   }
@@ -304,6 +306,32 @@ SCRIPT_INLINE = """
 def e(s):
     if s is None: return ""
     return (s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;"))
+
+
+def ea(s):
+    """Escape a value for a double-quoted HTML attribute."""
+    return e(s).replace('"', "&quot;").replace("'", "&#39;")
+
+
+def website_for_page(lang, cat, cid):
+    """Return an explicitly curated HTTPS company website and display domain."""
+    inventory = json.loads(INVENTORIES[lang].read_text(encoding="utf-8"))
+    for company in inventory.get("companies", []):
+        click_url = (company.get("click") or {}).get("url", "")
+        match = re.search(r"/shows/(\d+)/(\d+)\.html$", urlsplit(click_url).path)
+        if not match or match.groups() != (cat, cid):
+            continue
+        website_url = company.get("website_url")
+        if not website_url:
+            return None
+        parsed = urlsplit(website_url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError(
+                f"website_url for {company.get('name', cat + '/' + cid)} must be an absolute HTTPS URL"
+            )
+        display_domain = parsed.hostname.removeprefix("www.")
+        return website_url, display_domain
+    return None
 
 
 def nl2br_paras(text):
@@ -435,20 +463,19 @@ def render_contact_block(d, lang):
     people_html = "\n            ".join(people_html_bits) or "—"
 
     return f'''<section class="sub-sec">
-      <div class="sub-sec-k">{e(labels["label_contact_k"])}</div>
-      <h2>{e(labels["label_contact_k"])}.</h2>
+      <h2>{e(labels["label_contact_k"])}</h2>
       <div class="sub-contact">
         <dl class="sub-contact-card">
           <dt>{e(labels["label_address"])}</dt><dd>{e(address)}</dd>
           <dt>{e(labels["label_tel"])}</dt><dd>{tel_html}</dd>
           {fax_html}
         </dl>
-        <div class="sub-contact-card">
+        <dl class="sub-contact-card">
           <dt>{e(labels["label_people"])}</dt>
-          <div class="sub-people">
+          <dd class="sub-people">
             {people_html}
-          </div>
-        </div>
+          </dd>
+        </dl>
       </div>
     </section>'''
 
@@ -461,13 +488,22 @@ def render_page(lang, fname, cat, cid, pair_href):
     name = d["name_h1"]
     address = meta["address_cn"] if lang == "cn" else meta["address"]
     country = meta["country_cn"] if lang == "cn" else meta["country_en"]
-    group_name = meta["group_cn"] if lang == "cn" else meta["group_en"]
 
-    # Feature photo (hero_image)
+    # Primary image (hero_image), paired with the opening copy on desktop.
     hero_local = local_from_src(d.get("hero_image"), slug)
-    feature_html = ""
+    hero_media_html = ""
     if hero_local:
-        feature_html = f'<section class="sub-feature" aria-hidden="false"><img src="{hero_local}" alt="{e(name)}" loading="eager"></section>'
+        hero_media_html = f'<figure class="sub-hero-media"><img src="{hero_local}" alt="{e(name)}" loading="eager"></figure>'
+
+    website_html = ""
+    website = website_for_page(lang, cat, cid)
+    if website:
+        website_url, display_domain = website
+        link_label = labels["website_link_label"].format(domain=display_domain)
+        website_html = f'''<p class="sub-website">
+    <span class="sub-website-label">{e(labels["website_label"])}</span>
+    <a href="{ea(website_url)}" target="_blank" rel="noopener noreferrer" aria-label="{ea(link_label)}"><span>{e(display_domain)}</span><span class="sub-website-arrow" aria-hidden="true">↗</span></a>
+  </p>'''
 
     # Facts strip (from legacy extraction)
     fact_cells = []
@@ -487,7 +523,7 @@ def render_page(lang, fname, cat, cid, pair_href):
             for m in d["mvv"]
         ]
         mvv_html = f'''<section class="sub-sec">
-      <div class="sub-sec-k">{e(labels["label_mvv_k"])}</div>
+      <h2>{e(labels["label_mvv_k"])}</h2>
       <div class="sub-mvv">
         ''' + "\n        ".join(cards) + '''
       </div>
@@ -498,8 +534,7 @@ def render_page(lang, fname, cat, cid, pair_href):
     if d.get("summary_paras"):
         paras = "\n      ".join(f"<p>{e(p)}</p>" for p in d["summary_paras"])
         overview_html = f'''<section class="sub-sec">
-      <div class="sub-sec-k">{e(labels["label_overview_k"])}</div>
-      <h2>{e(labels["label_overview_k"])}.</h2>
+      <h2>{e(labels["label_overview_k"])}</h2>
       <div class="sub-body">
         {paras}
       </div>
@@ -511,8 +546,7 @@ def render_page(lang, fname, cat, cid, pair_href):
     if svc and svc.get("paragraphs"):
         paras = "\n      ".join(f"<p>{e(p)}</p>" for p in svc["paragraphs"])
         services_html = f'''<section class="sub-sec">
-      <div class="sub-sec-k">{e(labels["label_services_k"])}</div>
-      <h2>{e(labels["label_services_k"])}.</h2>
+      <h2>{e(labels["label_services_k"])}</h2>
       <div class="sub-body">
         {paras}
       </div>
@@ -523,8 +557,7 @@ def render_page(lang, fname, cat, cid, pair_href):
     strg = next((s for s in d.get("sections", []) if s.get("heading") in ("Our strength","我们的优势")), None)
     if strg and (strg.get("paragraphs") or strg.get("images")):
         strength_html = f'''<section class="sub-sec">
-      <div class="sub-sec-k">{e(labels["label_strength_k"])}</div>
-      <h2>{e(labels["label_strength_k"])}.</h2>
+      <h2>{e(labels["label_strength_k"])}</h2>
       <div class="sub-body">
         {render_strength_body(strg, slug)}
       </div>
@@ -548,40 +581,9 @@ def render_page(lang, fname, cat, cid, pair_href):
             for f in files
         )
         files_html = f'''<section class="sub-sec">
-      <div class="sub-sec-k">{e(labels["label_files_k"])}</div>
-      <h2>{e(labels["label_files_k"])}.</h2>
+      <h2>{e(labels["label_files_k"])}</h2>
       <div class="sub-files">
         {rows}
-      </div>
-    </section>'''
-
-    # Gallery — any other article images we downloaded for this slug (beyond hero/strength)
-    used_locals = set()
-    if hero_local: used_locals.add(hero_local)
-    for s in d.get("sections", []):
-        for src in s.get("images", []):
-            loc = local_from_src(src, slug)
-            if loc: used_locals.add(loc)
-
-    gallery_locals = []
-    seen = set()
-    for src in d.get("all_article_images", []):
-        loc = local_from_src(src, slug)
-        if not loc or loc in used_locals or loc in seen: continue
-        seen.add(loc)
-        gallery_locals.append(loc)
-
-    gallery_html = ""
-    if gallery_locals:
-        items = "\n        ".join(
-            f'<div class="sub-gallery-item"><img src="{g}" alt="{e(name)}" loading="lazy"></div>'
-            for g in gallery_locals
-        )
-        gallery_html = f'''<section class="sub-sec">
-      <div class="sub-sec-k">{e(labels["label_gallery_k"])}</div>
-      <h2>{e(labels["label_gallery_k"])}.</h2>
-      <div class="sub-gallery">
-        {items}
       </div>
     </section>'''
 
@@ -600,7 +602,7 @@ def render_page(lang, fname, cat, cid, pair_href):
     <span>{e(labels["menu_label"])}</span><span class="menu-symbol" aria-hidden="true">+</span>
   </button>
 </div></nav>
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true"><div class="mobile-menu-inner">
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert><div class="mobile-menu-inner">
   <div class="mobile-menu-links">
       {nav_links}
       <a href="{labels["contact_nav_href"]}">{e(labels["contact_nav_label"])}</a>
@@ -661,14 +663,16 @@ def render_page(lang, fname, cat, cid, pair_href):
 <main>
   <section class="sub-hero">
     <div class="sub-hero-inner">
-      <div class="sub-crumbs"><a href="{labels["crumbs_root_href"]}">{e(labels["crumbs_root"])}</a><span class="sep">›</span><a href="{labels["crumbs_root_href"]}#footprint">{e(group_name)}</a><span class="sep">›</span>{e(name)}</div>
-      <div class="sub-eyebrow">{e(country)}</div>
-      <h1>{e(name)}</h1>
-      <p class="sub-hero-addr">{e(address)}</p>
+      <div class="sub-hero-copy">
+        <div class="sub-eyebrow">{e(country)}</div>
+        <h1>{e(name)}</h1>
+        <p class="sub-hero-addr">{e(address)}</p>
+      </div>
+      {hero_media_html}
     </div>
   </section>
 
-  {feature_html}
+  {website_html}
 
   <div class="sub-main">
     {facts_html}
@@ -685,8 +689,6 @@ def render_page(lang, fname, cat, cid, pair_href):
 
     {files_html}
 
-    {gallery_html}
-
     <a class="sub-back" href="{labels["back_href"]}"><span class="arrow">←</span> {e(labels["back"])}</a>
   </div>
 </main>
@@ -697,6 +699,7 @@ def render_page(lang, fname, cat, cid, pair_href):
 </body>
 </html>
 '''
+    page = re.sub(r"(?m)^[ \t]+$", "", page)
     page = re.sub(r"\n{3,}", "\n\n", page)
     return page
 

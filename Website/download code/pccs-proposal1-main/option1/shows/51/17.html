@@ -15,18 +15,19 @@
 <style>
 /* Subsidiary detail page — scoped overrides. Reuses pccs.css tokens and nav/footer styles. */
 body.sub-page{background:#fff;color:var(--ink);margin:0;}
-.sub-hero{position:relative;padding:160px clamp(16px,2.6vw,40px) 80px;background:var(--deep,#083a2f);color:#fff;border-radius:0 0 28px 28px;margin:0 clamp(12px,2vw,28px);overflow:hidden;}
-.sub-hero-inner{width:min(100%,1480px);margin:0 auto;}
-.sub-crumbs{color:rgba(255,255,255,.72);font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;margin-bottom:20px;}
-.sub-crumbs a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s;}
-.sub-crumbs a:hover{color:var(--mint);border-color:var(--mint);}
-.sub-crumbs .sep{display:inline-block;margin:0 10px;color:rgba(255,255,255,.4);}
+.sub-hero{position:relative;margin:0 clamp(12px,2vw,28px);padding:clamp(124px,12vw,170px) clamp(20px,4vw,64px) clamp(40px,5vw,72px);background:var(--deep,#083a2f);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;}
+.sub-hero-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);align-items:center;gap:clamp(36px,6vw,96px);width:min(100%,1320px);margin:0 auto;}
+.sub-hero-copy{min-width:0;}
 .sub-eyebrow{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;margin-bottom:18px;}
-.sub-hero h1{font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-weight:300;font-size:clamp(38px,6vw,96px);line-height:.98;letter-spacing:-.045em;margin:0 0 22px;max-width:18em;color:#fff;}
+.sub-hero h1{font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-weight:300;font-size:clamp(38px,4.8vw,72px);line-height:1;letter-spacing:-.045em;margin:0 0 22px;max-width:13em;color:#fff;}
 .sub-hero-addr{color:rgba(255,255,255,.72);font-size:clamp(14px,1.15vw,19px);line-height:1.55;max-width:48em;margin:0;}
-
-.sub-feature{margin:clamp(-40px,-5vw,-80px) clamp(12px,2vw,28px) 0;position:relative;z-index:1;border-radius:24px;overflow:hidden;background:#111;}
-.sub-feature img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;}
+.sub-hero-media{width:100%;max-width:600px;justify-self:end;border-radius:20px;overflow:hidden;background:#082d25;box-shadow:0 24px 60px rgba(0,0,0,.2);aspect-ratio:4/3;}
+.sub-hero-media img{display:block;width:100%;height:100%;object-fit:cover;}
+.sub-website{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;width:min(calc(100% - clamp(40px,8vw,128px)),1320px);margin:0 auto;padding:24px 0;border-bottom:1px solid var(--line);}
+.sub-website-label{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.sub-website a{display:inline-flex;align-items:baseline;min-width:0;gap:8px;color:var(--ink);font-size:15px;font-weight:500;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;word-break:break-word;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s;}
+.sub-website a:hover{color:var(--green);border-color:var(--green);}
+.sub-website-arrow{flex:none;font-size:.85em;}
 
 .sub-main{width:min(100%,1480px);margin:0 auto;padding:clamp(60px,8vw,120px) clamp(20px,3.6vw,60px) 80px;}
 .sub-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;margin-bottom:72px;}
@@ -48,7 +49,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 .sub-contact-card a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s,color .2s;}
 .sub-contact-card a:hover{color:var(--green);border-color:var(--green);}
 
-.sub-people{display:flex;flex-direction:column;gap:18px;}
+.sub-people{display:flex;flex-direction:column;gap:18px;margin:0;}
 .sub-person{white-space:pre-line;}
 .sub-person-role{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;}
 .sub-person-name{font-weight:600;margin-bottom:2px;}
@@ -62,10 +63,6 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 
 .sub-inline-img{margin:36px 0;border-radius:16px;overflow:hidden;background:#f3f3f1;}
 .sub-inline-img img{display:block;width:100%;height:auto;}
-
-.sub-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
-.sub-gallery-item{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:4/3;}
-.sub-gallery-item img{display:block;width:100%;height:100%;object-fit:cover;}
 
 .sub-files{display:flex;flex-direction:column;gap:12px;max-width:560px;}
 .sub-file-link{display:inline-flex;align-items:center;gap:12px;padding:16px 22px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3;transition:border-color .2s,background .2s,transform .2s;}
@@ -88,9 +85,10 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 .foot-sub-bottom{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:34px;font-size:11.5px;letter-spacing:.09em;color:#888;}
 
 @media (max-width:900px){
-  .sub-hero{padding:120px 20px 56px;margin:0 12px;border-radius:0 0 20px 20px;}
-  .sub-feature{margin:-28px 12px 0;border-radius:18px;}
-  .sub-feature img{max-height:360px;}
+  .sub-hero{padding:112px 20px 28px;margin:0 12px;border-radius:0 0 20px 20px;}
+  .sub-hero-inner{grid-template-columns:1fr;gap:32px;}
+  .sub-hero-media{max-width:none;justify-self:stretch;border-radius:15px;}
+  .sub-website{width:calc(100% - 40px);padding:20px 0;gap:6px 14px;}
   .sub-main{padding:60px 20px 56px;}
   .sub-facts{padding:26px 0;gap:22px;margin-bottom:56px;}
   .sub-sec{margin-bottom:56px;}
@@ -116,7 +114,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     <span>Menu</span><span class="menu-symbol" aria-hidden="true">+</span>
   </button>
 </div></nav>
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true"><div class="mobile-menu-inner">
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert><div class="mobile-menu-inner">
   <div class="mobile-menu-links">
       <a href="../../index.html">Story</a>
       <a href="../../pages/engineering.html">What We Do</a>
@@ -139,14 +137,14 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 <main>
   <section class="sub-hero">
     <div class="sub-hero-inner">
-      <div class="sub-crumbs"><a href="../../pages/group.html">Our Group</a><span class="sep">›</span><a href="../../pages/group.html#footprint">Manufacturing — China</a><span class="sep">›</span>PCCS Garments (Shandong) Ltd.</div>
-      <div class="sub-eyebrow">Shandong, China</div>
-      <h1>PCCS Garments (Shandong) Ltd.</h1>
-      <p class="sub-hero-addr">East of Nanfan Road Extension to Nanhuan Road, Shan Xian Economic Development Zone, Shandong Province, China</p>
+      <div class="sub-hero-copy">
+        <div class="sub-eyebrow">Shandong, China</div>
+        <h1>PCCS Garments (Shandong) Ltd.</h1>
+        <p class="sub-hero-addr">East of Nanfan Road Extension to Nanhuan Road, Shan Xian Economic Development Zone, Shandong Province, China</p>
+      </div>
+      <figure class="sub-hero-media"><img src="../../images/subsidiaries/shandong/932f995ebdadecf8f8fdabf70b6b2c86.jpg" alt="PCCS Garments (Shandong) Ltd." loading="eager"></figure>
     </div>
   </section>
-
-  <section class="sub-feature" aria-hidden="false"><img src="../../images/subsidiaries/shandong/932f995ebdadecf8f8fdabf70b6b2c86.jpg" alt="PCCS Garments (Shandong) Ltd." loading="eager"></section>
 
   <div class="sub-main">
     <div class="sub-facts">
@@ -155,7 +153,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     </div>
 
     <section class="sub-sec">
-      <div class="sub-sec-k">Mission, Vision &amp; Values</div>
+      <h2>Mission, vision &amp; values</h2>
       <div class="sub-mvv">
         <div class="sub-mvv-card"><div class="sub-mvv-k">Mission</div><div class="sub-mvv-v">Development and innovation are always ongoing</div></div>
         <div class="sub-mvv-card"><div class="sub-mvv-k">Vision</div><div class="sub-mvv-v">Fit companion with noble customers, making high-end products.</div></div>
@@ -164,8 +162,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     </section>
 
     <section class="sub-sec">
-      <div class="sub-sec-k">About</div>
-      <h2>About.</h2>
+      <h2>Introduction</h2>
       <div class="sub-body">
         <p>The global expansion plan of PCCS Group Berhad has led to the formation of PCCS Garments (Shandong) Limited in Shan County, Shandong Province, China on 3rd September 2019.</p>
       <p>The garments manufacturing factory here has a total land area of 70 mu (46,667m2) and a total built-up area of around 25,000m2, with the specialisation in manufacturing sports clothing.</p>
@@ -174,16 +171,14 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     </section>
 
     <section class="sub-sec">
-      <div class="sub-sec-k">What we do</div>
-      <h2>What we do.</h2>
+      <h2>Our service</h2>
       <div class="sub-body">
         <p>We specialize in the manufacturing of different kinds of garments including jackets, shorts, tracksuits, sportswear, shirts, trousers, children wear and etc.</p>
       </div>
     </section>
 
     <section class="sub-sec">
-      <div class="sub-sec-k">Our strength</div>
-      <h2>Our strength.</h2>
+      <h2>Our strength</h2>
       <div class="sub-body">
         <p>Employees: nearly 500</p>
 <p>The production line: 15 lines (Feb 2024)</p>
@@ -192,32 +187,20 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     </section>
 
     <section class="sub-sec">
-      <div class="sub-sec-k">Contact</div>
-      <h2>Contact.</h2>
+      <h2>Contact</h2>
       <div class="sub-contact">
         <dl class="sub-contact-card">
           <dt>Address</dt><dd>East of Nanfan Road Extension to Nanhuan Road, Shan Xian Economic Development Zone, Shandong Province, China</dd>
           <dt>Telephone</dt><dd><a href="tel:+8605302095588">+86 – 053 0209 5588</a></dd>
           <dt>Fax</dt><dd>+86 – 053 0209 0688</dd>
         </dl>
-        <div class="sub-contact-card">
+        <dl class="sub-contact-card">
           <dt>Key contacts</dt>
-          <div class="sub-people">
+          <dd class="sub-people">
             <div class="sub-person"><div class="sub-person-role">Production, Planning and Control Department Contact Details</div><div class="sub-person-meta">Contact： Bernard Huang (黄锦晖) <br>Email： <a href="mailto:bernardhuang@pccsgroup.net">bernardhuang@pccsgroup.net</a> <br>Tel：+86 - 053 0209 0688 <br>Mobile Phone： +86 - 151 5172 4717</div></div>
             <div class="sub-person"><div class="sub-person-role">Personnel, Sustainability, Compliance &amp; Finance Contact Details</div><div class="sub-person-meta">Contact： Tan Kee Wai <br>Email： <a href="mailto:aidentan@pccsgroup.net">aidentan@pccsgroup.net</a> <br>Mobile Phone：18251002091</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
-
-    <section class="sub-sec">
-      <div class="sub-sec-k">Gallery</div>
-      <h2>Gallery.</h2>
-      <div class="sub-gallery">
-        <div class="sub-gallery-item"><img src="../../images/subsidiaries/shandong/36af3c244def845dd8502fdb6b852811.jpg" alt="PCCS Garments (Shandong) Ltd." loading="lazy"></div>
-        <div class="sub-gallery-item"><img src="../../images/subsidiaries/shandong/e8e0cde56a6019c4dce1cf7f171ee1d2.png" alt="PCCS Garments (Shandong) Ltd." loading="lazy"></div>
+          </dd>
+        </dl>
       </div>
     </section>
 
@@ -261,6 +244,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     nav.classList.toggle('menu-open', open);
     mobileMenu.classList.toggle('open', open);
     mobileMenu.setAttribute('aria-hidden', String(!open));
+    mobileMenu.toggleAttribute('inert', !open);
     menuToggle.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('menu-open', open);
   }
