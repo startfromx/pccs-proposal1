@@ -1,0 +1,76 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "Manufacturing",
+  "company_no": "Company No.280929-K",
+  "location_label": "Shandong China",
+  "subsidiary_icon": "/uploads/images/20240618/e8e0cde56a6019c4dce1cf7f171ee1d2.png",
+  "name_h1": "PCCS Garments (Shandong) Ltd.",
+  "facts": [
+    {
+      "value": "25,000m²",
+      "label": "Factory Built-up"
+    },
+    {
+      "value": "2019",
+      "label": "Since"
+    }
+  ],
+  "hero_image": "/uploads/images/20240828/932f995ebdadecf8f8fdabf70b6b2c86.jpg",
+  "mvv": [
+    {
+      "label": "Mission",
+      "text": "Development and innovation are always ongoing"
+    },
+    {
+      "label": "Vision",
+      "text": "Fit companion with noble customers, making high-end products."
+    },
+    {
+      "label": "Core Values",
+      "text": "Passion, Care, Commitment, Sustainability."
+    }
+  ],
+  "summary_paras": [
+    "The global expansion plan of PCCS Group Berhad has led to the formation of PCCS Garments (Shandong) Limited in Shan County, Shandong Province, China on 3rd September 2019.",
+    "The garments manufacturing factory here has a total land area of 70 mu (46,667m2) and a total built-up area of around 25,000m2, with the specialisation in manufacturing sports clothing.",
+    "We are devoted to providing comprehensive and effective services to our customers, taking care of customer experience and ensuring highly reliable product quality."
+  ],
+  "sections": [
+    {
+      "heading": "Our service",
+      "paragraphs": [
+        "We specialize in the manufacturing of different kinds of garments including jackets, shorts, tracksuits, sportswear, shirts, trousers, children wear and etc."
+      ],
+      "images": []
+    },
+    {
+      "heading": "Our strength",
+      "paragraphs": [
+        "Employees: nearly 500",
+        "The production line: 15 lines (Feb 2024)",
+        "Maximum capacity: 1000 workers / 30 production lines"
+      ],
+      "images": []
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Address",
+        "East of Nanfan Road Extension to Nanhuan Road, Shan Xian Economic Development Zone, Shandong Province, China",
+        "TEL / FAX",
+        "+86 – 053 0209 5588 / +86 – 053 0209 0688",
+        "Production, Planning and Control Department Contact Details",
+        "Contact： Bernard Huang (黄锦晖) \nEmail： bernardhuang@pccsgroup.net \nTel：+86 - 053 0209 0688 \nMobile Phone： +86 - 151 5172 4717",
+        "Personnel, Sustainability, Compliance & Finance Contact Details",
+        "Contact： Tan Kee Wai \nEmail： aidentan@pccsgroup.net \nMobile Phone：18251002091"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240618/e8e0cde56a6019c4dce1cf7f171ee1d2.png",
+    "/uploads/images/20240828/932f995ebdadecf8f8fdabf70b6b2c86.jpg"
+  ],
+  "pdfs": []
+}

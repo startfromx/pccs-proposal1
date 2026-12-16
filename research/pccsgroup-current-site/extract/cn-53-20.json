@@ -1,0 +1,59 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "制造行业",
+  "company_no": "Company No.280929-K",
+  "location_label": "柬埔寨 · 金边",
+  "subsidiary_icon": null,
+  "name_h1": "Thirty Three Apparels (Cambodia) Co. Ltd.",
+  "facts": [
+    {
+      "value": "5000m²",
+      "label": "厂房规模"
+    }
+  ],
+  "hero_image": "/uploads/images/20240711/a156729f203ad01f80e4186ea0f72f7e.png",
+  "mvv": [
+    {
+      "label": "使命",
+      "text": "改革创新 追求卓越"
+    },
+    {
+      "label": "愿景",
+      "text": "成为客户最佳选择"
+    },
+    {
+      "label": "核心价值观",
+      "text": "以人为本，传承永续"
+    }
+  ],
+  "summary_paras": [
+    "Thirty Three Apparel Ltd. 是成工业集团在柬埔寨的多家成衣制造工厂之一，专注于高性价比的大规模生产，月产能达25万件，服务于全球运动服饰及快时尚品牌。"
+  ],
+  "sections": [
+    {
+      "heading": "我们的服务",
+      "paragraphs": [
+        "产品",
+        "各类成人及儿童针织与梭织服装，包括夹克、运动套装、衬衫、Polo衫、睡衣及冬季服装等全线产品。"
+      ],
+      "images": []
+    },
+    {
+      "heading": "联系我们",
+      "paragraphs": [
+        "地址",
+        "Plot P2-067 and P2-068 Royal Group Phnom Penh Special Economic Zone, National Road No.4, Phnom Penh",
+        "电话 / 传真",
+        "+ 855 24 398 888 / +855 24 393 995",
+        "邮箱",
+        "Mr.KL Png / Email： klpng@pccsgroup.net"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240711/a156729f203ad01f80e4186ea0f72f7e.png"
+  ],
+  "pdfs": []
+}

@@ -635,6 +635,31 @@
       transition: background .25s;
     }
     .footprint-card:hover { background: #f9f9f8; }
+    /* Added: wire subsidiary cards to detail pages (internal) or company sites (external) */
+    a.footprint-company {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      position: relative;
+      border-radius: 10px;
+      padding: 2px 4px;
+      margin: -2px -4px;
+      transition: background .22s ease, transform .22s ease;
+    }
+    a.footprint-company:hover {
+      background: rgba(0,100,80,.045);
+    }
+    a.footprint-company:hover .footprint-company-name {
+      color: var(--green);
+    }
+    a.footprint-company:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+    a.footprint-company .footprint-company-name {
+      transition: color .2s ease;
+    }
+
     .footprint-num {
       font-size: clamp(11px, .8cqw, 13px);
       font-weight: 700;
@@ -1308,21 +1333,21 @@
           <div class="footprint-card footprint-card--china rv-g" style="--d:.05s">
             <div class="footprint-num">01</div>
             <div class="footprint-location">China</div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Suzhou · Manufacturing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-suzhou-2048.webp" alt="SGL PCCS Garments Suzhou"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Suzhou) Ltd.</div><address class="footprint-company-address">No. 2188 Di Tang Road, Zhenze Development Area, Zhenze, Wujiang, Jiangsu, China</address></div></div></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Shandong · Manufacturing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-shandong-2048.webp" alt="SGL PCCS Garments Shandong"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Shandong) Ltd.</div><address class="footprint-company-address">East of Nanfan Road Extension to Nanhuan Road, Shanxian Economic Development Zone, Shandong Province, China</address></div></div></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Shanghai · Design &amp; development</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--thirty-three" src="../images/group/subsidiaries/thirty-three.png" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three (Shanghai) Ltd.</div><address class="footprint-company-address">Room 210, No. 31, 28 Danba Road, Putuo District, Shanghai 200062, China</address></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Suzhou · Manufacturing</div><div class="footprint-logos"><a class="footprint-company" href="../shows/51/18.html"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-suzhou-2048.webp" alt="SGL PCCS Garments Suzhou"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Suzhou) Ltd.</div><address class="footprint-company-address">No. 2188 Di Tang Road, Zhenze Development Area, Zhenze, Wujiang, Jiangsu, China</address></div></a></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Shandong · Manufacturing</div><div class="footprint-logos"><a class="footprint-company" href="../shows/51/17.html"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-shandong-2048.webp" alt="SGL PCCS Garments Shandong"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Shandong) Ltd.</div><address class="footprint-company-address">East of Nanfan Road Extension to Nanhuan Road, Shanxian Economic Development Zone, Shandong Province, China</address></div></a></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Shanghai · Design &amp; development</div><div class="footprint-logos"><a class="footprint-company" href="http://www.thirtythree33.net/" target="_blank" rel="noopener noreferrer"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--thirty-three" src="../images/group/subsidiaries/thirty-three.png" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three (Shanghai) Ltd.</div><address class="footprint-company-address">Room 210, No. 31, 28 Danba Road, Putuo District, Shanghai 200062, China</address></div></a></div></div>
           </div>
 
           <div class="footprint-card footprint-card--cambodia rv-g" style="--d:.1s">
             <div class="footprint-num">02</div>
             <div class="footprint-location">Cambodia</div>
             <div class="footprint-unit"><div class="footprint-unit-label">Manufacturing</div><div class="footprint-logos">
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/whd-2048.webp" alt="WHD"></div><div class="footprint-company-copy"><div class="footprint-company-name">Wan He Da Manufacturing Co. Ltd.</div><address class="footprint-company-address">National Road No. 4, Phum Ang, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address></div></div>
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--thirty-three" src="../images/group/subsidiaries/thirty-three.png" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three Apparels (Cambodia) Co. Ltd.</div><address class="footprint-company-address">Plots P2-067 and P2-068, Royal Group Phnom Penh Special Economic Zone, National Road No. 4, Phnom Penh, Cambodia</address></div></div>
+              <a class="footprint-company" href="../shows/52/19.html"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/whd-2048.webp" alt="WHD"></div><div class="footprint-company-copy"><div class="footprint-company-name">Wan He Da Manufacturing Co. Ltd.</div><address class="footprint-company-address">National Road No. 4, Phum Ang, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address></div></a>
+              <a class="footprint-company" href="../shows/52/23.html"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--thirty-three" src="../images/group/subsidiaries/thirty-three.png" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three Apparels (Cambodia) Co. Ltd.</div><address class="footprint-company-address">Plots P2-067 and P2-068, Royal Group Phnom Penh Special Economic Zone, National Road No. 4, Phnom Penh, Cambodia</address></div></a>
             </div></div>
             <div class="footprint-unit"><div class="footprint-unit-label">Embellishment</div><div class="footprint-logos">
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/bs-2048.webp" alt="Beauty Silk Screen"></div><div class="footprint-company-copy"><div class="footprint-company-name">Beauty Silk Screen Ltd.</div><address class="footprint-company-address">No. 3, Confederation of Russia, Sangkat Tuk Thla, Khan Russey Keo, Phnom Penh, Cambodia</address></div></div>
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/pg-perfect-seamless-2048.webp" alt="Perfect Seamless Garment"></div><div class="footprint-company-copy"><div class="footprint-company-name">Perfect Seamless Garment (Cambodia) Ltd.</div><address class="footprint-company-address">28A, Street Veng Sreng, Phum Traparng Thleung, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address></div></div>
+              <a class="footprint-company" href="https://www.beautysilkscreen.com/" target="_blank" rel="noopener noreferrer"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/bs-2048.webp" alt="Beauty Silk Screen"></div><div class="footprint-company-copy"><div class="footprint-company-name">Beauty Silk Screen Ltd.</div><address class="footprint-company-address">No. 3, Confederation of Russia, Sangkat Tuk Thla, Khan Russey Keo, Phnom Penh, Cambodia</address></div></a>
+              <a class="footprint-company" href="https://perfectseamlessgc.com.kh/" target="_blank" rel="noopener noreferrer"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/pg-perfect-seamless-2048.webp" alt="Perfect Seamless Garment"></div><div class="footprint-company-copy"><div class="footprint-company-name">Perfect Seamless Garment (Cambodia) Ltd.</div><address class="footprint-company-address">28A, Street Veng Sreng, Phum Traparng Thleung, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address></div></a>
             </div></div>
           </div>
 
@@ -1340,22 +1365,22 @@
             <div class="footprint-num">04</div>
             <div class="footprint-location">Malaysia</div>
             <div class="footprint-unit"><div class="footprint-unit-label">HQ &amp; corporate office · Marketing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/pccs-logo-color-2048.webp" alt="PCCS"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Group Berhad</div><address class="footprint-company-address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Medical equipment</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medtech Sdn. Bhd.</div><address class="footprint-company-address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Financing &amp; insurance</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/ezfy-2048.webp" alt="EZFY"></div><div class="footprint-company-copy"><div class="footprint-company-name">Southern Auto Capital Sdn. Bhd.</div><address class="footprint-company-address">28A (Upstairs), Jalan Kencana 1A/21, Taman Pura Kencana, 83300 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Medical equipment</div><div class="footprint-logos"><a class="footprint-company" href="https://www.laprimamedical.com/" target="_blank" rel="noopener noreferrer"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medtech Sdn. Bhd.</div><address class="footprint-company-address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia</address></div></a></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Financing &amp; insurance</div><div class="footprint-logos"><a class="footprint-company" href="../shows/58/14.html"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/ezfy-2048.webp" alt="EZFY"></div><div class="footprint-company-copy"><div class="footprint-company-name">Southern Auto Capital Sdn. Bhd.</div><address class="footprint-company-address">28A (Upstairs), Jalan Kencana 1A/21, Taman Pura Kencana, 83300 Batu Pahat, Johor, Malaysia</address></div></a></div></div>
           </div>
 
           <div class="footprint-card footprint-card--hongkong rv-g" style="--d:.25s">
             <div class="footprint-num">05</div>
             <div class="footprint-location">Hong Kong</div>
             <div class="footprint-role">Financial hub</div>
-            <div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/hk-2048.webp" alt="HK"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS (Hong Kong) Ltd.</div><address class="footprint-company-address">Room 806P, 8/F, First Group Centre, 23 Wang Chiu Road, Kowloon Bay, Kowloon, Hong Kong, China</address></div></div></div>
+            <div class="footprint-logos"><a class="footprint-company" href="../shows/51/15.html"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/hk-2048.webp" alt="HK"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS (Hong Kong) Ltd.</div><address class="footprint-company-address">Room 806P, 8/F, First Group Centre, 23 Wang Chiu Road, Kowloon Bay, Kowloon, Hong Kong, China</address></div></a></div>
           </div>
 
           <div class="footprint-card footprint-card--singapore rv-g" style="--d:.3s">
             <div class="footprint-num">06</div>
             <div class="footprint-location">Singapore</div>
             <div class="footprint-role">Medical equipment</div>
-            <div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medicare Pte. Ltd.</div><address class="footprint-company-address">Unit SO-27-01, Level 27, Menara 1, KL Eco City, No. 3 Jalan Bangsar, 59200 Kuala Lumpur, Malaysia</address></div></div></div>
+            <div class="footprint-logos"><a class="footprint-company" href="https://www.laprimamedical.com/" target="_blank" rel="noopener noreferrer"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medicare Pte. Ltd.</div><address class="footprint-company-address">Unit SO-27-01, Level 27, Menara 1, KL Eco City, No. 3 Jalan Bangsar, 59200 Kuala Lumpur, Malaysia</address></div></a></div>
           </div>
 
         </div>

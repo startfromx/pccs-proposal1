@@ -1,0 +1,82 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "制造行业",
+  "company_no": "Company No.280929-K",
+  "location_label": "柬埔寨 · 金边",
+  "subsidiary_icon": "/uploads/images/20240618/04c6f97c9ef2ba1e5fa13c71496d9478.png",
+  "name_h1": "Wan He Da Manufacturing Co. Ltd.",
+  "facts": [
+    {
+      "value": "22,000m²",
+      "label": "厂房规模"
+    }
+  ],
+  "hero_image": "/uploads/images/20240618/bfab392f530195c163a4b3173d5bb8ea.jpg",
+  "mvv": [
+    {
+      "label": "使命",
+      "text": "改革创新 追求卓越"
+    },
+    {
+      "label": "愿景",
+      "text": "成为客户最佳选择"
+    },
+    {
+      "label": "核心价值观",
+      "text": "以人为本，传承永续"
+    }
+  ],
+  "summary_paras": [
+    "成立于2018年，WHD是一个成衣制造商，有厂房22,000 平方米，每月最大生产量是95万件。公司生产针织和梭织服装。"
+  ],
+  "sections": [
+    {
+      "heading": "我们的服务",
+      "paragraphs": [
+        "公司生产针织和梭织服装。"
+      ],
+      "images": []
+    },
+    {
+      "heading": "我们的优势",
+      "paragraphs": [
+        "员工",
+        "职工人数2500名",
+        "生产线",
+        "60条产品线",
+        "最大产能",
+        "1,200,000件/月",
+        "我们的SBTi目标",
+        "关于SBTi",
+        "科学碳目标倡议（Science Based Targets initiative，简称 SBTi）是一个推动企业气候行动的国际组织，协助全球企业及金融机构制定符合科学依据的减碳目标，以共同应对气候变化危机。",
+        "WHD的目标",
+        "WHD 的净零排放目标已正式获得科学碳目标倡议（SBTi）的批准。我们承诺在 2050 年前实现整个价值链的温室气体净零排放，并与最新的气候科学保持一致，以支持将全球升温控制在 1.5°C 以内的目标。",
+        "附录： SBTi 核准目标文件.pdf"
+      ],
+      "images": [
+        "/uploads/images/20260318/44e7df90a3eabf322825a0877af3c45f.jpg"
+      ]
+    },
+    {
+      "heading": "联系我们",
+      "paragraphs": [
+        "地址",
+        "National Road No. 4, Phum Ang, Sangkat Chom Chao, Khan Posenchey, Phnom Penh, Cambodia",
+        "电话/传真",
+        "+855 23 999 238 +855 23 999 298",
+        "E-mail",
+        "Mr.Danny Koh电邮： dannykoh@pccsgroup.net"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240618/04c6f97c9ef2ba1e5fa13c71496d9478.png",
+    "/uploads/images/20240618/bfab392f530195c163a4b3173d5bb8ea.jpg",
+    "/uploads/images/20260318/44e7df90a3eabf322825a0877af3c45f.jpg"
+  ],
+  "pdfs": [
+    "/uploads/files/20260318/716dbb10c42564d1430cbd169014feef.pdf"
+  ]
+}
