@@ -57,6 +57,9 @@ jobs:
       - name: Snapshot pccs_career_jobs from Supabase
         run: node scripts/snapshot-pccs-career-jobs.mjs
 
+      - name: Snapshot pccs_global_footprint from Supabase (+ mirror subsidiary logos)
+        run: node scripts/snapshot-pccs-global-footprint.mjs
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
