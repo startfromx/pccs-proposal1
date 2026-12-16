@@ -118,7 +118,12 @@
       }).join('');
     }
 
-    return '<div class="footprint-card' + modifier + ' rv-g" style="--d:' + delaySec.toFixed(2) + 's">' +
+    // Intentionally no `rv-g` class on hydrated cards: the page's inline
+    // IntersectionObserver captures `.rv-g` elements at DOMContentLoaded,
+    // and dynamically-inserted nodes are never added to its observed set,
+    // so they would stay at opacity 0. Drop the reveal class here and let
+    // the cards show immediately.
+    return '<div class="footprint-card' + modifier + '">' +
       '<div class="footprint-num">' + esc(country.card_number || '') + '</div>' +
       '<div class="footprint-location">' + esc(locationText) + '</div>' +
       body +
