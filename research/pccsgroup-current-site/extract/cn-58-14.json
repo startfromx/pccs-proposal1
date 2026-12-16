@@ -1,0 +1,62 @@
+{
+  "parent_banner": "/uploads/images/20240708/dd643137bb264294c03c45a0942b0bd0.jpg",
+  "parent_label": "金融保险",
+  "company_no": "Company No.280929-K",
+  "location_label": "柔佛州 , 马来西亚",
+  "subsidiary_icon": "/uploads/images/20240618/df7cb1167859fed0bd64794d77a7d88f.png",
+  "name_h1": "Southern Auto Capital Sdn. Bhd.",
+  "facts": [
+    {
+      "value": "2021",
+      "label": "成立于"
+    }
+  ],
+  "hero_image": "/cn/public/uploads/images/20240722/158c6bb23939857672ddbd0e901039a8.png",
+  "mvv": [
+    {
+      "label": "使命",
+      "text": "我们提供高效便捷的融资服务"
+    },
+    {
+      "label": "愿景",
+      "text": "协助100万马来西亚人快速便捷地获取融资"
+    },
+    {
+      "label": "核心价值观",
+      "text": "以人为本、传承永续"
+    }
+  ],
+  "summary_paras": [
+    "南方汽车资本私人有限公司（“SAC”）成立于2021年4月19日，致力于为马来西亚个人和企业提供综合融资服务，包括二手车销售、个人贷款和定制金融解决方案。",
+    "此外，该公司还扩展了其业务范围，提供汽车和综合保险代理服务，并提供多种二手车相关产品以满足不同客户需求。",
+    "我们的使命是为客户提供快速、无缝的融资解决方案，而愿景则是帮助100万马来西亚人实现快速且无忧的融资。",
+    "为了实现这一核心愿景，在我们的业务中始终以最高效率、真实性和客户至上原则为基础。"
+  ],
+  "sections": [
+    {
+      "heading": "我们的服务",
+      "paragraphs": [
+        "提供综合融资服务，包括二手车、个人贷款和定制金融解决方案，并提供汽车和综合保险代理服务以及一系列与二手车相关的产品"
+      ],
+      "images": []
+    },
+    {
+      "heading": "联系我们",
+      "paragraphs": [
+        "地址",
+        "28A (Upstairs), Jalan Kencana 1A/21, Taman Pura Kencana, 83300 Batu Pahat, Johor, Malaysia.",
+        "电话 / 传真",
+        "+6 012-794 0574/ +6017 7983310",
+        "联系人",
+        "董来发博士 / Email: lhtang@pccsgroup.net \n李思敏小姐 / Email: eunice@southernautocapital.com"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/dd643137bb264294c03c45a0942b0bd0.jpg",
+    "/uploads/images/20240618/df7cb1167859fed0bd64794d77a7d88f.png",
+    "/cn/public/uploads/images/20240722/158c6bb23939857672ddbd0e901039a8.png"
+  ],
+  "pdfs": []
+}

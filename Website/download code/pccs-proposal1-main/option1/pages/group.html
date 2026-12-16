@@ -635,6 +635,58 @@
       transition: background .25s;
     }
     .footprint-card:hover { background: #f9f9f8; }
+    /* Added: wire subsidiary cards to detail pages (internal) or company sites (external) */
+    a.footprint-company {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      position: relative;
+      border-radius: 10px;
+      padding: 2px 4px;
+      margin: -2px -4px;
+      transition: background .22s ease, transform .22s ease;
+    }
+    a.footprint-company:hover {
+      background: rgba(0,100,80,.045);
+    }
+    a.footprint-company:hover .footprint-company-name {
+      color: var(--green);
+    }
+    a.footprint-company:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+    a.footprint-company .footprint-company-name {
+      transition: color .2s ease;
+    }
+    .footprint-company--url {
+      position: relative;
+      border-radius: 10px;
+      padding: 2px 4px;
+      margin: -2px -4px;
+      transition: background .22s ease, transform .22s ease;
+    }
+    .footprint-company--url:hover {
+      background: rgba(0,100,80,.045);
+    }
+    .footprint-company--url:hover .footprint-company-name,
+    .footprint-company--url:focus-within .footprint-company-name {
+      color: var(--green);
+    }
+    .footprint-company-primary {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 10px;
+      color: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .footprint-company-primary:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
     .footprint-num {
       font-size: clamp(11px, .8cqw, 13px);
       font-weight: 700;
@@ -703,6 +755,82 @@
       font-weight: 300;
       color: var(--muted);
     }
+    .footprint-company-details {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      color: color-mix(in srgb, var(--green) 72%, var(--muted));
+      pointer-events: none;
+    }
+    .footprint-detail-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--green) 5%, transparent);
+      transition: color .2s ease, border-color .2s ease, background .2s ease,
+                  box-shadow .2s ease, transform .2s ease;
+    }
+    .footprint-detail-icon svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    a.footprint-company:hover .footprint-detail-icon,
+    a.footprint-company:focus-visible .footprint-detail-icon,
+    .footprint-company--url:hover .footprint-detail-icon:not(.footprint-website-link),
+    .footprint-company-primary:focus-visible ~ .footprint-company-copy .footprint-detail-icon:not(.footprint-website-link) {
+      color: var(--green);
+      border-color: color-mix(in srgb, var(--green) 42%, transparent);
+      background: color-mix(in srgb, var(--green) 9%, transparent);
+    }
+    .footprint-website-item {
+      display: inline-flex;
+      pointer-events: auto;
+    }
+    .footprint-website-link {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 2px 8px rgba(0,100,80,.2);
+      pointer-events: auto;
+      text-decoration: none;
+    }
+    .footprint-website-link:hover {
+      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+      transform: translateY(-1px) scale(1.04);
+    }
+    .footprint-website-link:focus-visible {
+      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    }
+    .footprint-icon-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
     .footprint-logo {
       width: auto;
       max-width: 100%;
@@ -712,6 +840,10 @@
       mix-blend-mode: multiply;
     }
     .footprint-logo--wide { max-width: 100%; }
+    .footprint-logo--thirty-three {
+      height: clamp(48px, 5cqw, 82px);
+      margin-left: clamp(-7px, -.45cqw, -4px);
+    }
     .footprint-logo--small { height: clamp(34px, 3.4cqw, 58px); }
     .footprint-unit { margin-top: 2px; }
     .footprint-unit + .footprint-unit { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -1171,7 +1303,7 @@
               <div class="onesys-card-img-overlay" aria-hidden="true"></div>
             </div>
             <div class="onesys-card-body">
-              <div class="onesys-card-tag onesys-card-tag--this">This site</div>
+              <div class="onesys-card-tag onesys-card-tag--this">Apparel business</div>
               <h3>Engineering Apparel</h3>
               <p>Technical sportswear, from fibre to specialty craft. The full chain: fabric, development, specialty craft, quality and delivery for the world&rsquo;s leading sport and lifestyle brands.</p>
               <div class="onesys-card-link">
@@ -1187,7 +1319,7 @@
               <div class="onesys-card-img-overlay" aria-hidden="true"></div>
             </div>
             <div class="onesys-card-body">
-              <div class="onesys-card-tag onesys-card-tag--ext">Group arm</div>
+              <div class="onesys-card-tag onesys-card-tag--ext">Group business</div>
               <h3>Engineering Health</h3>
               <p>La Prima &mdash; precision medical devices, built with the same exacting standard our craft is known for. A new field, the same hands.</p>
               <a class="onesys-card-link" href="https://www.laprimamedical.com/" target="_blank" rel="noopener" aria-label="Visit La Prima Medical">
@@ -1203,7 +1335,7 @@
               <div class="onesys-card-img-overlay" aria-hidden="true"></div>
             </div>
             <div class="onesys-card-body">
-              <div class="onesys-card-tag onesys-card-tag--ext">Group arm</div>
+              <div class="onesys-card-tag onesys-card-tag--ext">Group business</div>
               <h3>Finance — EZFY</h3>
               <p>A simpler way to access auto, personal and medical equipment financing, with insurance support.</p>
               <a class="onesys-card-link" href="https://ezfygroup.com/" target="_blank" rel="noopener" aria-label="Visit EZFY">
@@ -1299,27 +1431,33 @@
           </p>
         </div>
 
+        <svg class="footprint-icon-sprite" aria-hidden="true" focusable="false">
+          <symbol id="fp-icon-address" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+          <symbol id="fp-icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92Z"></path></symbol>
+          <symbol id="fp-icon-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></symbol>
+          <symbol id="fp-icon-website" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></symbol>
+        </svg>
+
         <div class="footprint-grid">
 
           <div class="footprint-card footprint-card--china rv-g" style="--d:.05s">
             <div class="footprint-num">01</div>
             <div class="footprint-location">China</div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Suzhou · Manufacturing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-suzhou-2048.webp" alt="SGL PCCS Garments Suzhou"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Suzhou) Ltd.</div><address class="footprint-company-address">No. 2188 Di Tang Road, Zhenze Development Area, Zhenze, Wujiang, Jiangsu, China</address></div></div></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Shandong · Manufacturing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-shandong-2048.webp" alt="SGL PCCS Garments Shandong"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Shandong) Ltd.</div><address class="footprint-company-address">East of Nanfan Road Extension to Nanhuan Road, Shanxian Economic Development Zone, Shandong Province, China</address></div></div></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Shanghai · Design &amp; development</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/thirty-three-2048.webp" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three (Shanghai) Ltd.</div><address class="footprint-company-address">Room 210, No. 31, 28 Danba Road, Putuo District, Shanghai 200062, China</address></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Suzhou · Manufacturing</div><div class="footprint-logos"><a class="footprint-company" href="../shows/51/18.html"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-suzhou-2048.webp" alt="SGL PCCS Garments Suzhou"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Suzhou) Ltd.</div><address class="footprint-company-address">No. 2188 Di Tang Road, Zhenze Development Area, Zhenze, Wujiang, Jiangsu, China</address><div class="footprint-company-details" role="list" aria-label="Details available after opening"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Phone available" title="Phone available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-phone"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Email available" title="Email available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-email"></use></svg></span></div></div></a></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Shandong · Manufacturing</div><div class="footprint-logos"><a class="footprint-company" href="../shows/51/17.html"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--wide" src="../images/group/subsidiaries/sgl-pccs-garments-shandong-2048.webp" alt="SGL PCCS Garments Shandong"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Garments (Shandong) Ltd.</div><address class="footprint-company-address">East of Nanfan Road Extension to Nanhuan Road, Shanxian Economic Development Zone, Shandong Province, China</address><div class="footprint-company-details" role="list" aria-label="Details available after opening"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Phone available" title="Phone available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-phone"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Email available" title="Email available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-email"></use></svg></span></div></div></a></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Shanghai · Design &amp; development</div><div class="footprint-logos"><div class="footprint-company footprint-company--url"><a class="footprint-company-primary" href="http://www.thirtythree33.net/" target="_blank" rel="noopener noreferrer" aria-label="Visit Thirty Three (Shanghai) Ltd."></a><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--thirty-three" src="../images/group/subsidiaries/thirty-three.png" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three (Shanghai) Ltd.</div><address class="footprint-company-address">Room 210, No. 31, 28 Danba Road, Putuo District, Shanghai 200062, China</address><div class="footprint-company-details" role="list" aria-label="Available contact details and direct website link"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-website-item" role="listitem"><a class="footprint-detail-icon footprint-website-link" href="http://www.thirtythree33.net/" target="_blank" rel="noopener noreferrer" aria-label="Visit Thirty Three (Shanghai) Ltd. website (opens in a new tab)" title="Open company website"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-website"></use></svg></a></span></div></div></div></div></div>
           </div>
 
           <div class="footprint-card footprint-card--cambodia rv-g" style="--d:.1s">
             <div class="footprint-num">02</div>
             <div class="footprint-location">Cambodia</div>
             <div class="footprint-unit"><div class="footprint-unit-label">Manufacturing</div><div class="footprint-logos">
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/whd-2048.webp" alt="WHD"></div><div class="footprint-company-copy"><div class="footprint-company-name">Wan He Da Manufacturing Co. Ltd.</div><address class="footprint-company-address">National Road No. 4, Phum Ang, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address></div></div>
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/thirty-three-2048.webp" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three Apparels (Cambodia) Co. Ltd.</div><address class="footprint-company-address">Plots P2-067 and P2-068, Royal Group Phnom Penh Special Economic Zone, National Road No. 4, Phnom Penh, Cambodia</address></div></div>
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/dong-du.png" alt="Dong Du"></div><div class="footprint-company-copy"><div class="footprint-company-name">Dong Du Textile (Cambodia) Co., Ltd.</div><address class="footprint-company-address">Buildings 16–17, Vattanac Industrial Park II, National Road No. 3, Phnom Penh, Cambodia</address></div></div>
+              <a class="footprint-company" href="../shows/52/19.html"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/whd-2048.webp" alt="WHD"></div><div class="footprint-company-copy"><div class="footprint-company-name">Wan He Da Manufacturing Co. Ltd.</div><address class="footprint-company-address">National Road No. 4, Phum Ang, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address><div class="footprint-company-details" role="list" aria-label="Details available after opening"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Phone available" title="Phone available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-phone"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Email available" title="Email available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-email"></use></svg></span></div></div></a>
+              <a class="footprint-company" href="../shows/52/23.html"><div class="footprint-company-mark"><img class="footprint-logo footprint-logo--thirty-three" src="../images/group/subsidiaries/thirty-three.png" alt="Thirty Three"></div><div class="footprint-company-copy"><div class="footprint-company-name">Thirty Three Apparels (Cambodia) Co. Ltd.</div><address class="footprint-company-address">Plots P2-067 and P2-068, Royal Group Phnom Penh Special Economic Zone, National Road No. 4, Phnom Penh, Cambodia</address><div class="footprint-company-details" role="list" aria-label="Details available after opening"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Phone available" title="Phone available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-phone"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Email available" title="Email available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-email"></use></svg></span></div></div></a>
             </div></div>
             <div class="footprint-unit"><div class="footprint-unit-label">Embellishment</div><div class="footprint-logos">
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/bs-2048.webp" alt="Beauty Silk Screen"></div><div class="footprint-company-copy"><div class="footprint-company-name">Beauty Silk Screen Ltd.</div><address class="footprint-company-address">No. 3, Confederation of Russia, Sangkat Tuk Thla, Khan Russey Keo, Phnom Penh, Cambodia</address></div></div>
-              <div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/pg-perfect-seamless-2048.webp" alt="Perfect Seamless Garment"></div><div class="footprint-company-copy"><div class="footprint-company-name">Perfect Seamless Garment (Cambodia) Ltd.</div><address class="footprint-company-address">28A, Street Veng Sreng, Phum Traparng Thleung, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address></div></div>
+              <div class="footprint-company footprint-company--url"><a class="footprint-company-primary" href="https://www.beautysilkscreen.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Beauty Silk Screen Ltd."></a><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/bs-2048.webp" alt="Beauty Silk Screen"></div><div class="footprint-company-copy"><div class="footprint-company-name">Beauty Silk Screen Ltd.</div><address class="footprint-company-address">No. 3, Confederation of Russia, Sangkat Tuk Thla, Khan Russey Keo, Phnom Penh, Cambodia</address><div class="footprint-company-details" role="list" aria-label="Available contact details and direct website link"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-website-item" role="listitem"><a class="footprint-detail-icon footprint-website-link" href="https://www.beautysilkscreen.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Beauty Silk Screen Ltd. website (opens in a new tab)" title="Open company website"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-website"></use></svg></a></span></div></div></div>
+              <div class="footprint-company footprint-company--url"><a class="footprint-company-primary" href="https://perfectseamlessgc.com.kh/" target="_blank" rel="noopener noreferrer" aria-label="Visit Perfect Seamless Garment (Cambodia) Ltd."></a><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/pg-perfect-seamless-2048.webp" alt="Perfect Seamless Garment"></div><div class="footprint-company-copy"><div class="footprint-company-name">Perfect Seamless Garment (Cambodia) Ltd.</div><address class="footprint-company-address">28A, Street Veng Sreng, Phum Traparng Thleung, Sangkat Chom Chao, Khan Porsenchey, Phnom Penh, Cambodia</address><div class="footprint-company-details" role="list" aria-label="Available contact details and direct website link"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-website-item" role="listitem"><a class="footprint-detail-icon footprint-website-link" href="https://perfectseamlessgc.com.kh/" target="_blank" rel="noopener noreferrer" aria-label="Visit Perfect Seamless Garment (Cambodia) Ltd. website (opens in a new tab)" title="Open company website"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-website"></use></svg></a></span></div></div></div>
             </div></div>
           </div>
 
@@ -1337,22 +1475,22 @@
             <div class="footprint-num">04</div>
             <div class="footprint-location">Malaysia</div>
             <div class="footprint-unit"><div class="footprint-unit-label">HQ &amp; corporate office · Marketing</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/pccs-logo-color-2048.webp" alt="PCCS"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS Group Berhad</div><address class="footprint-company-address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Medical equipment</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medtech Sdn. Bhd.</div><address class="footprint-company-address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
-            <div class="footprint-unit"><div class="footprint-unit-label">Financing &amp; insurance</div><div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/ezfy-2048.webp" alt="EZFY"></div><div class="footprint-company-copy"><div class="footprint-company-name">Southern Auto Capital Sdn. Bhd.</div><address class="footprint-company-address">28A (Upstairs), Jalan Kencana 1A/21, Taman Pura Kencana, 83300 Batu Pahat, Johor, Malaysia</address></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Medical equipment</div><div class="footprint-logos"><div class="footprint-company footprint-company--url"><a class="footprint-company-primary" href="https://www.laprimamedical.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit La Prima Medtech Sdn. Bhd."></a><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medtech Sdn. Bhd.</div><address class="footprint-company-address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia</address><div class="footprint-company-details" role="list" aria-label="Available contact details and direct website link"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-website-item" role="listitem"><a class="footprint-detail-icon footprint-website-link" href="https://www.laprimamedical.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit La Prima Medtech Sdn. Bhd. website (opens in a new tab)" title="Open company website"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-website"></use></svg></a></span></div></div></div></div></div>
+            <div class="footprint-unit"><div class="footprint-unit-label">Financing &amp; insurance</div><div class="footprint-logos"><div class="footprint-company footprint-company--url"><a class="footprint-company-primary" href="../shows/58/14.html" aria-label="View Southern Auto Capital Sdn. Bhd. details"></a><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/ezfy-2048.webp" alt="EZFY"></div><div class="footprint-company-copy"><div class="footprint-company-name">Southern Auto Capital Sdn. Bhd.</div><address class="footprint-company-address">28A (Upstairs), Jalan Kencana 1A/21, Taman Pura Kencana, 83300 Batu Pahat, Johor, Malaysia</address><div class="footprint-company-details" role="list" aria-label="Available contact details and direct website link"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Phone available" title="Phone available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-phone"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Email available" title="Email available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-email"></use></svg></span><span class="footprint-website-item" role="listitem"><a class="footprint-detail-icon footprint-website-link" href="https://ezfygroup.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Southern Auto Capital Sdn. Bhd. website (opens in a new tab)" title="Open company website"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-website"></use></svg></a></span></div></div></div></div></div>
           </div>
 
           <div class="footprint-card footprint-card--hongkong rv-g" style="--d:.25s">
             <div class="footprint-num">05</div>
             <div class="footprint-location">Hong Kong</div>
             <div class="footprint-role">Financial hub</div>
-            <div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/hk-2048.webp" alt="HK"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS (Hong Kong) Ltd.</div><address class="footprint-company-address">Room 806P, 8/F, First Group Centre, 23 Wang Chiu Road, Kowloon Bay, Kowloon, Hong Kong, China</address></div></div></div>
+            <div class="footprint-logos"><a class="footprint-company" href="../shows/51/15.html"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/hk-2048.webp" alt="HK"></div><div class="footprint-company-copy"><div class="footprint-company-name">PCCS (Hong Kong) Ltd.</div><address class="footprint-company-address">Room 806P, 8/F, First Group Centre, 23 Wang Chiu Road, Kowloon Bay, Kowloon, Hong Kong, China</address><div class="footprint-company-details" role="list" aria-label="Details available after opening"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Phone available" title="Phone available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-phone"></use></svg></span><span class="footprint-detail-icon" role="listitem" aria-label="Email available" title="Email available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-email"></use></svg></span></div></div></a></div>
           </div>
 
           <div class="footprint-card footprint-card--singapore rv-g" style="--d:.3s">
             <div class="footprint-num">06</div>
             <div class="footprint-location">Singapore</div>
             <div class="footprint-role">Medical equipment</div>
-            <div class="footprint-logos"><div class="footprint-company"><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medicare Pte. Ltd.</div><address class="footprint-company-address">Unit SO-27-01, Level 27, Menara 1, KL Eco City, No. 3 Jalan Bangsar, 59200 Kuala Lumpur, Malaysia</address></div></div></div>
+            <div class="footprint-logos"><div class="footprint-company footprint-company--url"><a class="footprint-company-primary" href="https://www.laprimamedical.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit La Prima Medicare Pte. Ltd."></a><div class="footprint-company-mark"><img class="footprint-logo" src="../images/group/subsidiaries/la-prima-2048.webp" alt="La Prima"></div><div class="footprint-company-copy"><div class="footprint-company-name">La Prima Medicare Pte. Ltd.</div><address class="footprint-company-address">Unit SO-27-01, Level 27, Menara 1, KL Eco City, No. 3 Jalan Bangsar, 59200 Kuala Lumpur, Malaysia</address><div class="footprint-company-details" role="list" aria-label="Available contact details and direct website link"><span class="footprint-detail-icon" role="listitem" aria-label="Address available" title="Address available"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-address"></use></svg></span><span class="footprint-website-item" role="listitem"><a class="footprint-detail-icon footprint-website-link" href="https://www.laprimamedical.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit La Prima Medicare Pte. Ltd. website (opens in a new tab)" title="Open company website"><svg aria-hidden="true" focusable="false"><use href="#fp-icon-website"></use></svg></a></span></div></div></div></div>
           </div>
 
         </div>

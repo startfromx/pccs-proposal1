@@ -1,0 +1,64 @@
+{
+  "parent_banner": "/uploads/images/20240708/dd643137bb264294c03c45a0942b0bd0.jpg",
+  "parent_label": "Financing & Ins",
+  "company_no": "Company No.280929-K",
+  "location_label": "Johor, Malaysia",
+  "subsidiary_icon": "/uploads/images/20240618/df7cb1167859fed0bd64794d77a7d88f.png",
+  "name_h1": "Southern Auto Capital Sdn. Bhd.",
+  "facts": [
+    {
+      "value": "2021",
+      "label": "Since"
+    }
+  ],
+  "hero_image": "/uploads/images/20240711/158c6bb23939857672ddbd0e901039a8.png",
+  "mvv": [
+    {
+      "label": "Mission",
+      "text": "We provide fast and easy financing"
+    },
+    {
+      "label": "Vision",
+      "text": "Help 1 million Malaysians with fast and easy financing"
+    },
+    {
+      "label": "Core Values",
+      "text": "Passion, Care, Commitment, Sustainability."
+    }
+  ],
+  "summary_paras": [
+    "Southern Auto Capital Sdn. Bhd. (SAC), established on April 19, 2021, aims to offer comprehensive financing services for used vehicles, personal loans, and customized financial solutions to individuals and businesses in Malaysia.",
+    "Moreover, the company has expanded its operations to include motor and comprehensive insurance agency services as well as a range of used vehicle-related offerings to cater to a diverse clientele.",
+    "The company's mission is to provide prompt and seamless financing solutions to its customers, while the vision entails assisting 1 million Malaysians with swift and hassle-free financing.",
+    "To accomplish our core vision, we are committed to delivering services with utmost efficiency, authenticity, and customer-centricity in our business."
+  ],
+  "sections": [
+    {
+      "heading": "Our service",
+      "paragraphs": [
+        "The company offers comprehensive financing services, encompassing used car financing, personal loans, and tailored financial solutions. Additionally, it provides automotive and comprehensive agency services along with a range of products related to used cars"
+      ],
+      "images": []
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Address",
+        "28A (Upstairs), Jalan Kencana 1A/21, Taman Pura Kencana, 83300 Batu Pahat, Johor, Malaysia.",
+        "TEL / FAX",
+        "+6 012-794 0574/ +6017 7983310",
+        "Contact",
+        "Dr. Tang Lai Huat / Email: lhtang@pccsgroup.net \nMs. Eunice Lee Sze Meent / Email: eunice@southernautocapital.com"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/dd643137bb264294c03c45a0942b0bd0.jpg",
+    "/uploads/images/20240618/df7cb1167859fed0bd64794d77a7d88f.png",
+    "/uploads/images/20240711/158c6bb23939857672ddbd0e901039a8.png"
+  ],
+  "pdfs": [
+    "/uploads/files/20240711/f27422fe73c4f7758696a39e1e2531a7.pdf"
+  ]
+}

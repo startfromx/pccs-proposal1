@@ -1,0 +1,82 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "Manufacturing",
+  "company_no": "Company No.280929-K",
+  "location_label": "Cambodia",
+  "subsidiary_icon": "/uploads/images/20240618/04c6f97c9ef2ba1e5fa13c71496d9478.png",
+  "name_h1": "Wan He Da Manufacturing Co. Ltd.",
+  "facts": [
+    {
+      "value": "22,000m²",
+      "label": "Factory Built-up"
+    }
+  ],
+  "hero_image": "/uploads/images/20240709/eb2fcfe1576a73ccc5df7756bcbb6f40.png",
+  "mvv": [
+    {
+      "label": "Mission",
+      "text": "Better Products through innovation."
+    },
+    {
+      "label": "Vision",
+      "text": "Best Choice for Our Customer."
+    },
+    {
+      "label": "Core Values",
+      "text": "Passion, Care, Commitment, Sustainability."
+    }
+  ],
+  "summary_paras": [
+    "Established 2018, Wan He Da Manufacturing Company Limited is primarily a garments manufacturer which has built-up area of 22,000 ㎡ with a maximum monthly production of 1,200,000 pieces. The company produces knits and woven apparels."
+  ],
+  "sections": [
+    {
+      "heading": "Our service",
+      "paragraphs": [
+        "Produce",
+        "All range of adults and kids knits & woven apparels such as jackets,tracksuits,blouses,polo shirts,polo shirts pajamas and winter clothing."
+      ],
+      "images": []
+    },
+    {
+      "heading": "Our strength",
+      "paragraphs": [
+        "Employees",
+        "Worker Force : 2500",
+        "Production Line",
+        "60 production lines",
+        "Monthly Maximum Capacity",
+        "1,200,000 pieces/month",
+        "ABOUT",
+        "The Science Based Targets initiative (SBTi) is a corporate climate action organization that enables companies and financial institutions worldwide to play their part in combating the climate crisis.",
+        "WHD’s Target",
+        "WHD's net-zero emissions target has been formally approved by the Science Based Targets initiative (SBTi). We are committed to achieving net-zero greenhouse gas emissions across our entire value chain by 2050, in line with the latest climate science to limit global warming to 1.5°C.",
+        "Appendix: SBTi Validated Targets"
+      ],
+      "images": [
+        "/uploads/images/20260318/44e7df90a3eabf322825a0877af3c45f.jpg"
+      ]
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Address",
+        "National Road No. 4, Phum Ang, Sangkat Chom Chao Khan Porsenchey, Phnom Penh, Cambodia",
+        "TEL / FAX",
+        "+ 855 24 398 888 / +855 24 393 995",
+        "E-mail",
+        "Mr.KL Png / Email： klpng@pccsgroup.net"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240618/04c6f97c9ef2ba1e5fa13c71496d9478.png",
+    "/uploads/images/20240709/eb2fcfe1576a73ccc5df7756bcbb6f40.png",
+    "/uploads/images/20260318/44e7df90a3eabf322825a0877af3c45f.jpg"
+  ],
+  "pdfs": [
+    "/uploads/files/20260318/716dbb10c42564d1430cbd169014feef.pdf"
+  ]
+}

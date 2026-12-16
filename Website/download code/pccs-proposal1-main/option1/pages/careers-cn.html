@@ -257,92 +257,80 @@ html[lang="zh-CN"] .cr-jobs-intro { letter-spacing:.02em; }
 @media (max-width:680px) { .cr-jobs-header,.cr-job-empty { display:block; } .cr-jobs-intro { margin-top:24px; } .cr-job-empty-link { margin-top:28px; } .cr-job-browser,[data-job-browser] { display:block; } .cr-job-browser .cr-job-tools,[data-job-browser] .cr-job-tools { position:static; display:grid; grid-template-columns:1fr; padding:0 0 20px; } .cr-job-result { grid-template-columns:1fr 24px; gap:12px; } .cr-job-result-location { grid-column:1 / -1; } .cr-job-detail-body { display:block; } .cr-job-detail-body aside { margin-bottom:28px; } .cr-job-modal { padding:10px; } .cr-job-modal-panel { max-height:94vh; padding:28px 20px; border-radius:16px; } }
 
 /* ─────────────────────────────────────────────
-   4. VALUES — 4-column ruled grid
+   4. VALUES — PCCS acronym, matching Our Group
 ───────────────────────────────────────────── */
 .cr-values {
-  padding: clamp(72px, 9vw, 140px) 0;
-  border-bottom: 1px solid var(--line);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: clamp(88px, 11vw, 160px) clamp(24px, 5vw, 80px);
+  background: var(--green);
+  container-type: inline-size;
 }
-.cr-values-header {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(24px, 5vw, 100px);
-  align-items: end;
-  margin-bottom: clamp(48px, 6vw, 96px);
-}
+.cr-values-inner { max-width: 1840px; margin: 0 auto; }
+.cr-values-header { margin-bottom: clamp(48px, 6cqw, 96px); }
 .cr-values-kicker {
-  font-size: 12px;
+  font-size: clamp(11px, .8cqw, 14px);
   font-weight: 700;
   letter-spacing: .19em;
   text-transform: uppercase;
-  color: var(--green);
-  margin-bottom: 18px;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 22px;
 }
 .cr-values-h2 {
   font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
   font-weight: 300;
-  font-size: clamp(32px, 4.5vw, 86px);
-  line-height: 1.0;
-  letter-spacing: -.055em;
-  color: var(--ink);
+  font-size: clamp(28px, 4cqw, 72px);
+  line-height: 1.06;
+  letter-spacing: -.048em;
+  color: #fff;
+  max-width: 18em;
 }
 html[lang="zh-CN"] .cr-values-h2 { letter-spacing: 0; }
-
-.cr-values-intro {
-  font-size: clamp(16px, 1.3vw, 24px);
-  line-height: 1.55;
-  font-weight: 300;
-  color: var(--muted);
-  max-width: 28em;
-  align-self: end;
-}
-html[lang="zh-CN"] .cr-values-intro { letter-spacing: .02em; }
-
-/* grid */
 .cr-values-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
+  gap: 1px;
+  border: 1px solid rgba(255,255,255,.16);
 }
 .cr-value-item {
-  padding: clamp(28px, 3vw, 52px) clamp(20px, 2.5vw, 44px) clamp(28px, 3vw, 52px) 0;
-  border-right: 1px solid var(--line);
-  transition: background .3s;
+  padding: clamp(28px, 2.8cqw, 48px) clamp(22px, 2.2cqw, 38px);
+  border-right: 1px solid rgba(255,255,255,.16);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
-.cr-value-item:last-child {
-  border-right: none;
-}
-.cr-value-item + .cr-value-item {
-  padding-left: clamp(20px, 2.5vw, 44px);
-}
-.cr-value-item:hover {
-  background: #f9f9f8;
-}
-.cr-value-num {
-  display: block;
-  font-size: 11px;
+.cr-value-item:last-child { border-right: none; }
+.cr-value-letter {
+  font-size: clamp(48px, 6cqw, 108px);
   font-weight: 700;
-  letter-spacing: .17em;
-  color: var(--green);
-  text-transform: uppercase;
-  margin-bottom: clamp(20px, 2.5vw, 40px);
+  color: rgba(255,255,255,.14);
+  line-height: 1;
+  letter-spacing: -.05em;
 }
 .cr-value-name {
-  font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
-  font-weight: 300;
-  font-size: clamp(28px, 3vw, 56px);
-  line-height: .97;
-  letter-spacing: -.045em;
-  color: var(--ink);
-  margin-bottom: clamp(14px, 1.5vw, 24px);
+  font-size: clamp(17px, 1.5cqw, 27px);
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: -.02em;
 }
 html[lang="zh-CN"] .cr-value-name { letter-spacing: 0; }
 .cr-value-desc {
-  font-size: clamp(14px, 1.1vw, 20px);
-  line-height: 1.55;
-  color: var(--muted);
+  font-size: clamp(13px, 1cqw, 17px);
+  line-height: 1.58;
+  color: rgba(255,255,255,.7);
+  font-weight: 300;
 }
 html[lang="zh-CN"] .cr-value-desc { letter-spacing: .01em; }
+.cr-values-vision {
+  max-width: 48em;
+  margin-top: clamp(40px, 5cqw, 72px);
+  padding-top: clamp(28px, 3cqw, 44px);
+  border-top: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.52);
+  font-size: clamp(13px, 1.05cqw, 18px);
+  font-weight: 300;
+  line-height: 1.62;
+}
 
 /* ─────────────────────────────────────────────
    4. DISCIPLINES — horizontal drag rail
@@ -795,18 +783,15 @@ html[lang="zh-CN"] span.cr-zh { display: inline; }
   .cr-hero-card { max-width: min(440px, calc(100% - 48px)); }
 
   .cr-belief-grid { grid-template-columns: 1fr; gap: 24px; }
-  .cr-values-header { grid-template-columns: 1fr; gap: 20px; }
   .cr-values-grid { grid-template-columns: repeat(2, 1fr); }
-  /* value card grid border corrections at 2-col */
   .cr-value-item:nth-child(2) { border-right: none; }
   .cr-value-item:nth-child(3) {
-    border-right: 1px solid var(--line);
-    padding-left: 0;
-    border-top: 1px solid var(--line);
+    border-right: 1px solid rgba(255,255,255,.16);
+    border-top: 1px solid rgba(255,255,255,.16);
   }
   .cr-value-item:nth-child(4) {
     border-right: none;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(255,255,255,.16);
   }
 
   .cr-disciplines-header { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -839,21 +824,13 @@ html[lang="zh-CN"] span.cr-zh { display: inline; }
   .cr-belief-grid { grid-template-columns: 1fr; gap: 20px; }
   .cr-belief-lead { font-size: clamp(18px, 5.5vw, 26px); }
 
-  .cr-values-header { grid-template-columns: 1fr; gap: 16px; }
-  .cr-values-h2 { font-size: clamp(28px, 9vw, 48px); letter-spacing: -.035em; }
-  .cr-values-grid { grid-template-columns: 1fr; }
+  .cr-values-grid { grid-template-columns: 1fr; border: none; gap: 0; }
   .cr-value-item {
     border-right: none;
-    padding-right: 0;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--line);
-  }
-  .cr-value-item + .cr-value-item {
-    padding-left: 0;
     border-top: none;
+    border-bottom: 1px solid rgba(255,255,255,.16);
   }
   .cr-value-item:last-child { border-bottom: none; }
-  .cr-value-name { font-size: clamp(26px, 8.5vw, 40px); }
 
   .cr-disciplines-header { flex-direction: column; align-items: flex-start; gap: 12px; }
   .cr-disciplines-h2 { font-size: clamp(24px, 8vw, 40px); letter-spacing: -.03em; }
@@ -1006,53 +983,49 @@ html[lang="zh-CN"] .cr-hero.hero-stage .cr-hero-h1 { line-height:1.04; letter-sp
     </section>
 
     <!-- ──────────────────────────────────────────
-         4. VALUES — 4-column ruled grid
+         4. VALUES — PCCS acronym, matching Our Group
     ────────────────────────────────────────────── -->
     <section class="cr-values" aria-labelledby="cr-values-heading">
-
-      <div class="cr-values-header">
+      <div class="cr-values-inner">
+       <div class="cr-values-header">
         <div class="rv" style="--d:.06s;">
-          <p class="cr-values-kicker">
-            <span class="cr-zh" lang="zh-CN">我们的价值观</span>
-          </p>
-          <h2 class="cr-values-h2" id="cr-values-heading">
-            <span class="cr-zh" lang="zh-CN">我们坚守的四条。</span>
-          </h2>
+          <p class="cr-values-kicker">我们的价值观</p>
+          <h2 class="cr-values-h2" id="cr-values-heading">以人为本，传承永续。</h2>
         </div>
-        <p class="cr-values-intro rv" style="--d:.14s;">
-          <span class="cr-zh" lang="zh-CN">
-            这四项原则贯穿于我们的每一次决策——
-            从面料的甄选，到团队的组建。
-          </span>
-        </p>
-      </div>
+       </div>
 
-      <div class="cr-values-grid">
-        <article class="cr-value-item rv" style="--d:.08s;">
-          <span class="cr-value-num">01</span>
-          <h3 class="cr-value-name cr-zh" lang="zh-CN">热忱</h3>
-          <p class="cr-value-desc cr-zh" lang="zh-CN">我们解决问题，而非仅仅供货。</p>
+      <div class="cr-values-grid" role="list">
+        <article class="cr-value-item rv" style="--d:.08s;" role="listitem">
+          <span class="cr-value-letter" aria-hidden="true">P</span>
+          <h3 class="cr-value-name">热忱</h3>
+          <p class="cr-value-desc">别人只是供应，我们把它解决。</p>
         </article>
 
-        <article class="cr-value-item rv" style="--d:.15s;">
-          <span class="cr-value-num">02</span>
-          <h3 class="cr-value-name cr-zh" lang="zh-CN">用心</h3>
-          <p class="cr-value-desc cr-zh" lang="zh-CN">我们不将任何事情交给偶然。</p>
+        <article class="cr-value-item rv" style="--d:.15s;" role="listitem">
+          <span class="cr-value-letter" aria-hidden="true">C</span>
+          <h3 class="cr-value-name">关怀</h3>
+          <p class="cr-value-desc">我们不留任何侥幸。</p>
         </article>
 
-        <article class="cr-value-item rv" style="--d:.22s;">
-          <span class="cr-value-num">03</span>
-          <h3 class="cr-value-name cr-zh" lang="zh-CN">担当</h3>
-          <p class="cr-value-desc cr-zh" lang="zh-CN">我们坚守标准，每一个订单皆如此。</p>
+        <article class="cr-value-item rv" style="--d:.22s;" role="listitem">
+          <span class="cr-value-letter" aria-hidden="true">C</span>
+          <h3 class="cr-value-name">担当</h3>
+          <p class="cr-value-desc">一单接一单，守住标准。</p>
         </article>
 
-        <article class="cr-value-item rv" style="--d:.29s;">
-          <span class="cr-value-num">04</span>
-          <h3 class="cr-value-name cr-zh" lang="zh-CN">永续</h3>
-          <p class="cr-value-desc cr-zh" lang="zh-CN">我们在不透支未来的前提下持续发展。</p>
+        <article class="cr-value-item rv" style="--d:.29s;" role="listitem">
+          <span class="cr-value-letter" aria-hidden="true">S</span>
+          <h3 class="cr-value-name">永续</h3>
+          <p class="cr-value-desc">建设，但不花掉明天。</p>
         </article>
       </div>
 
+      <div class="cr-values-vision rv" style="--d:.36s;">
+        愿景 —— 一家让每位利益相关者都安心的永续企业集团。<br>
+        使命 —— 为更美好的世界而投资。
+      </div>
+
+      </div>
     </section>
 
     <!-- ──────────────────────────────────────────

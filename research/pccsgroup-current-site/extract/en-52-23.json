@@ -1,0 +1,60 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "Manufacturing",
+  "company_no": "Company No.280929-K",
+  "location_label": "Cambodia",
+  "subsidiary_icon": "/uploads/images/20240715/e4c9b69a9cfe1e04f8cc8559f0adbeea.png",
+  "name_h1": "Thirty Three Apparels (Cambodia) Co. Ltd.",
+  "facts": [
+    {
+      "value": "5000m²",
+      "label": "Factory Built-up"
+    }
+  ],
+  "hero_image": "/uploads/images/20240711/a156729f203ad01f80e4186ea0f72f7e.png",
+  "mvv": [
+    {
+      "label": "Mission",
+      "text": "Better Products through Innovation."
+    },
+    {
+      "label": "Vision",
+      "text": "Best Choice for Our Customer."
+    },
+    {
+      "label": "Core Values",
+      "text": "Passion, Care, Commitment, Sustainability."
+    }
+  ],
+  "summary_paras": [
+    "Thirty Three Apparel Ltd. is one of PCCS Group's garment manufacturing factories in Cambodia, specializing in cost-effective mass production with a monthly capacity of 250,000 pieces, serving global sportswear and fast-fashion brands."
+  ],
+  "sections": [
+    {
+      "heading": "Our service",
+      "paragraphs": [
+        "Produce",
+        "A full range of knit and woven apparel for adults and children, including jackets, tracksuits, blouses, polo shirts, pajamas, and winter clothing."
+      ],
+      "images": []
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Address",
+        "Plot P2-067 and P2-068 Royal Group Phnom Penh Special Economic Zone, National Road No.4, Phnom Penh",
+        "TEL / FAX",
+        "+ 855 24 398 888 / +855 24 393 995",
+        "E-mail",
+        "Mr.KL Png / Email： klpng@pccsgroup.net"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240715/e4c9b69a9cfe1e04f8cc8559f0adbeea.png",
+    "/uploads/images/20240711/a156729f203ad01f80e4186ea0f72f7e.png"
+  ],
+  "pdfs": []
+}
