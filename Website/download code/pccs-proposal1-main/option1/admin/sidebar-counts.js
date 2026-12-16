@@ -8,8 +8,9 @@
     client.from('pccs_group_story').select('language, milestones'),
     client.from('pccs_group_leaders').select('language, id'),
     client.from('pccs_career_jobs').select('id', { count: 'exact', head: true }).eq('status', 'published'),
-    client.from('pccs_news_articles').select('id', { count: 'exact', head: true }).eq('status', 'published')
-  ]).then(([investors, faq, stories, leaders, careers, newsroom]) => {
+    client.from('pccs_news_articles').select('id', { count: 'exact', head: true }).eq('status', 'published'),
+    client.from('pccs_global_footprint_companies').select('id', { count: 'exact', head: true }).eq('published', true)
+  ]).then(([investors, faq, stories, leaders, careers, newsroom, footprint]) => {
     const data = investors.data;
     const counts = { annual: 0, quarterly: 0, governance: 0, agm: 0 };
     (data || []).forEach((row) => { if (counts[row.category] !== undefined) counts[row.category] += 1; });
@@ -29,5 +30,7 @@
     if (careerTotal) careerTotal.textContent = careers.count || 0;
     const newsroomTotal = document.querySelector('[data-newsroom-total]');
     if (newsroomTotal) newsroomTotal.textContent = newsroom.count || 0;
+    const footprintTotal = document.querySelector('[data-global-footprint-total]');
+    if (footprintTotal) footprintTotal.textContent = (footprint && footprint.count) || 0;
   });
 }());

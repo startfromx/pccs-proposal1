@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>PCCS Content Admin — Global Footprint</title>
+  <link rel="stylesheet" href="admin.css?v=26">
+</head>
+<body>
+  <section id="auth-screen" class="auth-screen"><div class="auth-card">
+    <p class="eyebrow">PCCS CONTENT ADMIN</p><h1>Sign in to edit content.</h1>
+    <p>Use the email and password created in Supabase Authentication.</p>
+    <form id="login-form"><label class="auth-field">Email<input id="login-email" type="email" required></label><label class="auth-field">Password<input id="login-password" type="password" required></label><button class="button button-primary" type="submit">Sign in</button></form>
+    <p id="login-status" class="status"></p>
+  </div></section>
+  <div id="admin-app" class="admin-app" hidden>
+    <aside class="sidebar"><div class="brand-mark"><span class="brand-symbol">△</span><span>PCCS<span class="brand-sub">Admin</span></span></div>
+      <nav class="sidebar-nav">
+        <p class="nav-label">Pages</p>
+        <a class="nav-item" href="./"><span class="nav-icon">▣</span>Home page <span class="nav-count" data-home-count></span></a>
+        <a class="nav-item" href="group.html?section=story"><span class="nav-icon">▤</span>Our Group <span class="nav-count" data-group-total></span></a>
+        <div class="nav-subitems"><a class="nav-subitem" href="group.html?section=story">Our Story <span class="nav-count" data-group-count="story"></span></a><a class="nav-subitem" href="group.html?section=leadership">Leadership <span class="nav-count" data-group-count="leadership"></span></a></div>
+        <a class="nav-item is-active" href="global-footprint.html"><span class="nav-icon">▦</span>Global Footprint <span class="nav-count" data-global-footprint-total></span></a>
+        <a class="nav-item" href="newsroom.html"><span class="nav-icon">▥</span>Newsroom <span class="nav-count" data-newsroom-total></span></a>
+        <a class="nav-item" href="careers.html"><span class="nav-icon">▤</span>Careers <span class="nav-count" data-career-total></span></a>
+        <div class="nav-subitems"><a class="nav-subitem" href="careers.html">Job openings</a></div>
+        <a class="nav-item" href="investors.html?category=annual"><span class="nav-icon">▧</span>Investors <span class="nav-count" data-investor-total></span></a>
+        <div class="nav-subitems"><a class="nav-subitem" data-investor-nav="annual" href="investors.html?category=annual">Annual <span class="nav-count" data-investor-count="annual"></span></a><a class="nav-subitem" data-investor-nav="quarterly" href="investors.html?category=quarterly">Quarterly <span class="nav-count" data-investor-count="quarterly"></span></a><a class="nav-subitem" data-investor-nav="governance" href="investors.html?category=governance">Governance <span class="nav-count" data-investor-count="governance"></span></a><a class="nav-subitem" data-investor-nav="agm" href="investors.html?category=agm">AGM <span class="nav-count" data-investor-count="agm"></span></a></div>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span><span>Draft workspace</span></div>
+    </aside>
+    <main class="admin-main"><div class="topbar"><div class="breadcrumbs"><span>Global Footprint</span><b>/</b><strong id="breadcrumb-section">Header</strong></div><button class="user-chip" id="logout-button" type="button"><span class="user-avatar">P</span><span id="user-email">Admin</span><span>↪</span></button></div>
+      <header class="admin-header"><div><p class="eyebrow">GLOBAL FOOTPRINT</p><h1 id="page-title">Global Footprint.</h1><p class="intro">Manage the six country/region cards and 14 subsidiaries shown on the Our Group pages.</p></div><a class="view-site" href="../pages/group.html">View website ↗</a></header>
+      <section class="toolbar"><div class="language-tabs" role="tablist"><button class="language-tab is-active" data-language="en" type="button">English</button><button class="language-tab" data-language="zh" type="button">中文</button></div><div class="actions"><button class="button button-secondary" id="reset-button" type="button">Reset</button><button class="button button-primary" id="save-button" type="button">Save</button></div></section>
+      <div class="group-tabs" role="tablist"><button class="group-tab is-active" data-section="header" type="button">Header</button><button class="group-tab" data-section="countries" type="button">Countries</button><button class="group-tab" data-section="companies" type="button">Companies</button></div>
+
+      <section id="header-editor" class="editor">
+        <div class="editor-heading"><div><p class="eyebrow">GLOBAL FOOTPRINT / HEADER</p><h2>Section header</h2><p class="editor-note">Kicker, headline and description shown above the six country cards.</p></div></div>
+        <div class="group-form">
+          <label>Kicker<input id="header-kicker"></label>
+          <label>Headline (use blank line for line break)<textarea id="header-headline" rows="3"></textarea></label>
+          <label>Description<textarea id="header-description" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section id="countries-editor" class="editor" hidden>
+        <div class="editor-heading"><div><p class="eyebrow">GLOBAL FOOTPRINT / COUNTRIES</p><h2>Country cards</h2><p class="editor-note">One row per country or region card. Slug is used in URLs and should not change after first save.</p></div><button class="button button-add" id="add-country" type="button">+ Add country</button></div>
+        <div class="group-form"><div id="country-list" class="milestone-list"></div></div>
+      </section>
+
+      <section id="companies-editor" class="editor" hidden>
+        <div class="editor-heading"><div><p class="eyebrow">GLOBAL FOOTPRINT / COMPANIES</p><h2>Subsidiary rows</h2><p class="editor-note">Ordered first by country, then by sort order within that country.</p></div><button class="button button-add" id="add-company" type="button">+ Add company</button></div>
+        <div class="group-form"><div id="company-list" class="leader-list"></div></div>
+      </section>
+
+      <p id="status" class="status"></p>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
+  <script src="supabase-config.js"></script>
+  <script src="sidebar-counts.js?v=5"></script>
+  <script src="global-footprint.js?v=1"></script>
+  <script src="admin-publish.js?v=2"></script>
+</body></html>
