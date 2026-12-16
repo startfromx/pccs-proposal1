@@ -1,0 +1,77 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "制造行业",
+  "company_no": "Company No.280929-K",
+  "location_label": "中国 · 苏州",
+  "subsidiary_icon": "/uploads/images/20240618/e8e0cde56a6019c4dce1cf7f171ee1d2.png",
+  "name_h1": "成工业制衣（苏州）有限公司",
+  "facts": [
+    {
+      "value": "15,096m²",
+      "label": "厂房规模"
+    },
+    {
+      "value": "2005",
+      "label": "成立于"
+    }
+  ],
+  "hero_image": "/uploads/images/20241212/8be579aeef50ca7b66337c89f0ce8e44.png",
+  "mvv": [
+    {
+      "label": "使命",
+      "text": "发展与创新永远在路上"
+    },
+    {
+      "label": "愿景",
+      "text": "配合高尚的客人，制作高端的产品"
+    },
+    {
+      "label": "核心价值观",
+      "text": "以人为本，传承永续"
+    }
+  ],
+  "summary_paras": [
+    "PCCS集团的全球扩张计划已引导集团在2005年3月18日在中国江苏吴江市成立了成工业制衣（苏州）有限公司。工厂有着15,096.00平方米的厂房。",
+    "成工业制衣（苏州）有限公司成立至今,专业从事运动类服装超过10年经验，提供全面的各种以品牌服务给客户，无论在品质把控,还是客户体验度，我们为客户提供高效完整的服务。"
+  ],
+  "sections": [
+    {
+      "heading": "我们的服务",
+      "paragraphs": [
+        "成衣开发/加工/大货 / 擅长于运动类针织服装",
+        "包括但不限于 ：上衣，短裤，运动服，衬衫，裤子，童装"
+      ],
+      "images": []
+    },
+    {
+      "heading": "我们的优势",
+      "paragraphs": [
+        "职工人数470名,",
+        "生产线： 8条长线8条短线",
+        "（含4条样衣生产线）",
+        "最大产能：800名员工/16条生产线"
+      ],
+      "images": []
+    },
+    {
+      "heading": "联系我们",
+      "paragraphs": [
+        "地址",
+        "江苏省苏州市吴江区震泽镇頔塘路2188号",
+        "电话 / 传真",
+        "+86 0512-6378 6288 / 0512-63786566",
+        "市场部",
+        "联系人：Lucy Lu \n邮箱：lucylu@pccsgroup.net \n电话：0512-63786288 (ext288)",
+        "财务部",
+        "联系人：Phua Chee How \n邮箱：chphua@pccsgroup.net \n电话：0512-63786288 (ext812)"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240618/e8e0cde56a6019c4dce1cf7f171ee1d2.png",
+    "/uploads/images/20241212/8be579aeef50ca7b66337c89f0ce8e44.png"
+  ],
+  "pdfs": []
+}

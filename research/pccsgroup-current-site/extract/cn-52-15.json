@@ -1,0 +1,54 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "制造行业",
+  "company_no": "Company No.280929-K",
+  "location_label": "中国 · 香港",
+  "subsidiary_icon": "/uploads/images/20240618/3e4614886d17e8ad5fffc79c5666988b.png",
+  "name_h1": "成工业（香港）有限公司",
+  "facts": [],
+  "hero_image": "/cn/public/uploads/images/20240726/3c6edd151cac436ac7a47fb6d3d97ba6.jpg",
+  "mvv": [
+    {
+      "label": "使命",
+      "text": "发展与创新永远在路上"
+    },
+    {
+      "label": "愿景",
+      "text": "配合高尚的客人，制作高端的产品"
+    },
+    {
+      "label": "核心价值观",
+      "text": "以人为本，传承永续"
+    }
+  ],
+  "summary_paras": [
+    "该公司于2002年3月20日在香港注册成立，其主要业务范围包括代理服务、服装贸易和投资持有"
+  ],
+  "sections": [
+    {
+      "heading": "我们的服务",
+      "paragraphs": [
+        "进出口交易便利化、代理服务、加工作业、产品创新开发、大数据管理等"
+      ],
+      "images": []
+    },
+    {
+      "heading": "联系我们",
+      "paragraphs": [
+        "地址",
+        "中国香港九龍尖沙咀廣東道30號新港中心第一座八樓01-06室828號房",
+        "电话",
+        "+852 3959 8228",
+        "Email",
+        "Mr. Chan Fook Chang /Email：dannychan@pccsgroup.net Mr. Sim Sian Ling: slsim@pccsgroup.net"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240618/3e4614886d17e8ad5fffc79c5666988b.png",
+    "/cn/public/uploads/images/20240726/3c6edd151cac436ac7a47fb6d3d97ba6.jpg"
+  ],
+  "pdfs": []
+}

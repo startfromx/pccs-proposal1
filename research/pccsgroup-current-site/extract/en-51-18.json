@@ -1,0 +1,78 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "Manufacturing",
+  "company_no": "Company No.280929-K",
+  "location_label": "Suzhou",
+  "subsidiary_icon": "/uploads/images/20240618/e8e0cde56a6019c4dce1cf7f171ee1d2.png",
+  "name_h1": "PCCS Garments (Suzhou) Ltd.",
+  "facts": [
+    {
+      "value": "15,096m²",
+      "label": "Factory Built-up"
+    },
+    {
+      "value": "2005",
+      "label": "Since"
+    }
+  ],
+  "hero_image": "/uploads/images/20241212/8be579aeef50ca7b66337c89f0ce8e44.png",
+  "mvv": [
+    {
+      "label": "Mission",
+      "text": "Development and innovation are always ongoing."
+    },
+    {
+      "label": "Vision",
+      "text": "Fit companion with noble customers, making high-end products."
+    },
+    {
+      "label": "Core Values",
+      "text": "Passion, Care, Commitment, Sustainability."
+    }
+  ],
+  "summary_paras": [
+    "The global expansion plan of PCCS Group Berhad has led to the formation of PCCS Garments (Suzhou) Limited in WuJiang, JiangSu Province, China, on 18th March 2005.",
+    "The garments manufacturing factory here has a total built-up area of around 15,096 square meters.",
+    "PCCS Garments (Suzhou) Ltd. has been involved in the manufacturing of sports apparel for over a decade.",
+    "The company is dedicated to achieving excellence in quality control and enhancing customer experience by delivering efficient services to our valued clients."
+  ],
+  "sections": [
+    {
+      "heading": "Our service",
+      "paragraphs": [
+        "We specialize in the manufacturing of different kinds of garments for export and domestic markets including jackets, shorts, tracksuits, sportswear, shirts, trousers, children wear and etc. Famous brands that we currently handle are PUMA, Lining，Decathlon, Beneunder and etc."
+      ],
+      "images": []
+    },
+    {
+      "heading": "Our strength",
+      "paragraphs": [
+        "Worker: 470",
+        "The production line: 8 long 8 short",
+        "(including 4 sample production line)",
+        "Maximum capacity: 800workers / 16productionlines"
+      ],
+      "images": []
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Address",
+        "No.2188 Ditang Rd, Zhenze Town, Wujiang District, Suzhou, Jiangsu, China",
+        "TEL / FAX",
+        "+86 0512-6378 6288 / 0512-63786566",
+        "Marketing Contact",
+        "Contact：Lucy Lu \nEmail：lucylu@pccsgroup.net \nTel：0512-63786288 (ext288)",
+        "Finance Contact",
+        "Contact：Phua Chee How \nEmail：chphua@pccsgroup.net \nTel：0512-63786288 (ext812)"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240618/e8e0cde56a6019c4dce1cf7f171ee1d2.png",
+    "/uploads/images/20241212/8be579aeef50ca7b66337c89f0ce8e44.png"
+  ],
+  "pdfs": []
+}

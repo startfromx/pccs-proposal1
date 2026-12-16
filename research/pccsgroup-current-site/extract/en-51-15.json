@@ -1,0 +1,55 @@
+{
+  "parent_banner": "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+  "parent_label": "Manufacturing",
+  "company_no": "Company No.280929-K",
+  "location_label": null,
+  "subsidiary_icon": "/uploads/images/20240618/3e4614886d17e8ad5fffc79c5666988b.png",
+  "name_h1": "PCCS (Hong Kong) Ltd.",
+  "facts": [],
+  "hero_image": "/uploads/images/20240708/ffcb1fe29186a30b6f857a1194a6c514.png",
+  "mvv": [
+    {
+      "label": "Mission",
+      "text": "The pursuit of development and innovation is an ongoing journey."
+    },
+    {
+      "label": "Vision",
+      "text": "Collaborate with esteemed clientele to develop premium products."
+    },
+    {
+      "label": "Core Values",
+      "text": "Passion, Care, Commitment, Sustainability."
+    }
+  ],
+  "summary_paras": [
+    "The company was incorporated in Hong Kong on 20 March 2002. Its primary activities include providing agency services, trading garments, and holding investments"
+  ],
+  "sections": [
+    {
+      "heading": "Our service",
+      "paragraphs": [
+        "Facilitation of import and export transactions, agency services, processing operations, product innovation and development, as well as big data management"
+      ],
+      "images": []
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Address",
+        "Office 828, Unit 01-06, 8/Floor, Tower 1, Silvercord, Tsim Sha Tsui, Kowloon, Hong Kong, China",
+        "TEL",
+        "+852 3959 8228",
+        "Contact",
+        "Mr. Chan Fook Chang /Email：dannychan@pccsgroup.net",
+        "Mr. Sim Sian Ling /Email： slsim@pccsgroup.net"
+      ],
+      "images": []
+    }
+  ],
+  "all_article_images": [
+    "/uploads/images/20240708/36af3c244def845dd8502fdb6b852811.jpg",
+    "/uploads/images/20240618/3e4614886d17e8ad5fffc79c5666988b.png",
+    "/uploads/images/20240708/ffcb1fe29186a30b6f857a1194a6c514.png"
+  ],
+  "pdfs": []
+}
