@@ -30,9 +30,9 @@ const STORAGE_PREFIX = 'global-footprint';
 const UPLOADS = [
   { slug: 'pccs-garments-suzhou',         file: 'sgl-pccs-garments-suzhou-2048.webp' },
   { slug: 'pccs-garments-shandong',       file: 'sgl-pccs-garments-shandong-2048.webp' },
-  { slug: 'thirty-three-shanghai',        file: 'thirty-three.png' },
+  { slug: 'thirty-three-shanghai',        file: 'thirty-three-2048.webp' },
   { slug: 'wan-he-da-manufacturing',      file: 'whd-2048.webp' },
-  { slug: 'thirty-three-apparels-cambodia', file: 'thirty-three.png' },
+  { slug: 'thirty-three-apparels-cambodia', file: 'thirty-three-2048.webp' },
   { slug: 'beauty-silk-screen',           file: 'bs-2048.webp' },
   { slug: 'perfect-seamless-garment',     file: 'pg-perfect-seamless-2048.webp' },
   { slug: 'binh-thuan-nha-be',            file: 'nhabe-corporation.png' },
