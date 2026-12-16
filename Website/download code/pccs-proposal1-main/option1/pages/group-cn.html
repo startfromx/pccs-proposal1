@@ -364,6 +364,14 @@
       aspect-ratio: 16 / 9;
       flex: none;
     }
+    /* At desktop, non-primary cards are half the primary's width;
+       use a taller ratio so their image height matches the primary's
+       (prevents head-cropping on the La Prima and EZFY photos). */
+    @media (min-width: 1101px) {
+      .onesys-card:not(.onesys-card--primary) .onesys-card-img {
+        aspect-ratio: 8 / 9;
+      }
+    }
     .onesys-card-img img {
       width: 100%; height: 100%;
       object-fit: cover;
