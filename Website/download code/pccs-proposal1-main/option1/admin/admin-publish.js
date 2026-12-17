@@ -71,6 +71,22 @@
     return resp.json();
   }
 
+  function setButtonState(button, loading, label) {
+    button.classList.toggle('is-loading', !!loading);
+    let labelEl = button.querySelector('.publish-widget-label');
+    if (!labelEl) {
+      button.textContent = '';
+      const spinner = document.createElement('span');
+      spinner.className = 'publish-widget-spinner';
+      spinner.setAttribute('aria-hidden', 'true');
+      labelEl = document.createElement('span');
+      labelEl.className = 'publish-widget-label';
+      button.appendChild(spinner);
+      button.appendChild(labelEl);
+    }
+    labelEl.textContent = label;
+  }
+
   function setStatusLine(text) {
     const widget = document.querySelector('.publish-widget');
     if (!widget) return;
@@ -118,9 +134,9 @@
 
   async function onPublish(ev) {
     const button = ev.currentTarget;
-    const originalLabel = button.textContent;
+    const originalLabel = (button.querySelector('.publish-widget-label') || button).textContent;
     button.disabled = true;
-    button.textContent = 'Publishing…';
+    setButtonState(button, true, 'Publishing…');
     setStatusLine('Sending publish signal to GitHub…');
 
     let token;
@@ -136,13 +152,13 @@
       }
     } catch (err) {
       button.disabled = false;
-      button.textContent = originalLabel;
+      setButtonState(button, false, originalLabel);
       setStatusLine('✗ ' + err.message);
       return;
     }
 
     const triggeredAtMs = Date.now();
-    button.textContent = 'Building…';
+    setButtonState(button, true, 'Building…');
     setStatusLine('Build queued… (usually ~1–2 min)');
 
     const { conclusion, htmlUrl } = await pollUntilDone(token, triggeredAtMs, (phase, url) => {
@@ -158,21 +174,21 @@
           description: 'Timestamp of last successful Publish (admin UI)'
         });
       } catch { /* ignore timestamp write failure */ }
-      button.textContent = '✓ Done!';
+      setButtonState(button, false, '✓ Done!');
       setStatusLine('Site updated.');
       await updateLabel();
       window.setTimeout(() => {
         button.disabled = false;
-        button.textContent = originalLabel;
+        setButtonState(button, false, originalLabel);
         setStatusLine('');
       }, 3000);
     } else if (conclusion === 'timeout') {
       button.disabled = false;
-      button.textContent = originalLabel;
+      setButtonState(button, false, originalLabel);
       setStatusLine('⚠ Still running after 10 min — check Actions tab' + (htmlUrl ? '.' : '.'));
     } else {
       button.disabled = false;
-      button.textContent = originalLabel;
+      setButtonState(button, false, originalLabel);
       setStatusLine('✗ Build ' + conclusion + ' — check Actions tab.');
     }
   }
