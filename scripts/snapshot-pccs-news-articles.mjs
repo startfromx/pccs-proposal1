@@ -7,6 +7,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 const SITE_ROOT = 'Website/download code/pccs-proposal1-main/option1';
 const OUTPUT_JSON = `${SITE_ROOT}/content/news-articles.json`;
+const SETTINGS_OUTPUT_JSON = `${SITE_ROOT}/content/newsroom-settings.json`;
 const CMS_DISK_ROOT = `${SITE_ROOT}/assets/cms`;
 const CMS_PUBLIC_PREFIX = '../assets/cms'; // relative to pages/*.html
 const STORAGE_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/pccs-media/`;
@@ -88,6 +89,26 @@ if (!data || data.length === 0) {
   process.exit(1);
 }
 
+const { data: settingsRow, error: settingsError } = await supabase
+  .from('pccs_settings')
+  .select('value')
+  .eq('key', 'newsroom_visible_categories')
+  .maybeSingle();
+
+if (settingsError || !settingsRow) {
+  console.error('newsroom_visible_categories query failed. Run option1/scripts/seed-newsroom-visible-categories.sql first:', settingsError || 'row not found');
+  process.exit(1);
+}
+
+let visibleCategories;
+try {
+  visibleCategories = JSON.parse(settingsRow.value || '[]');
+  if (!Array.isArray(visibleCategories)) throw new Error('value is not a JSON array');
+} catch (error) {
+  console.error('newsroom_visible_categories contains invalid JSON:', error.message);
+  process.exit(1);
+}
+
 const mirrored = [];
 for (const row of data) {
   const copy = { ...row };
@@ -99,8 +120,11 @@ for (const row of data) {
 
 await mkdir(dirname(OUTPUT_JSON), { recursive: true });
 await writeFile(OUTPUT_JSON, JSON.stringify(mirrored, null, 2) + '\n');
+// Object format leaves room for future public newsroom settings without changing consumers.
+await writeFile(SETTINGS_OUTPUT_JSON, JSON.stringify({ newsroom_visible_categories: visibleCategories }, null, 2) + '\n');
 
 console.log(`Wrote ${mirrored.length} news-articles rows -> ${OUTPUT_JSON}`);
+console.log(`Wrote newsroom settings -> ${SETTINGS_OUTPUT_JSON}`);
 console.log(`  Images downloaded: ${downloaded}, cached: ${cached}, kept external: ${kept}, failed: ${failed}`);
 
 if (failed > 0) process.exit(2);
