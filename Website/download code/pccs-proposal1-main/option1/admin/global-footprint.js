@@ -21,7 +21,10 @@
     return { slug: '', modifier_class: '', card_number: '', sort_order: 0, location_en: '', location_zh: '', role_en: '', role_zh: '', published: true, _new: true };
   }
   function blankCompany() {
-    return { id: null, country_slug: '', sort_order: 0, unit_label_en: '', unit_label_zh: '', company_name: '', address_en: '', address_zh: '', logo_image_url: '', logo_alt: '', logo_variant: '', primary_link_en: '', primary_link_zh: '', website_url: '', show_detail_address: false, show_detail_phone: false, show_detail_email: false, published: true };
+    return { id: null, country_slug: '', sort_order: 0, unit_label_en: '', unit_label_zh: '', company_name: '', address_en: '', address_zh: '', logo_image_url: '', logo_alt: '', logo_variant: '', primary_link_en: '', primary_link_zh: '', website_url: '', show_detail_address: false, show_detail_phone: false, show_detail_email: false, published: true, hero_image_url: '', documents: [] };
+  }
+  function blankDocument() {
+    return { label_en: '', label_zh: '', url: '', uploaded_at: null };
   }
 
   function showStatus(message, target = status) {
@@ -58,7 +61,15 @@
     }
     state.header = (headerResult.data && headerResult.data[0]) ? { ...blankHeader(), ...headerResult.data[0] } : blankHeader();
     state.countries = (countriesResult.data || []).map((row) => ({ ...blankCountry(), ...row, _new: false }));
-    state.companies = (companiesResult.data || []).map((row) => ({ ...blankCompany(), ...row }));
+    state.companies = (companiesResult.data || []).map((row) => {
+      const normalized = { ...blankCompany(), ...row };
+      if (typeof normalized.documents === 'string') {
+        try { normalized.documents = JSON.parse(normalized.documents); } catch { normalized.documents = []; }
+      }
+      if (!Array.isArray(normalized.documents)) normalized.documents = [];
+      normalized.documents = normalized.documents.map((doc) => ({ ...blankDocument(), ...(doc || {}) }));
+      return normalized;
+    });
     render();
     const total = state.countries.length + state.companies.length;
     showStatus(total ? `Loaded ${state.countries.length} countries and ${state.companies.length} companies from Supabase.` : 'Tables are empty. Add content and save to create the first rows.');
@@ -147,6 +158,16 @@
               '<label>Published<input type="checkbox" data-field="published"></label>' +
             '</section>' +
           '</div>' +
+          '<section class="leader-language-panel subsidiary-media-panel">' +
+            '<h3>Subsidiary detail page — hero image</h3>' +
+            '<label>Hero image<input type="file" data-media="hero-file" accept="image/*"></label>' +
+            '<div class="leader-image-preview" data-media="hero-preview"></div>' +
+            '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="hero_image_url" rows="2"></textarea></label>' +
+          '</section>' +
+          '<section class="leader-language-panel subsidiary-media-panel">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><h3 style="margin:0;">Subsidiary detail page — documents (PDF)</h3><button type="button" class="button button-add" data-media="add-doc">+ Add document</button></div>' +
+            '<div class="subsidiary-docs-list" data-media="docs-list"></div>' +
+          '</section>' +
         '</div>' +
         '<div class="leader-media-panel">' +
           '<label>Logo image<input type="file" accept="image/*"></label>' +
@@ -186,8 +207,90 @@
       bind('[data-field=show_detail_email]', 'show_detail_email');
       bind('[data-field=published]', 'published');
       bind('[data-field=logo_image_url]', 'logo_image_url');
+      bind('[data-field=hero_image_url]', 'hero_image_url');
 
-      const imagePreview = row.querySelector('.leader-image-preview');
+      const heroPreview = row.querySelector('[data-media="hero-preview"]');
+      if (company.hero_image_url) {
+        const image = document.createElement('img');
+        image.src = company.hero_image_url;
+        image.alt = company.company_name || 'Hero preview';
+        heroPreview.appendChild(image);
+        const span = document.createElement('span');
+        span.textContent = company.hero_image_url;
+        heroPreview.appendChild(span);
+      } else {
+        heroPreview.textContent = 'No hero image uploaded';
+      }
+      row.querySelector('input[data-media="hero-file"]').addEventListener('change', async (event) => {
+        if (!event.target.files[0]) return;
+        try {
+          const url = await uploadWebp(event.target.files[0], (company.company_name || company.country_slug || 'subsidiary') + '-hero');
+          company.hero_image_url = url;
+          showStatus('Hero image uploaded. Save to store the new URL.');
+          render();
+        } catch (error) {
+          showStatus('Hero image upload failed: ' + error.message);
+        }
+      });
+
+      const docsList = row.querySelector('[data-media="docs-list"]');
+      function renderDocs() {
+        docsList.replaceChildren();
+        company.documents.forEach((doc, docIndex) => {
+          const docRow = document.createElement('div');
+          docRow.className = 'subsidiary-doc-row';
+          docRow.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff;';
+          docRow.innerHTML =
+            '<label>Label (EN)<input data-doc-field="label_en"></label>' +
+            '<label>Label (中文)<input data-doc-field="label_zh"></label>' +
+            '<button type="button" class="row-remove" aria-label="Remove document" style="align-self:end;">×</button>' +
+            '<label style="grid-column:1/-1;">File (PDF)<input type="file" accept="application/pdf,.pdf" data-doc-file></label>' +
+            '<div data-doc-preview style="grid-column:1/-1;font-size:11px;color:#71717a;word-break:break-all;"></div>' +
+            '<label style="grid-column:1/-1;font-size:11px;color:#71717a;">Current URL<textarea data-doc-field="url" rows="2"></textarea></label>';
+          docRow.querySelector('[data-doc-field=label_en]').value = doc.label_en || '';
+          docRow.querySelector('[data-doc-field=label_zh]').value = doc.label_zh || '';
+          docRow.querySelector('[data-doc-field=url]').value = doc.url || '';
+          docRow.querySelector('[data-doc-preview]').textContent = doc.url ? doc.url : 'No file uploaded';
+          const bindDoc = (sel, prop) => {
+            const el = docRow.querySelector(sel);
+            el.addEventListener('input', (ev) => { doc[prop] = ev.target.value; });
+          };
+          bindDoc('[data-doc-field=label_en]', 'label_en');
+          bindDoc('[data-doc-field=label_zh]', 'label_zh');
+          bindDoc('[data-doc-field=url]', 'url');
+          docRow.querySelector('[data-doc-file]').addEventListener('change', async (event) => {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+              const url = await uploadDocument(file, company.company_name || company.country_slug || 'subsidiary');
+              doc.url = url;
+              doc.uploaded_at = new Date().toISOString();
+              showStatus('Document uploaded. Save to store the new URL.');
+              renderDocs();
+            } catch (error) {
+              showStatus('Document upload failed: ' + error.message);
+            }
+          });
+          docRow.querySelector('.row-remove').addEventListener('click', () => {
+            company.documents.splice(docIndex, 1);
+            renderDocs();
+          });
+          docsList.appendChild(docRow);
+        });
+        if (!company.documents.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:12px;color:#71717a;padding:8px 0;';
+          empty.textContent = 'No documents yet. Click “+ Add document” to add a PDF.';
+          docsList.appendChild(empty);
+        }
+      }
+      renderDocs();
+      row.querySelector('[data-media="add-doc"]').addEventListener('click', () => {
+        company.documents.push(blankDocument());
+        renderDocs();
+      });
+
+      const imagePreview = row.querySelector('.leader-media-panel .leader-image-preview');
       if (company.logo_image_url) {
         const image = document.createElement('img');
         image.src = company.logo_image_url;
@@ -197,7 +300,7 @@
         imagePreview.textContent = 'No logo uploaded';
       }
 
-      row.querySelector('input[type=file]').addEventListener('change', async (event) => {
+      row.querySelector('.leader-media-panel input[type=file]').addEventListener('change', async (event) => {
         if (!event.target.files[0]) return;
         try {
           const url = await uploadWebp(event.target.files[0], company.company_name || company.country_slug || 'logo');
@@ -208,7 +311,7 @@
           showStatus('Logo upload failed: ' + error.message);
         }
       });
-      row.querySelector('.row-remove').addEventListener('click', () => { state.companies.splice(index, 1); render(); });
+      row.querySelector('.leader-media-panel .row-remove').addEventListener('click', () => { state.companies.splice(index, 1); render(); });
       list.appendChild(row);
     });
   }
@@ -275,12 +378,36 @@
         show_detail_address: !!company.show_detail_address,
         show_detail_phone: !!company.show_detail_phone,
         show_detail_email: !!company.show_detail_email,
-        published: company.published !== false
+        published: company.published !== false,
+        hero_image_url: company.hero_image_url || '',
+        documents: Array.isArray(company.documents)
+          ? company.documents
+              .filter((doc) => doc && (doc.url || doc.label_en || doc.label_zh))
+              .map((doc) => ({
+                label_en: doc.label_en || '',
+                label_zh: doc.label_zh || '',
+                url: doc.url || '',
+                uploaded_at: doc.uploaded_at || null
+              }))
+          : []
       }));
       const { error: insertErr } = await client.from('pccs_global_footprint_companies').insert(rows);
       if (insertErr) throw insertErr;
     }
     showStatus('Global Footprint content saved to Supabase.');
+  }
+
+  async function uploadDocument(file, nameHint) {
+    const safeFolder = String(nameHint || 'subsidiary').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'subsidiary';
+    const originalName = String(file.name || 'document');
+    const extMatch = originalName.match(/\.([a-z0-9]+)$/i);
+    const ext = (extMatch ? extMatch[1] : 'pdf').toLowerCase();
+    const baseName = originalName.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'file';
+    const path = `global-footprint/${safeFolder}/documents/${Date.now()}-${baseName}.${ext}`;
+    const contentType = file.type || (ext === 'pdf' ? 'application/pdf' : 'application/octet-stream');
+    const { error } = await client.storage.from('pccs-media').upload(path, file, { contentType, upsert: true });
+    if (error) throw error;
+    return client.storage.from('pccs-media').getPublicUrl(path).data.publicUrl;
   }
 
   async function uploadWebp(file, nameHint) {
