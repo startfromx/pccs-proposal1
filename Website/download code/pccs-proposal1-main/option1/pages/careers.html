@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
 <link rel="stylesheet" href="../assets/css/fonts.css">
-<link rel="stylesheet" href="../assets/css/pccs.css?v=20261209-6">
+<link rel="stylesheet" href="../assets/css/pccs.css?v=20261217-badge-fix2">
 <link rel="stylesheet" href="../assets/css/pccs-pages.css">
 <style>
 /* =====================================================================
@@ -452,9 +452,16 @@ html[lang="zh-CN"] .cr-craft-h2 { letter-spacing: 0; }
   position: relative;
   border-radius: 28px;
   overflow: hidden;
-  aspect-ratio: 16 / 6.5;
-  min-height: 320px;
+  min-height: clamp(420px, 34vw, 620px);
   background: #0d1e17;
+  display: grid;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  gap: 24px;
+}
+.cr-cta-art {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
 }
 .cr-cta-img {
   position: absolute;
@@ -462,28 +469,27 @@ html[lang="zh-CN"] .cr-craft-h2 { letter-spacing: 0; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 60%;
+  object-position: 83% 50%;
   opacity: .72;
-  transform-origin: center;
+  transform-origin: 83% 50%;
   will-change: transform;
 }
 .cr-cta-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    130deg,
-    rgba(0, 40, 30, .64) 0%,
-    rgba(0, 0, 0, .22) 100%
+    90deg,
+    rgba(0, 40, 30, .28) 0%,
+    rgba(0, 0, 0, 0) 65%
   );
 }
 .cr-cta-inner {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: clamp(28px, 5.5vw, 90px);
+  padding: clamp(32px, 5vw, 80px);
 }
 .cr-cta-tagline {
   font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
@@ -492,7 +498,7 @@ html[lang="zh-CN"] .cr-craft-h2 { letter-spacing: 0; }
   line-height: 1.12;
   letter-spacing: -.038em;
   color: #fff;
-  max-width: 18em;
+  max-width: 16em;
   margin-bottom: clamp(24px, 3vw, 48px);
 }
 html[lang="zh-CN"] .cr-cta-tagline { letter-spacing: 0; line-height: 1.4; }
@@ -647,7 +653,7 @@ html[lang="zh-CN"] span.cr-zh { display: inline; }
 
   .cr-craft-grid { grid-template-columns: 1fr 1fr; }
 
-  .cr-cta-media { aspect-ratio: 16 / 7.5; border-radius: 22px; }
+  .cr-cta-media { border-radius: 22px; }
 }
 
 /* ─────────────────────────────────────────────
@@ -677,15 +683,27 @@ html[lang="zh-CN"] span.cr-zh { display: inline; }
   .cr-craft-h2 { font-size: clamp(24px, 7.5vw, 40px); letter-spacing: -.03em; }
 
   .cr-cta-media {
-    aspect-ratio: 3 / 4;
-    min-height: 400px;
+    min-height: 0;
     border-radius: 18px;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .cr-cta-art { grid-row: 1; aspect-ratio: 4 / 3; }
+  .cr-cta-img {
+    object-position: 100% 32%;
+    transform-origin: 100% 0%;
+    transform: none !important;
+  }
+  .cr-cta-overlay {
+    background: linear-gradient(90deg, rgba(0, 40, 30, .22), rgba(0, 0, 0, 0));
   }
   .cr-cta-inner {
+    grid-row: 2;
     justify-content: flex-end;
+    padding: clamp(28px, 6vw, 48px);
     padding-bottom: clamp(28px, 8vw, 56px);
   }
-  .cr-cta-tagline { font-size: clamp(22px, 7vw, 36px); }
+  .cr-cta-tagline { font-size: clamp(22px, 7vw, 36px); max-width: 100%; }
 
   .cr-footer-wrap { flex-direction: column; align-items: flex-start; gap: 28px; }
   .cr-footer-links { gap: 16px; }
@@ -1073,12 +1091,6 @@ html[lang="zh-CN"] .cr-hero.hero-stage .cr-hero-h1.cr-zh { display: block; }
     <section class="cr-cta rv" style="--d:.05s;" aria-labelledby="cr-cta-heading">
 
       <div class="cr-cta-media">
-        <img class="cr-cta-img"
-             src="../images/pccs-embroidery.webp"
-             alt="PCCS precision craft — embroidery at the heart of what we make"
-             loading="lazy">
-        <div class="cr-cta-overlay" aria-hidden="true"></div>
-
         <div class="cr-cta-inner">
           <p class="cr-cta-tagline" id="cr-cta-heading">
             <span class="cr-en">
@@ -1098,6 +1110,13 @@ html[lang="zh-CN"] .cr-hero.hero-stage .cr-hero-h1.cr-zh { display: block; }
             <span class="cr-zh" lang="zh-CN">查看招聘职位</span>
             <span class="cr-cta-btn-arrow" aria-hidden="true">&#8599;</span>
           </a>
+        </div>
+        <div class="cr-cta-art">
+          <img class="cr-cta-img"
+               src="../images/pccs-embroidery.webp"
+               alt="PCCS precision craft — embroidery at the heart of what we make"
+               loading="lazy">
+          <div class="cr-cta-overlay" aria-hidden="true"></div>
         </div>
       </div>
 
