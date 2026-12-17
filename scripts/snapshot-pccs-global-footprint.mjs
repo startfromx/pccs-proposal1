@@ -81,8 +81,25 @@ if (!header && countries.length === 0 && companies.length === 0) {
 
 const mirroredCompanies = [];
 for (const row of companies) {
-  const newUrl = await mirrorFile(row.logo_image_url);
-  mirroredCompanies.push({ ...row, logo_image_url: newUrl });
+  const newLogoUrl = await mirrorFile(row.logo_image_url);
+  const newHeroUrl = await mirrorFile(row.hero_image_url);
+  let docs = row.documents;
+  if (typeof docs === 'string') {
+    try { docs = JSON.parse(docs); } catch { docs = []; }
+  }
+  if (!Array.isArray(docs)) docs = [];
+  const mirroredDocs = [];
+  for (const doc of docs) {
+    if (!doc || typeof doc !== 'object') continue;
+    const mirroredUrl = await mirrorFile(doc.url);
+    mirroredDocs.push({
+      label_en: doc.label_en || '',
+      label_zh: doc.label_zh || '',
+      url: mirroredUrl || '',
+      uploaded_at: doc.uploaded_at || null
+    });
+  }
+  mirroredCompanies.push({ ...row, logo_image_url: newLogoUrl, hero_image_url: newHeroUrl || '', documents: mirroredDocs });
 }
 
 const out = {
