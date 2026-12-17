@@ -11,6 +11,21 @@
     return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  // Stored asset URLs (hero_image_url, document url) are written by the
+  // snapshot as paths relative to /pages/ (where the Group + Contact pages
+  // live). Detail pages are one level deeper at /shows/<country>/*.html, so
+  // '../assets/...' resolves wrong. Resolve against the JSON file's URL —
+  // same base used by group/contact — to get a correct absolute URL that
+  // works from any page depth.
+  function resolveAsset(url) {
+    if (!url) return url;
+    try {
+      return new URL(url, source).href;
+    } catch (e) {
+      return url;
+    }
+  }
+
   // Normalize both the current page path and a stored primary_link to the
   // shape `shows/<country>/<page>.html` so detail pages can be matched
   // regardless of host or relative prefix.
@@ -39,7 +54,7 @@
 
   function applyHero(company) {
     if (!heroImg || !company.hero_image_url) return;
-    heroImg.setAttribute('src', company.hero_image_url);
+    heroImg.setAttribute('src', resolveAsset(company.hero_image_url));
     if (company.company_name) heroImg.setAttribute('alt', company.company_name);
   }
 
@@ -67,7 +82,7 @@
     const heading = language === 'zh' ? '文件' : 'Documents';
     const links = docs.map((doc) => {
       if (!doc || !doc.url) return '';
-      return '<a class="sub-file-link" href="' + esc(doc.url) + '" target="_blank" rel="noopener noreferrer">' + esc(pickDocLabel(doc)) + '</a>';
+      return '<a class="sub-file-link" href="' + esc(resolveAsset(doc.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(pickDocLabel(doc)) + '</a>';
     }).filter(Boolean).join('');
     section.innerHTML = '<h2>' + esc(heading) + '</h2><div class="sub-files">' + links + '</div>';
     return section;
@@ -180,7 +195,7 @@
         docs.forEach((doc) => {
           const a = document.createElement('a');
           a.className = 'sub-file-link';
-          a.href = doc.url;
+          a.href = resolveAsset(doc.url);
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           a.textContent = pickDocLabel(doc);
