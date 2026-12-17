@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/pccs.css?v=20261217-badge-fix1">
   <link rel="stylesheet" href="../assets/css/pccs-pages.css">
+  <link rel="stylesheet" href="../assets/css/global-footprint.css?v=1">
   <style>
     .contact-page{background:#fff;color:var(--ink)}
     .contact-main{width:min(calc(100% - 2 * var(--page-pad)),var(--page-max));margin:0 auto;padding:clamp(120px,15vw,230px) 0 140px}
@@ -43,6 +44,7 @@
     .contact-copy-btn{display:inline-block;margin-top:14px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
     .contact-copy-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
     .contact-copy-btn.is-copied{background:var(--green);color:#fff;border-color:var(--green)}
+    .contact-main>.footprint-sec{width:100vw;margin-left:calc(50% - 50vw)}
     @media(max-width:760px){.contact-main{padding-top:110px;padding-bottom:90px}.contact-intro{margin-bottom:70px}.contact-grid,.contact-location{grid-template-columns:1fr;gap:0}.contact-card{min-height:0}.contact-location{margin-top:70px;gap:32px}.contact-location h2{margin-bottom:6px}.contact-note{margin-top:60px}}
   </style>
 </head>
@@ -69,9 +71,28 @@
       <article class="contact-card"><div class="contact-card-kicker">我们的集团</div><h2>找到对的团队。</h2><p>了解集团如何把设计、材料、制造、技术与交付串起来。</p><a href="group-cn.html">探索集团更多信息 <span aria-hidden="true">→</span></a></article>
     </section>
     <section class="contact-location" aria-labelledby="contact-location-title"><h2 id="contact-location-title">我们的总部。</h2><p><strong>PCCS Group Berhad（成工业集团）<br></strong>Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang<br>83000 Batu Pahat, Johor, Malaysia<br><button type="button" class="contact-copy-btn" data-copy-address="PCCS Group Berhad, Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia">复制地址</button><br><br>请发送邮件至 <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a>，相关部门会尽快与您联系。</p></section>
+    <section class="footprint-sec" id="footprint" aria-labelledby="footprint-h2">
+      <div class="footprint-wrap">
+        <div class="footprint-head">
+          <div>
+            <div class="footprint-kicker"></div>
+            <h2 class="footprint-h2" id="footprint-h2"></h2>
+          </div>
+          <p class="footprint-desc"></p>
+        </div>
+        <svg class="footprint-icon-sprite" aria-hidden="true" focusable="false">
+          <symbol id="fp-icon-address" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+          <symbol id="fp-icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92Z"></path></symbol>
+          <symbol id="fp-icon-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></symbol>
+          <symbol id="fp-icon-website" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></symbol>
+        </svg>
+        <div class="footprint-grid"></div>
+      </div>
+    </section>
     <p class="contact-note">如咨询产品开发与制造合作，请提供您的品牌、产品类别、目标市场及开发现状，以便我们精准对接、高效回复。</p>
   </main>
   <script src="../assets/js/pccs-home.js?v=20261209-14"></script>
+  <script src="../assets/js/global-footprint.js?v=3"></script>
   <script>
     document.addEventListener('click', function (event) {
       var btn = event.target.closest('[data-copy-address]');
