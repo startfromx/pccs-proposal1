@@ -1,7 +1,9 @@
 (function () {
   'use strict';
   const source = new URL('../../content/news-articles.json', document.currentScript.src).href;
+  const settingsSource = new URL('../../content/newsroom-settings.json', document.currentScript.src).href;
   let cachedArticlesPromise = null;
+  let cachedSettingsPromise = null;
   function fetchArticles() {
     if (!cachedArticlesPromise) {
       cachedArticlesPromise = fetch(source)
@@ -10,6 +12,14 @@
     }
     return cachedArticlesPromise;
   }
+  function fetchSettings() {
+    if (!cachedSettingsPromise) {
+      cachedSettingsPromise = fetch(settingsSource)
+        .then((response) => response.ok ? response.json() : null)
+        .catch(() => null);
+    }
+    return cachedSettingsPromise;
+  }
   const language = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
   const params = new URLSearchParams(window.location.search);
   const demoMode = params.get('demo') === '1';
@@ -17,6 +27,14 @@
     en: { all:'All', company:'Company News', people:'People', community:'Community & Sustainability', training:'Safety & Training', letters:'Letters & Reports', notice:'Special Announcements' },
     zh: { all:'全部', company:'集团动态', people:'人物故事', community:'公益与可持续发展', training:'安全与培训', letters:'公开信与报告', notice:'特别公告' }
   };
+  const knownCategories = [
+    { name:'Company News', value:'company' },
+    { name:'People', value:'people' },
+    { name:'Community & Sustainability', value:'community' },
+    { name:'Safety & Training', value:'training' },
+    { name:'Letters & Reports', value:'letters' },
+    { name:'Special Announcements', value:'notice' }
+  ];
   const regionCodes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
   const legacyCountryCodes={ group:'GROUP', malaysia:'MY', cambodia:'KH', china:'CN', vietnam:'VN' };
   const regionNames=typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames([language === 'zh' ? 'zh-CN' : 'en'],{ type:'region' }) : null;
@@ -124,7 +142,17 @@
     if (!feed) return;
     const tools = document.querySelector('.newsroom-tools');
     updateLanguageLinks('');
-    const allArticles = await loadArticles();
+    const [loadedArticles,settings] = await Promise.all([loadArticles(),fetchSettings()]);
+    const configuredNames=Array.isArray(settings?.newsroom_visible_categories) ? settings.newsroom_visible_categories : [];
+    const configuredCategories=configuredNames.map((name) => knownCategories.find((category) => category.name === name)).filter(Boolean);
+    const visibleCategories=configuredCategories.length ? configuredCategories : knownCategories;
+    const visibleValues=new Set(visibleCategories.map((category) => category.value));
+    const allArticles=loadedArticles.filter((row) => visibleValues.has(row.category));
+    const filterRow=document.querySelector('.newsroom-filter-row');
+    visibleCategories.forEach((category) => {
+      const button=element('button','newsroom-filter',labels()[category.value] || category.name);
+      button.type='button'; button.dataset.newsroomCategory=category.value; filterRow?.appendChild(button);
+    });
     const countrySelect=document.querySelector('[data-newsroom-country]'); populateCountryFilter(countrySelect, allArticles);
     let storedView = 'list';
     try { storedView = localStorage.getItem('pccs-newsroom-view') === 'grid' ? 'grid' : 'list'; } catch (error) { storedView = 'list'; }

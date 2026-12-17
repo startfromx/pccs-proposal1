@@ -369,6 +369,11 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .newsroom-check input { width:auto; margin-top:2px; }
 .newsroom-check span { display:grid; gap:2px; color:#18181b; font-size:12px; letter-spacing:0; text-transform:none; }
 .newsroom-check small { color:#71717a; font-size:11px; font-weight:400; }
+.newsroom-visibility-settings { margin-bottom:20px; }
+.newsroom-visibility-settings .editor-heading { align-items:center; }
+.newsroom-visibility-settings .editor-heading h2 { margin:0; font-size:22px; }
+.newsroom-category-checks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 20px; padding-top:22px; }
+.newsroom-category-checks .newsroom-check { padding:12px; border:1px solid var(--line); border-radius:8px; background:#fafafa; }
 .newsroom-form .newsroom-field-help { color:#777d79; font-size:10px; font-weight:400; line-height:1.4; letter-spacing:0; text-transform:none; }
 .newsroom-source-note { margin:0; color:#71717a; font-size:11px; line-height:1.5; }
 .newsroom-settings-actions { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
@@ -380,7 +385,7 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 @media (max-width:980px) { .leader-row-combined,.leadership-copy-grid,.leader-shared-fields,.leader-bilingual-fields { grid-template-columns:1fr; } }
 @media (max-width:1120px) { .newsroom-visual-editor { grid-template-columns:1fr; } .newsroom-settings { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); max-height:none; overflow:visible; } .newsroom-settings-actions { align-self:start; } }
 @media (max-width:760px) { .milestone-row,.leader-row,.investor-admin-row,.investor-admin-row-all,.career-admin-grid,.career-admin-copy-grid,.newsroom-admin-tools { grid-template-columns:1fr; } .investor-row-actions { flex-direction:row; } .career-admin-job-head { flex-wrap:wrap; } .career-admin-job-head strong { width:100%; } .newsroom-admin-row { grid-template-columns:54px minmax(0,1fr) 38px; } .newsroom-admin-thumb { width:54px; height:46px; } .newsroom-admin-meta,.newsroom-status { display:none; } .newsroom-admin-copy .newsroom-admin-mobile-date { display:block; } .newsroom-editor-toolbar { position:static; grid-template-columns:1fr auto; } .newsroom-language-tools { grid-column:1/-1; grid-row:2; flex-wrap:wrap; justify-content:center; } .newsroom-duplicate-language { min-width:0; } .newsroom-visual-editor { padding-top:16px; } .newsroom-settings { grid-template-columns:1fr; } .newsroom-canvas-note span:last-child { display:none; } .newsroom-visual-head { width:calc(100% - 32px); padding:48px 0 34px; } .newsroom-title-field textarea { font-size:clamp(42px,13vw,66px)!important; } .newsroom-cover-stage,.newsroom-cover-details,.newsroom-body-heading,.newsroom-blocks,.newsroom-block-toolbar { width:calc(100% - 32px); } .newsroom-cover-stage { min-height:220px; } .newsroom-cover-guidance { grid-template-columns:1fr; } .newsroom-cover-guidance > span:not(.newsroom-cover-dimensions) { justify-self:start; } .newsroom-cover-guidance small,.newsroom-cover-dimensions { grid-column:1; } .newsroom-body-editor { padding-top:40px; } .newsroom-block { padding-right:0; } .newsroom-block-actions { position:relative; display:flex; margin-top:8px; opacity:1; } .newsroom-block--image { width:100%; margin-right:0; margin-left:0; padding-right:0; } .newsroom-block-image .newsroom-block-main { grid-template-columns:1fr; } .newsroom-block-image .newsroom-block-main input { grid-column:1!important; } }
-@media (max-width:760px) { .newsroom-archive-import-body { grid-template-columns:1fr; } }
+@media (max-width:760px) { .newsroom-archive-import-body { grid-template-columns:1fr; } .newsroom-category-checks { grid-template-columns:1fr; } }
 .auth-screen { background: #fafafa; }
 .auth-card { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px #00000008; }
 .auth-card h1 { font-size: clamp(36px, 5vw, 52px); font-weight: 500; }
