@@ -253,5 +253,19 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
   }, { passive: true });
 })();
 </script>
+<script>
+(function(){
+  var back = document.querySelector('.sub-back');
+  if (!back) return;
+  var ref = document.referrer || '';
+  if (!/\/pages\/contact(-cn)?\.html/.test(ref)) return;
+  var isCN = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('zh') === 0;
+  back.setAttribute('href', isCN ? '../../pages/contact-cn.html' : '../../pages/contact.html');
+  var arrow = back.querySelector('.arrow');
+  back.textContent = '';
+  if (arrow) { back.appendChild(arrow); back.appendChild(document.createTextNode(' ')); }
+  back.appendChild(document.createTextNode(isCN ? '返回「联系我们」' : 'Back to Contact'));
+})();
+</script>
 </body>
 </html>
