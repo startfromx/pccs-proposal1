@@ -73,6 +73,96 @@
     return section;
   }
 
+  // ---------- Contact section ----------
+  const CONTACT_LABELS = {
+    en: { address:'Address', telephone:'Telephone', fax:'Fax', email:'Email', keyContacts:'Key contacts', contact:'Contact', phone:'Tel', mobile:'Mobile Phone' },
+    zh: { address:'地址', telephone:'电话', fax:'传真', email:'电邮', keyContacts:'主要联系人', contact:'联系人', phone:'电话', mobile:'手机' }
+  };
+
+  function telHref(value) {
+    const digits = String(value || '').replace(/[^+\d]/g, '');
+    return digits ? 'tel:' + digits : '';
+  }
+
+  function hasContactsPayload(company) {
+    const hasKC = Array.isArray(company.key_contacts) && company.key_contacts.length > 0;
+    return !!(company.telephone || company.fax || company.general_email || hasKC);
+  }
+
+  function findContactSection() {
+    if (!main) return null;
+    const sections = main.querySelectorAll('section.sub-sec');
+    for (const section of sections) {
+      const h2 = section.querySelector('h2');
+      if (h2 && /contact|联系|聯絡/i.test(h2.textContent || '')) return section;
+    }
+    return null;
+  }
+
+  function buildContactSection(company) {
+    const L = CONTACT_LABELS[language] || CONTACT_LABELS.en;
+    const parts = [];
+    const address = language === 'zh' ? (company.address_zh || company.address_en) : (company.address_en || company.address_zh);
+
+    // Primary card: address, telephone, fax, general email
+    const primaryRows = [];
+    if (address) primaryRows.push('<dt>' + esc(L.address) + '</dt><dd>' + esc(address) + '</dd>');
+    if (company.telephone) {
+      const href = telHref(company.telephone);
+      const inner = href ? '<a href="' + esc(href) + '">' + esc(company.telephone) + '</a>' : esc(company.telephone);
+      primaryRows.push('<dt>' + esc(L.telephone) + '</dt><dd>' + inner + '</dd>');
+    }
+    if (company.fax) primaryRows.push('<dt>' + esc(L.fax) + '</dt><dd>' + esc(company.fax) + '</dd>');
+    if (company.general_email) {
+      primaryRows.push('<dt>' + esc(L.email) + '</dt><dd><a href="mailto:' + esc(company.general_email) + '">' + esc(company.general_email) + '</a></dd>');
+    }
+    if (primaryRows.length) parts.push('<dl class="sub-contact-card">' + primaryRows.join('') + '</dl>');
+
+    // Key contacts
+    const kcs = Array.isArray(company.key_contacts) ? company.key_contacts : [];
+    if (kcs.length) {
+      const people = kcs.map((kc) => {
+        const role = language === 'zh' ? (kc.department_zh || kc.department_en) : (kc.department_en || kc.department_zh);
+        const name = language === 'zh' ? (kc.contact_name_zh || kc.contact_name_en) : (kc.contact_name_en || kc.contact_name_zh);
+        const metaBits = [];
+        if (name) metaBits.push(esc(L.contact) + '： ' + esc(name));
+        if (kc.email) metaBits.push(esc(L.email) + '： <a href="mailto:' + esc(kc.email) + '">' + esc(kc.email) + '</a>');
+        if (kc.phone) {
+          const href = telHref(kc.phone);
+          metaBits.push(esc(L.phone) + '：' + (href ? '<a href="' + esc(href) + '">' + esc(kc.phone) + '</a>' : esc(kc.phone)));
+        }
+        if (kc.mobile) {
+          const href = telHref(kc.mobile);
+          metaBits.push(esc(L.mobile) + '： ' + (href ? '<a href="' + esc(href) + '">' + esc(kc.mobile) + '</a>' : esc(kc.mobile)));
+        }
+        const roleHtml = role ? '<div class="sub-person-role">' + esc(role) + '</div>' : '';
+        const metaHtml = metaBits.length ? '<div class="sub-person-meta">' + metaBits.join(' <br>') + '</div>' : '';
+        return '<div class="sub-person">' + roleHtml + metaHtml + '</div>';
+      }).join('');
+      parts.push('<dl class="sub-contact-card"><dt>' + esc(L.keyContacts) + '</dt><dd class="sub-people">' + people + '</dd></dl>');
+    }
+
+    if (!parts.length) return null;
+    return '<div class="sub-contact">' + parts.join('') + '</div>';
+  }
+
+  function applyContacts(company) {
+    if (!main) return;
+    if (!hasContactsPayload(company)) return; // fallback: leave hand-coded content
+    const section = findContactSection();
+    if (!section) return;
+    const rendered = buildContactSection(company);
+    if (!rendered) return;
+    // Preserve the <h2> and the <section> wrapper; replace everything else.
+    const h2 = section.querySelector('h2');
+    section.setAttribute('data-subsidiary-contacts', '');
+    section.replaceChildren();
+    if (h2) section.appendChild(h2);
+    const container = document.createElement('div');
+    container.innerHTML = rendered;
+    while (container.firstChild) section.appendChild(container.firstChild);
+  }
+
   function applyDocuments(company) {
     if (!main) return;
     const docs = Array.isArray(company.documents) ? company.documents.filter((d) => d && d.url) : [];
@@ -129,6 +219,7 @@
       const company = matchCompany(data.companies);
       if (!company) return;
       applyHero(company);
+      applyContacts(company);
       applyDocuments(company);
     })
     .catch((err) => { console.error('subsidiary-media:', err); });

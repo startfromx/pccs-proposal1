@@ -21,10 +21,35 @@
     return { slug: '', modifier_class: '', card_number: '', sort_order: 0, location_en: '', location_zh: '', role_en: '', role_zh: '', published: true, _new: true };
   }
   function blankCompany() {
-    return { id: null, country_slug: '', sort_order: 0, unit_label_en: '', unit_label_zh: '', company_name: '', address_en: '', address_zh: '', logo_image_url: '', logo_alt: '', logo_variant: '', primary_link_en: '', primary_link_zh: '', website_url: '', show_detail_address: false, show_detail_phone: false, show_detail_email: false, published: true, hero_image_url: '', documents: [] };
+    return { id: null, country_slug: '', sort_order: 0, unit_label_en: '', unit_label_zh: '', company_name: '', address_en: '', address_zh: '', logo_image_url: '', logo_alt: '', logo_variant: '', primary_link_en: '', primary_link_zh: '', website_url: '', show_detail_address: false, show_detail_phone: false, show_detail_email: false, published: true, hero_image_url: '', documents: [], telephone: '', fax: '', general_email: '', key_contacts: [] };
   }
   function blankDocument() {
     return { label_en: '', label_zh: '', url: '', uploaded_at: null };
+  }
+  function blankKeyContact() {
+    return { department_en: '', department_zh: '', contact_name_en: '', contact_name_zh: '', email: '', phone: '', mobile: '' };
+  }
+
+  // Session-scoped set of company identifiers that the user has expanded.
+  // Fresh page load -> empty -> every card starts collapsed.
+  const EXPANDED_KEY = 'pccs-gf-expanded-companies';
+  function loadExpandedSet() {
+    try {
+      const raw = sessionStorage.getItem(EXPANDED_KEY);
+      if (!raw) return new Set();
+      const arr = JSON.parse(raw);
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch { return new Set(); }
+  }
+  function saveExpandedSet(set) {
+    try { sessionStorage.setItem(EXPANDED_KEY, JSON.stringify([...set])); } catch { /* ignore */ }
+  }
+  const expanded = loadExpandedSet();
+  function companyKey(company, fallbackIndex) {
+    if (company.id) return 'id:' + company.id;
+    if (company._localKey) return company._localKey;
+    company._localKey = 'new:' + fallbackIndex + ':' + Math.random().toString(36).slice(2, 8);
+    return company._localKey;
   }
 
   function showStatus(message, target = status) {
@@ -68,6 +93,11 @@
       }
       if (!Array.isArray(normalized.documents)) normalized.documents = [];
       normalized.documents = normalized.documents.map((doc) => ({ ...blankDocument(), ...(doc || {}) }));
+      if (typeof normalized.key_contacts === 'string') {
+        try { normalized.key_contacts = JSON.parse(normalized.key_contacts); } catch { normalized.key_contacts = []; }
+      }
+      if (!Array.isArray(normalized.key_contacts)) normalized.key_contacts = [];
+      normalized.key_contacts = normalized.key_contacts.map((kc) => ({ ...blankKeyContact(), ...(kc || {}) }));
       return normalized;
     });
     render();
@@ -120,9 +150,36 @@
       row.querySelector('[data-field=sort_order]').addEventListener('input', (event) => { country.sort_order = Number(event.target.value) || 0; });
       row.querySelector('[data-field=location_lang]').addEventListener('input', (event) => { country[`location_${lang}`] = event.target.value; });
       row.querySelector('[data-field=role_lang]').addEventListener('input', (event) => { country[`role_${lang}`] = event.target.value; });
-      row.querySelector('.row-remove').addEventListener('click', () => { state.countries.splice(index, 1); render(); });
+      row.querySelector('.row-remove').addEventListener('click', () => {
+        const attachedCount = country.slug
+          ? state.companies.filter((c) => c.country_slug === country.slug).length
+          : 0;
+        const message = 'Delete this country? This will also remove the ' + attachedCount + ' ' + (attachedCount === 1 ? 'company' : 'companies') + ' attached to it.';
+        if (!window.confirm(message)) return;
+        if (country.slug) {
+          state.companies = state.companies.filter((c) => c.country_slug !== country.slug);
+        }
+        state.countries.splice(index, 1);
+        render();
+      });
       list.appendChild(row);
     });
+  }
+
+  const DETAIL_ICON_SVG = {
+    address: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>',
+    phone: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92Z"></path></svg>',
+    email: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>',
+    website: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>',
+    eye: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>'
+  };
+
+  function detailIconRow(icon, field, labelText) {
+    return '<label class="gf-detail-row">' +
+      '<span class="gf-detail-icon" aria-hidden="true">' + icon + '</span>' +
+      '<input type="checkbox" data-field="' + field + '">' +
+      '<span class="gf-detail-label">' + escapeHtml(labelText) + '</span>' +
+    '</label>';
   }
 
   function renderCompanies() {
@@ -131,49 +188,81 @@
     const lang = state.language;
     const countryOptions = state.countries.map((c) => `<option value="${escapeAttr(c.slug)}">${escapeHtml(c.slug || '(unset)')}</option>`).join('');
     state.companies.forEach((company, index) => {
+      const key = companyKey(company, index);
+      const isExpanded = expanded.has(key);
       const row = document.createElement('div');
-      row.className = 'leader-row leader-row-combined';
+      row.className = 'leader-row leader-row-combined gf-card' + (isExpanded ? ' is-expanded' : ' is-collapsed');
+      row.dataset.companyKey = key;
+
+      const summaryLogo = company.logo_image_url
+        ? '<img class="gf-card-logo" src="' + escapeAttr(company.logo_image_url) + '" alt="' + escapeAttr(company.logo_alt || company.company_name || '') + '">'
+        : '<span class="gf-card-logo gf-card-logo--empty" aria-hidden="true">△</span>';
+      const summaryName = escapeHtml(company.company_name || '(unnamed company)');
+      const summaryCountry = escapeHtml(company.country_slug || '—');
+      const summarySort = escapeHtml(String(company.sort_order == null ? '' : company.sort_order));
+
       row.innerHTML =
-        '<div class="leader-profile-fields">' +
-          '<div class="leader-shared-fields">' +
-            '<label>Country<select data-field="country_slug"><option value="">(select)</option>' + countryOptions + '</select></label>' +
-            '<label>Sort order<input data-field="sort_order" type="number"></label>' +
-            '<label>Company name<input data-field="company_name"></label>' +
-            '<label>Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>' +
-            '<label>Logo alt text<input data-field="logo_alt"></label>' +
-            '<label>Website URL<input data-field="website_url"></label>' +
-          '</div>' +
-          '<div class="leader-bilingual-fields">' +
-            '<section class="leader-language-panel">' +
-              '<h3>' + (lang === 'zh' ? '中文' : 'English') + '</h3>' +
-              '<label>Unit label<input data-field="unit_label_lang"></label>' +
-              '<label>Address<textarea data-field="address_lang" rows="3"></textarea></label>' +
-              '<label>Primary link<input data-field="primary_link_lang"></label>' +
+        '<header class="gf-card-header" data-gf-toggle>' +
+          '<span class="gf-card-country" title="Country">' + summaryCountry + '</span>' +
+          '<span class="gf-card-sort" title="Sort order">#' + summarySort + '</span>' +
+          summaryLogo +
+          '<span class="gf-card-name">' + summaryName + '</span>' +
+          '<button type="button" class="gf-card-toggle" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" aria-label="' + (isExpanded ? 'Collapse company' : 'Expand company') + '"><span class="gf-card-chevron" aria-hidden="true">▾</span></button>' +
+        '</header>' +
+        '<div class="gf-card-body">' +
+          '<div class="leader-profile-fields">' +
+            '<div class="leader-shared-fields">' +
+              '<label>Country<select data-field="country_slug"><option value="">(select)</option>' + countryOptions + '</select></label>' +
+              '<label>Sort order<input data-field="sort_order" type="number"></label>' +
+              '<label>Company name<input data-field="company_name"></label>' +
+              '<label>Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>' +
+              '<label>Logo alt text<input data-field="logo_alt"></label>' +
+              '<label>Website URL<input data-field="website_url"></label>' +
+            '</div>' +
+            '<div class="leader-bilingual-fields">' +
+              '<section class="leader-language-panel">' +
+                '<h3>' + (lang === 'zh' ? '中文' : 'English') + '</h3>' +
+                '<label>Unit label<input data-field="unit_label_lang"></label>' +
+                '<label>Address<textarea data-field="address_lang" rows="3"></textarea></label>' +
+                '<label>Primary link<input data-field="primary_link_lang"></label>' +
+              '</section>' +
+              '<section class="leader-language-panel gf-detail-icons-panel">' +
+                '<h3>Detail icons</h3>' +
+                '<div class="gf-detail-rows">' +
+                  detailIconRow(DETAIL_ICON_SVG.address, 'show_detail_address', 'Address available') +
+                  detailIconRow(DETAIL_ICON_SVG.phone, 'show_detail_phone', 'Phone available') +
+                  detailIconRow(DETAIL_ICON_SVG.email, 'show_detail_email', 'Email available') +
+                  detailIconRow(DETAIL_ICON_SVG.eye, 'published', 'Published') +
+                '</div>' +
+              '</section>' +
+            '</div>' +
+            '<section class="leader-language-panel subsidiary-media-panel">' +
+              '<h3>Subsidiary detail page — hero image</h3>' +
+              '<label>Hero image<input type="file" data-media="hero-file" accept="image/*"></label>' +
+              '<div class="leader-image-preview" data-media="hero-preview"></div>' +
+              '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="hero_image_url" rows="2"></textarea></label>' +
             '</section>' +
-            '<section class="leader-language-panel">' +
-              '<h3>Detail icons</h3>' +
-              '<label><input type="checkbox" data-field="show_detail_address"> Address available</label>' +
-              '<label><input type="checkbox" data-field="show_detail_phone"> Phone available</label>' +
-              '<label><input type="checkbox" data-field="show_detail_email"> Email available</label>' +
-              '<label>Published<input type="checkbox" data-field="published"></label>' +
+            '<section class="leader-language-panel subsidiary-media-panel">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><h3 style="margin:0;">Subsidiary detail page — documents (PDF)</h3><button type="button" class="button button-add" data-media="add-doc">+ Add document</button></div>' +
+              '<div class="subsidiary-docs-list" data-media="docs-list"></div>' +
+            '</section>' +
+            '<section class="leader-language-panel subsidiary-contacts-panel">' +
+              '<h3>Contacts</h3>' +
+              '<div class="gf-contact-fields">' +
+                '<label>Telephone<input data-field="telephone" placeholder="+86 – 053 0209 5588"></label>' +
+                '<label>Fax<input data-field="fax" placeholder="+86 – 053 0209 0688"></label>' +
+                '<label>General email<input data-field="general_email" placeholder="info@example.com" type="email"></label>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;"><strong style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#52525b;">Key contacts</strong><button type="button" class="button button-add" data-contacts="add">+ Add department</button></div>' +
+              '<div class="gf-contacts-list" data-contacts="list"></div>' +
             '</section>' +
           '</div>' +
-          '<section class="leader-language-panel subsidiary-media-panel">' +
-            '<h3>Subsidiary detail page — hero image</h3>' +
-            '<label>Hero image<input type="file" data-media="hero-file" accept="image/*"></label>' +
-            '<div class="leader-image-preview" data-media="hero-preview"></div>' +
-            '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="hero_image_url" rows="2"></textarea></label>' +
-          '</section>' +
-          '<section class="leader-language-panel subsidiary-media-panel">' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><h3 style="margin:0;">Subsidiary detail page — documents (PDF)</h3><button type="button" class="button button-add" data-media="add-doc">+ Add document</button></div>' +
-            '<div class="subsidiary-docs-list" data-media="docs-list"></div>' +
-          '</section>' +
-        '</div>' +
-        '<div class="leader-media-panel">' +
-          '<label>Logo image<input type="file" accept="image/*"></label>' +
-          '<div class="leader-image-preview"></div>' +
-          '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="logo_image_url" rows="3"></textarea></label>' +
-          '<button class="row-remove" type="button" aria-label="Remove company"><span aria-hidden="true">×</span> Remove company</button>' +
+          '<div class="leader-media-panel">' +
+            '<label>Logo image<input type="file" accept="image/*"></label>' +
+            '<div class="leader-image-preview"></div>' +
+            '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="logo_image_url" rows="3"></textarea></label>' +
+            '<button class="row-remove" type="button" aria-label="Remove company"><span aria-hidden="true">×</span> Remove company</button>' +
+          '</div>' +
         '</div>';
 
       const bind = (selector, prop, transform) => {
@@ -196,6 +285,14 @@
       bind('[data-field=country_slug]', 'country_slug');
       bind('[data-field=sort_order]', 'sort_order', (v) => Number(v) || 0);
       bind('[data-field=company_name]', 'company_name');
+
+      // Keep the collapsed-card header text in sync as the user types.
+      const headerCountry = row.querySelector('.gf-card-country');
+      const headerSort = row.querySelector('.gf-card-sort');
+      const headerName = row.querySelector('.gf-card-name');
+      row.querySelector('[data-field=country_slug]').addEventListener('change', () => { headerCountry.textContent = company.country_slug || '—'; });
+      row.querySelector('[data-field=sort_order]').addEventListener('input', () => { headerSort.textContent = '#' + (company.sort_order == null ? '' : company.sort_order); });
+      row.querySelector('[data-field=company_name]').addEventListener('input', () => { headerName.textContent = company.company_name || '(unnamed company)'; });
       bind('[data-field=logo_variant]', 'logo_variant');
       bind('[data-field=logo_alt]', 'logo_alt');
       bind('[data-field=website_url]', 'website_url');
@@ -208,6 +305,50 @@
       bind('[data-field=published]', 'published');
       bind('[data-field=logo_image_url]', 'logo_image_url');
       bind('[data-field=hero_image_url]', 'hero_image_url');
+      bind('[data-field=telephone]', 'telephone');
+      bind('[data-field=fax]', 'fax');
+      bind('[data-field=general_email]', 'general_email');
+
+      // Key contacts repeater
+      const contactsList = row.querySelector('[data-contacts="list"]');
+      function renderContacts() {
+        contactsList.replaceChildren();
+        company.key_contacts.forEach((contact, contactIndex) => {
+          const cr = document.createElement('div');
+          cr.className = 'gf-contact-row';
+          cr.innerHTML =
+            '<label>Department (EN)<input data-contact="department_en"></label>' +
+            '<label>Department (中文)<input data-contact="department_zh"></label>' +
+            '<label>Contact name (EN)<input data-contact="contact_name_en"></label>' +
+            '<label>Contact name (中文)<input data-contact="contact_name_zh"></label>' +
+            '<label>Email<input data-contact="email" type="email"></label>' +
+            '<label>Phone<input data-contact="phone"></label>' +
+            '<label>Mobile<input data-contact="mobile"></label>' +
+            '<button type="button" class="row-remove" aria-label="Remove contact"><span aria-hidden="true">×</span></button>';
+          ['department_en','department_zh','contact_name_en','contact_name_zh','email','phone','mobile'].forEach((prop) => {
+            const el = cr.querySelector('[data-contact=' + prop + ']');
+            el.value = contact[prop] || '';
+            el.addEventListener('input', (ev) => { contact[prop] = ev.target.value; });
+          });
+          cr.querySelector('.row-remove').addEventListener('click', () => {
+            if (!window.confirm('Remove this contact row?')) return;
+            company.key_contacts.splice(contactIndex, 1);
+            renderContacts();
+          });
+          contactsList.appendChild(cr);
+        });
+        if (!company.key_contacts.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:12px;color:#71717a;padding:6px 0;';
+          empty.textContent = 'No key contacts yet. Click “+ Add department” to add one.';
+          contactsList.appendChild(empty);
+        }
+      }
+      renderContacts();
+      row.querySelector('[data-contacts="add"]').addEventListener('click', () => {
+        company.key_contacts.push(blankKeyContact());
+        renderContacts();
+      });
 
       const heroPreview = row.querySelector('[data-media="hero-preview"]');
       if (company.hero_image_url) {
@@ -311,7 +452,34 @@
           showStatus('Logo upload failed: ' + error.message);
         }
       });
-      row.querySelector('.leader-media-panel .row-remove').addEventListener('click', () => { state.companies.splice(index, 1); render(); });
+      row.querySelector('.leader-media-panel .row-remove').addEventListener('click', () => {
+        const name = company.company_name || company.country_slug || 'this company';
+        if (!window.confirm('Remove ' + name + ' permanently?')) return;
+        expanded.delete(key);
+        saveExpandedSet(expanded);
+        state.companies.splice(index, 1);
+        render();
+      });
+
+      // Collapsed-by-default toggle. Click anywhere on the header area (except
+      // on interactive elements the browser already handles) to toggle.
+      const header = row.querySelector('.gf-card-header');
+      const toggleButton = row.querySelector('.gf-card-toggle');
+      function setExpanded(next) {
+        row.classList.toggle('is-expanded', next);
+        row.classList.toggle('is-collapsed', !next);
+        toggleButton.setAttribute('aria-expanded', next ? 'true' : 'false');
+        toggleButton.setAttribute('aria-label', next ? 'Collapse company' : 'Expand company');
+        if (next) expanded.add(key); else expanded.delete(key);
+        saveExpandedSet(expanded);
+      }
+      header.addEventListener('click', (ev) => {
+        // Avoid toggling on accidental clicks inside future header controls.
+        const interactive = ev.target.closest('a, input, select, textarea');
+        if (interactive) return;
+        setExpanded(!row.classList.contains('is-expanded'));
+      });
+
       list.appendChild(row);
     });
   }
@@ -388,6 +556,22 @@
                 label_zh: doc.label_zh || '',
                 url: doc.url || '',
                 uploaded_at: doc.uploaded_at || null
+              }))
+          : [],
+        telephone: company.telephone || null,
+        fax: company.fax || null,
+        general_email: company.general_email || null,
+        key_contacts: Array.isArray(company.key_contacts)
+          ? company.key_contacts
+              .filter((kc) => kc && (kc.department_en || kc.department_zh || kc.contact_name_en || kc.contact_name_zh || kc.email || kc.phone || kc.mobile))
+              .map((kc) => ({
+                department_en: kc.department_en || '',
+                department_zh: kc.department_zh || '',
+                contact_name_en: kc.contact_name_en || '',
+                contact_name_zh: kc.contact_name_zh || '',
+                email: kc.email || '',
+                phone: kc.phone || '',
+                mobile: kc.mobile || ''
               }))
           : []
       }));

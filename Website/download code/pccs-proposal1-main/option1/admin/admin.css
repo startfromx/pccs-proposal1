@@ -406,3 +406,43 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
   .admin-header { padding-top: 32px; }
   .editor { padding: 18px; }
 }
+
+/* Global Footprint — collapsible company card */
+.gf-card { display:block; padding:0; overflow:hidden; }
+.gf-card-header { display:grid; grid-template-columns:auto auto 44px minmax(0,1fr) auto; align-items:center; gap:14px; padding:14px 18px; cursor:pointer; background:#fff; border-bottom:1px solid transparent; transition:background .12s; }
+.gf-card-header:hover { background:#fafafa; }
+.gf-card.is-expanded .gf-card-header { border-bottom-color:var(--line); background:#fafafa; }
+.gf-card-country { display:inline-flex; align-items:center; padding:3px 9px; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.gf-card-sort { color:#71717a; font-size:12px; font-variant-numeric:tabular-nums; }
+.gf-card-logo { width:36px; height:36px; object-fit:contain; border-radius:6px; border:1px solid var(--line); background:#fff; padding:3px; }
+.gf-card-logo--empty { display:grid; place-items:center; color:#a1a1aa; font-size:14px; }
+.gf-card-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#18181b; font-size:15px; font-weight:600; }
+.gf-card-toggle { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#52525b; cursor:pointer; padding:0; }
+.gf-card-toggle:hover { border-color:#18181b; color:#18181b; }
+.gf-card-chevron { display:inline-block; transition:transform .18s ease; font-size:14px; line-height:1; }
+.gf-card.is-expanded .gf-card-chevron { transform:rotate(180deg); }
+.gf-card-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,280px); gap:18px; padding:18px; }
+.gf-card.is-collapsed .gf-card-body { display:none; }
+
+/* Detail icons — iconified rows */
+.gf-detail-icons-panel .gf-detail-rows { display:grid; gap:4px; }
+.gf-detail-row { display:grid; grid-template-columns:24px 18px minmax(0,1fr); align-items:center; gap:10px; padding:7px 9px; border-radius:6px; cursor:pointer; margin:0; }
+.gf-detail-row:hover { background:#f4f4f5; }
+.gf-detail-row > .gf-detail-icon { color:var(--green); display:inline-flex; align-items:center; justify-content:center; }
+.gf-detail-row > input[type=checkbox] { width:18px; height:18px; margin:0; accent-color:var(--green); }
+.gf-detail-row > .gf-detail-label { color:#18181b; font-size:13px; letter-spacing:.02em; }
+
+/* Contacts panel */
+.subsidiary-contacts-panel .gf-contact-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.gf-contacts-list { display:grid; gap:10px; }
+.gf-contact-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) auto; gap:10px; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; align-items:end; }
+.gf-contact-row > label:nth-child(5), .gf-contact-row > label:nth-child(6), .gf-contact-row > label:nth-child(7) { grid-column:1/-1; }
+.gf-contact-row > .row-remove { grid-column:3; grid-row:1 / span 2; align-self:start; }
+
+@media (max-width:980px) {
+  .gf-card-body { grid-template-columns:1fr; }
+  .subsidiary-contacts-panel .gf-contact-fields { grid-template-columns:1fr; }
+  .gf-contact-row { grid-template-columns:1fr auto; }
+  .gf-contact-row > .row-remove { grid-column:2; grid-row:1 / span 1; }
+}
+
