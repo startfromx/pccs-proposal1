@@ -99,7 +99,30 @@ for (const row of companies) {
       uploaded_at: doc.uploaded_at || null
     });
   }
-  mirroredCompanies.push({ ...row, logo_image_url: newLogoUrl, hero_image_url: newHeroUrl || '', documents: mirroredDocs });
+  let keyContacts = row.key_contacts;
+  if (typeof keyContacts === 'string') {
+    try { keyContacts = JSON.parse(keyContacts); } catch { keyContacts = []; }
+  }
+  if (!Array.isArray(keyContacts)) keyContacts = [];
+  const normalizedKeyContacts = keyContacts.map((kc) => ({
+    department_en: (kc && kc.department_en) || '',
+    department_zh: (kc && kc.department_zh) || '',
+    contact_name_en: (kc && kc.contact_name_en) || '',
+    contact_name_zh: (kc && kc.contact_name_zh) || '',
+    email: (kc && kc.email) || '',
+    phone: (kc && kc.phone) || '',
+    mobile: (kc && kc.mobile) || ''
+  }));
+  mirroredCompanies.push({
+    ...row,
+    logo_image_url: newLogoUrl,
+    hero_image_url: newHeroUrl || '',
+    documents: mirroredDocs,
+    telephone: row.telephone || '',
+    fax: row.fax || '',
+    general_email: row.general_email || '',
+    key_contacts: normalizedKeyContacts
+  });
 }
 
 const out = {
