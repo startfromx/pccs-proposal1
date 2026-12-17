@@ -9,6 +9,17 @@
       <header class="admin-header"><div><p class="eyebrow">NEWSROOM</p><h1>Stories and updates.</h1><p class="intro">Create, translate, preview and publish PCCS articles.</p></div><a class="view-site" href="../pages/newsroom.html?demo=1" target="_blank">View design preview ↗</a></header>
       <section id="newsroom-list-view">
         <section class="toolbar"><div class="shared-record-note">Articles remain drafts until you publish them.</div><div class="actions"><button class="button button-secondary" id="reload-button" type="button">Reload</button><button class="button button-primary" id="new-article-button" type="button">+ New article</button></div></section>
+        <section class="editor newsroom-visibility-settings" aria-labelledby="newsroom-visibility-heading">
+          <div class="editor-heading"><div><p class="eyebrow">PUBLIC NEWSROOM</p><h2 id="newsroom-visibility-heading">Public newsroom categories</h2><p class="editor-note">Choose which article categories appear in the public filter and listing. This does not change article categories or direct article links.</p></div><button class="button button-primary" id="save-visible-categories" type="button">Save categories</button></div>
+          <div class="newsroom-category-checks" id="newsroom-visible-categories">
+            <label class="newsroom-check"><input type="checkbox" value="Company News"><span><strong>Company News</strong></span></label>
+            <label class="newsroom-check"><input type="checkbox" value="People"><span><strong>People</strong></span></label>
+            <label class="newsroom-check"><input type="checkbox" value="Community &amp; Sustainability"><span><strong>Community &amp; Sustainability</strong></span></label>
+            <label class="newsroom-check"><input type="checkbox" value="Safety &amp; Training"><span><strong>Safety &amp; Training</strong></span></label>
+            <label class="newsroom-check"><input type="checkbox" value="Letters &amp; Reports"><span><strong>Letters &amp; Reports</strong></span></label>
+            <label class="newsroom-check"><input type="checkbox" value="Special Announcements"><span><strong>Special Announcements</strong></span></label>
+          </div>
+        </section>
         <details class="editor newsroom-archive-import">
           <summary>Import previous Word archive</summary>
           <div class="newsroom-archive-import-body">
@@ -86,6 +97,6 @@
       <p id="status" class="status"></p>
     </main>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="https://cdn.jsdelivr.net/npm/mammoth@1.10.0/mammoth.browser.min.js"></script><script src="supabase-config.js"></script><script src="sidebar-counts.js?v=4"></script><script src="newsroom.js?v=14"></script><script src="admin-publish.js?v=2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script><script src="https://cdn.jsdelivr.net/npm/mammoth@1.10.0/mammoth.browser.min.js"></script><script src="supabase-config.js"></script><script src="sidebar-counts.js?v=4"></script><script src="newsroom.js?v=15"></script><script src="admin-publish.js?v=2"></script>
 </body>
 </html>

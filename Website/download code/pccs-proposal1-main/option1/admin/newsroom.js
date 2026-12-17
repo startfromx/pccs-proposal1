@@ -4,6 +4,8 @@
   const state = { articles:[], current:null, language:'en', search:'', year:'all', status:'all', importDraft:null };
   const $ = (selector) => document.querySelector(selector);
   const categoryLabels = { company:'Company News', people:'People', community:'Community & Sustainability', training:'Safety & Training', letters:'Letters & Reports', notice:'Special Announcements' };
+  /** TODO: source the complete category list from DB if categories become user-defined. */
+  const publicCategoryNames = ['Company News','People','Community & Sustainability','Safety & Training','Letters & Reports','Special Announcements'];
   const regionCodes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
   const legacyCountryCodes={ group:'GROUP', malaysia:'MY', cambodia:'KH', china:'CN', vietnam:'VN' };
   const regionNames=typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'],{ type:'region' }) : null;
@@ -146,6 +148,24 @@
     if (error) { showStatus('Newsroom table is not ready. Run content/supabase-pccs-newsroom.sql in Supabase first.'); state.articles=[]; updateYearFilter(); renderList(); return; }
     state.articles=(data || []).map((row) => ({ ...blank(), ...row, country:normalizeCountry(row.country), body_en:Array.isArray(row.body_en) ? row.body_en : [], body_zh:Array.isArray(row.body_zh) ? row.body_zh : [] })); updateYearFilter(); renderList();
   }
+  async function loadVisibleCategories() {
+    const result=await client.from('pccs_settings').select('value').eq('key','newsroom_visible_categories').maybeSingle();
+    let selected=publicCategoryNames;
+    if (!result.error && result.data?.value) {
+      try { const parsed=JSON.parse(result.data.value); if (Array.isArray(parsed) && parsed.length) selected=parsed; } catch { /* Invalid or empty settings safely show every category. */ }
+    }
+    document.querySelectorAll('#newsroom-visible-categories input[type="checkbox"]').forEach((input) => { input.checked=selected.includes(input.value); });
+    if (result.error) showStatus('Category visibility could not be loaded: ' + result.error.message,$('#status'),'error');
+  }
+  async function saveVisibleCategories() {
+    const button=$('#save-visible-categories');
+    const selected=[...document.querySelectorAll('#newsroom-visible-categories input[type="checkbox"]:checked')].map((input) => input.value);
+    button.disabled=true; button.textContent='Saving…';
+    const result=await client.from('pccs_settings').upsert({ key:'newsroom_visible_categories',value:JSON.stringify(selected),description:'Ordered category list shown on the public Newsroom',updated_at:new Date().toISOString() });
+    button.disabled=false; button.textContent='Save categories';
+    if (result.error) { showStatus('Category visibility save failed: ' + result.error.message,$('#status'),'error'); return; }
+    showStatus(selected.length ? 'Public newsroom categories saved. Publish to update the website.' : 'Empty selection saved. The public safety fallback will show all categories.');
+  }
   function updateYearFilter() {
     const select=$('#article-year-filter'); if (!select) return;
     const years=[...new Set(state.articles.map(eventYear).filter(Boolean))].sort((a,b) => Number(b)-Number(a));
@@ -262,11 +282,12 @@
     state.articles=state.articles.filter((article) => article.id !== row.id); updateYearFilter(); closeEditor(); showStatus('Article listing deleted. Uploaded images were kept.');
   }
 
-  function showAdmin(user) { $('#auth-screen').hidden=true; $('#auth-screen').style.display='none'; $('#admin-app').hidden=false; $('#admin-app').style.display=''; $('#user-email').textContent=user.email || 'Admin'; load(); }
+  function showAdmin(user) { $('#auth-screen').hidden=true; $('#auth-screen').style.display='none'; $('#admin-app').hidden=false; $('#admin-app').style.display=''; $('#user-email').textContent=user.email || 'Admin'; load(); loadVisibleCategories(); }
   populateCountrySelect();
   $('#login-form').addEventListener('submit',async (event) => { event.preventDefault(); const result=await client.auth.signInWithPassword({ email:$('#login-email').value,password:$('#login-password').value }); if (result.error) showStatus(result.error.message,$('#login-status')); else showAdmin(result.data.user); });
   $('#logout-button').addEventListener('click',async () => { await client.auth.signOut(); location.reload(); });
   $('#new-article-button').addEventListener('click',() => openEditor(blank())); $('#reload-button').addEventListener('click',load); $('#back-button').addEventListener('click',closeEditor);
+  $('#save-visible-categories').addEventListener('click',saveVisibleCategories);
   $('#archive-docx-folder').addEventListener('change',() => { const files=[...$('#archive-docx-folder').files].filter((file) => /\.docx$/i.test(file.name)); const skipped=files.filter((file) => /山东成益诚聘熟练机修/.test(file.name)).length; const button=$('#archive-docx-import'); button.disabled=!files.length; button.textContent=files.length ? 'Import ' + (files.length - skipped) + ' drafts' : 'Import drafts'; const progress=$('#archive-docx-progress'); progress.hidden=!files.length; if (files.length) { progress.dataset.state='ready'; progress.textContent=files.length + ' Word files selected' + (skipped ? ' · ' + skipped + ' vacancy will be skipped' : ''); } });
   $('#archive-docx-import').addEventListener('click',importArchive);
   $('#article-search').addEventListener('input',(event) => { state.search=event.target.value.trim(); renderList(); }); $('#article-year-filter').addEventListener('change',(event) => { state.year=event.target.value; renderList(); }); $('#article-status-filter').addEventListener('change',(event) => { state.status=event.target.value; renderList(); });
