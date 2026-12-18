@@ -54,6 +54,9 @@ jobs:
       - name: Snapshot pccs_news_articles from Supabase (+ mirror article images)
         run: node scripts/snapshot-pccs-news-articles.mjs
 
+      - name: Prerender per-article HTML pages (for Baidu SEO) + update sitemap
+        run: node scripts/generate-article-pages.mjs
+
       - name: Snapshot pccs_career_jobs from Supabase
         run: node scripts/snapshot-pccs-career-jobs.mjs
 

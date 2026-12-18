@@ -9,6 +9,11 @@
       existingFooter.remove();
     });
 
+    /* Prerendered article pages bake their own title/description/canonical
+       at build time (for Baidu). Skip the generic overrides below so JS
+       crawlers (e.g. Google) also see the per-article metadata. */
+    if (document.documentElement.dataset.pccsPrerendered === 'true') return;
+
     var base = 'https://startfromx.github.io/pccs-proposal1';
     var path = window.location.pathname;
     var file = path.split('/').pop() || 'index.html';
@@ -70,6 +75,11 @@
     var home = r + (isCnPage ? 'index-cn.html' : 'index.html');
     var langEn = sub ? englishFile : 'index.html';
     var langCn = sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html';
+    /* Prerendered article pages (article-<slug>-{en,cn}.html) advertise the
+       correct other-language filename via data attributes on <html>. */
+    var htmlDs = document.documentElement.dataset;
+    if (htmlDs.pccsArticleEn) langEn = htmlDs.pccsArticleEn;
+    if (htmlDs.pccsArticleCn) langCn = htmlDs.pccsArticleCn;
     var story   = home;
     var page = function(name) { return p + (isCnPage ? name.replace(/\.html$/, '-cn.html') : name); };
     var contact = page('contact.html');
