@@ -94,7 +94,16 @@
         'Sublimation Printing',
         'Screen Printing on Apparel',
         'Embroidery Services',
-        'Specialty Craft on Apparel'
+        'Specialty Craft on Apparel',
+        'Yoga Apparel Manufacturing',
+        "Women's Activewear OEM",
+        'Sports Bra Manufacturing',
+        'Training and Fitness Apparel',
+        'Cycling Jersey Manufacturing',
+        'Pro Cycling Team Kit OEM',
+        'Badminton Apparel Manufacturing',
+        'Table Tennis Apparel Manufacturing',
+        'Indoor Court Sports Apparel'
       ],
       numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 13000 },
       hasCredential: [
