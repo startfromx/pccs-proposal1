@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://startfromx.github.io/pccs-proposal1/</loc></url>
   <url><loc>https://startfromx.github.io/pccs-proposal1/index-cn.html</loc></url>
   <url><loc>https://startfromx.github.io/pccs-proposal1/pages/group.html</loc></url>
@@ -14,4 +14,6 @@
   <url><loc>https://startfromx.github.io/pccs-proposal1/pages/careers-cn.html</loc></url>
   <url><loc>https://startfromx.github.io/pccs-proposal1/pages/contact.html</loc></url>
   <url><loc>https://startfromx.github.io/pccs-proposal1/pages/contact-cn.html</loc></url>
+  <!-- articles:begin -->
+  <!-- articles:end -->
 </urlset>
