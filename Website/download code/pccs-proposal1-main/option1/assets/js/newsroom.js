@@ -123,7 +123,16 @@
     const raw=local(row, 'excerpt');
     return raw || excerptFromBody(row);
   }
-  function articleHref(slug) { return (language === 'zh' ? 'article-cn.html' : 'article.html') + '?slug=' + encodeURIComponent(slug) + (demoMode ? '&demo=1' : ''); }
+  function isSafeSlug(slug) { return typeof slug === 'string' && /^[a-z0-9][a-z0-9-]*$/i.test(slug); }
+  function articleHref(slug) {
+    // Prerendered per-article pages exist at pages/article-<slug>-<lang>.html.
+    // Fall back to the legacy query-string renderer for unexpected slug shapes,
+    // and keep the ?demo=1 query so demoMode previews still work.
+    if (isSafeSlug(slug) && !demoMode) {
+      return 'article-' + slug + '-' + (language === 'zh' ? 'cn' : 'en') + '.html';
+    }
+    return (language === 'zh' ? 'article-cn.html' : 'article.html') + '?slug=' + encodeURIComponent(slug) + (demoMode ? '&demo=1' : '');
+  }
   function updateLanguageLinks(slug) {
     const suffix = slug ? '?slug=' + encodeURIComponent(slug) + (demoMode ? '&demo=1' : '') : (demoMode ? '?demo=1' : '');
     document.querySelectorAll('.lang-btn[data-lang="en"]').forEach((link) => { if (/article|newsroom/.test(location.pathname)) link.href = (slug ? 'article.html' : 'newsroom.html') + suffix; });
