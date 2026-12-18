@@ -80,13 +80,31 @@
         { '@type': 'Country', name: 'Malaysia' },
         { '@type': 'Country', name: 'Cambodia' },
         { '@type': 'Country', name: 'China' },
-        { '@type': 'Country', name: 'Hong Kong' }
+        { '@type': 'Country', name: 'Vietnam' },
+        { '@type': 'Country', name: 'Hong Kong' },
+        { '@type': 'Country', name: 'Singapore' }
       ],
       knowsAbout: [
         'Technical Sportswear Manufacturing',
         'Performance Apparel OEM',
-        'Specialty Craft',
-        'Printing and Embroidery'
+        'Football Jersey Manufacturing',
+        'Sports Jersey OEM',
+        'Performance Base Layer Apparel',
+        'Seamless Garment Construction',
+        'Sublimation Printing',
+        'Screen Printing on Apparel',
+        'Embroidery Services',
+        'Specialty Craft on Apparel'
+      ],
+      numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 13000 },
+      hasCredential: [
+        { '@type': 'EducationalOccupationalCredential', name: 'Global Recycled Standard (GRS)' },
+        { '@type': 'EducationalOccupationalCredential', name: 'Recycled Claim Standard (RCS)' },
+        { '@type': 'EducationalOccupationalCredential', name: 'ZDHC Supplier to Zero' },
+        { '@type': 'EducationalOccupationalCredential', name: 'OEKO-TEX' },
+        { '@type': 'EducationalOccupationalCredential', name: 'ILO Better Factories Cambodia' },
+        { '@type': 'EducationalOccupationalCredential', name: 'Higgs FEM Verification' },
+        { '@type': 'EducationalOccupationalCredential', name: 'Science Based Targets initiative (SBTi)' }
       ],
       identifier: {
         '@type': 'PropertyValue',
