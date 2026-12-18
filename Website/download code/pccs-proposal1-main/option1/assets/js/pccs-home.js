@@ -187,7 +187,7 @@
           '<div class="foot-col"><h4 data-t="nav.investors">Investors</h4><a href="' + page('investors.html') + '#equity-story" data-t="foot.link.equitystory">Equity Story</a><a href="' + page('investors.html') + '#leadership" data-t="foot.link.leadership">Leadership</a><a href="' + page('investors.html') + '#documents" data-t="foot.link.documents">Reports &amp; Documents</a><a href="' + page('investors.html') + '#governance" data-t="foot.link.governance">Governance</a><a href="' + page('investors.html') + '#ir-contact" data-t="foot.link.ircontact">Investor Contact</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.careers">Careers</h4><a href="' + page('careers.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('careers.html') + '#open-positions" data-t="foot.link.positions">Open Positions</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.contact">Contact</h4><a href="' + contact + '" data-t="foot.link.overview">Overview</a><a href="' + contact + '#contact-location-title" data-t="foot.link.hq">Kuala Lumpur HQ</a><a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a><span class="foot-lang"><a class="lang-btn" data-lang="en" href="' + (sub ? englishFile : 'index.html') + '">EN</a> · <a class="lang-btn" data-lang="cn" href="' + (sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html') + '">中文</a></span></div></div></div>' +
-          '<div class="foot-bottom"><span data-t="foot.copyright">© 2026 PCCS Group Berhad (Bursa: 6068). All rights reserved.</span><span data-t="foot.proposal">Proposal by Startfrom X Sdn Bhd. Design mockup — for internal review only.</span></div>' +
+          '<div class="foot-bottom"><span data-t="foot.copyright">© 2027 PCCS Group Berhad (Bursa: 6068). All rights reserved.</span></div>' +
         '</div>' +
       '</footer>';
     document.body.insertAdjacentHTML('beforeend', footer);
@@ -353,8 +353,7 @@
       'foot.link.faq': 'FAQ',
       'foot.link.allarticles': 'All Articles',
       'foot.link.browsecategory': 'Browse by Category',
-      'foot.copyright': '© 2026 PCCS Group Berhad (Bursa: 6068). All rights reserved.',
-      'foot.proposal': 'Proposal by Startfrom X Sdn Bhd. Design mockup — for internal review only.',
+      'foot.copyright': '© 2027 PCCS Group Berhad (Bursa: 6068). All rights reserved.',
     }
   };
 
@@ -501,7 +500,7 @@
     'foot.link.faq': '常见问题',
     'foot.link.allarticles': '全部文章',
     'foot.link.browsecategory': '按类别浏览',
-    'foot.copyright': '© 2026 PCCS Group Berhad（马来西亚交易所代码：6068）。保留所有权利。',
+    'foot.copyright': '© 2027 PCCS Group Berhad（马来西亚交易所代码：6068）。保留所有权利。',
   });
 
   function setLang(lang) {
