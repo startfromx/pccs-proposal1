@@ -21,7 +21,10 @@
     var sub = path.indexOf('/pages/') !== -1;
     var isCn = /-cn\.html$/.test(file) || /index-cn\.html$/.test(file);
     var base = isCn ? 'https://www.pccsgroup.cn' : 'https://www.pccsgroup.net';
-    var pagePath = function(name){ return name === 'index.html' ? '/' : (sub ? '/pages/' + name : '/' + name); };
+    var showsMatch = path.match(/^(.*\/shows\/[^/]+)\/[^/]+$/);
+    var pagePath = function(name){
+      return name === 'index.html' ? '/' : (sub ? '/pages/' + name : (showsMatch ? showsMatch[1] + '/' + name : '/' + name));
+    };
     var url = base + pagePath(file);
     var descriptions = {
       'index.html': ['PCCS Group Berhad designs, develops and manufactures technical sportswear and performance apparel through an engineering-led global supply chain.', '成工业集团以工程为核心，设计、开发并制造技术运动服装及高性能服饰，服务全球供应链。'],
@@ -121,7 +124,7 @@
         value: '6068'
       }
     }, { '@type':'WebSite', '@id':base + '/#website', name:'PCCS Group Berhad', url:base + '/', publisher:{ '@id':'https://www.pccsgroup.net/#organization' }, inLanguage:cn ? 'zh-CN' : 'en' }];
-    if (sub) graph.push({ '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:cn ? '首页' : 'Home', item:base + '/' }, { '@type':'ListItem', position:2, name:title, item:url }] });
+    if (sub || showsMatch) graph.push({ '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:cn ? '首页' : 'Home', item:base + '/' }, { '@type':'ListItem', position:2, name:title, item:url }] });
     var schema = document.head.querySelector('script[data-pccs-seo]') || document.createElement('script'); schema.type='application/ld+json'; schema.dataset.pccsSeo='true'; schema.textContent=JSON.stringify({ '@context':'https://schema.org', '@graph':graph }); if (!schema.parentNode) document.head.appendChild(schema);
   })();
 
