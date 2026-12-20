@@ -14,13 +14,17 @@
        crawlers (e.g. Google) also see the per-article metadata. */
     if (document.documentElement.dataset.pccsPrerendered === 'true') return;
 
-    var base = 'https://startfromx.github.io/pccs-proposal1';
     var path = window.location.pathname;
     var file = path.split('/').pop() || 'index.html';
     var englishFile = file.replace(/-cn\.html$/, '.html');
     var cn = /-cn\.html$/.test(file);
     var sub = path.indexOf('/pages/') !== -1;
-    var pagePath = function(name){ return name === 'index.html' ? '/' : (sub ? '/pages/' + name : '/' + name); };
+    var isCn = /-cn\.html$/.test(file) || /index-cn\.html$/.test(file);
+    var base = isCn ? 'https://www.pccsgroup.cn' : 'https://www.pccsgroup.net';
+    var showsMatch = path.match(/^(.*\/shows\/[^/]+)\/[^/]+$/);
+    var pagePath = function(name){
+      return name === 'index.html' ? '/' : (sub ? '/pages/' + name : (showsMatch ? showsMatch[1] + '/' + name : '/' + name));
+    };
     var url = base + pagePath(file);
     var descriptions = {
       'index.html': ['PCCS Group Berhad designs, develops and manufactures technical sportswear and performance apparel through an engineering-led global supply chain.', '成工业集团以工程为核心，设计、开发并制造技术运动服装及高性能服饰，服务全球供应链。'],
@@ -52,10 +56,10 @@
     setMeta('og:title', title, true); setMeta('og:description', description, true); setMeta('og:type', 'website', true); setMeta('og:url', url, true);
     var canonical = document.head.querySelector('link[rel="canonical"]') || document.createElement('link'); canonical.rel = 'canonical'; canonical.href = url; if (!canonical.parentNode) document.head.appendChild(canonical);
     var alternate = function(lang, href){ var link = document.head.querySelector('link[rel="alternate"][hreflang="' + lang + '"]') || document.createElement('link'); link.rel='alternate'; link.hreflang=lang; link.href=href; if (!link.parentNode) document.head.appendChild(link); };
-    var enUrl = base + pagePath(englishFile); var cnUrl = base + pagePath(englishFile.replace(/\.html$/, '-cn.html'));
+    var enUrl = 'https://www.pccsgroup.net' + pagePath(englishFile); var cnUrl = 'https://www.pccsgroup.cn' + pagePath(englishFile.replace(/\.html$/, '-cn.html'));
     alternate('en', enUrl); alternate('zh-CN', cnUrl); alternate('x-default', enUrl);
     var graph = [{ '@type':'Organization', '@id':base + '/#organization', name:'PCCS Group Berhad', url:base + '/', logo:base + '/images/PCCS_logo.svg' }, { '@type':'WebSite', '@id':base + '/#website', name:'PCCS Group Berhad', url:base + '/', publisher:{ '@id':base + '/#organization' }, inLanguage:cn ? 'zh-CN' : 'en' }];
-    if (sub) graph.push({ '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:cn ? '首页' : 'Home', item:base + '/' }, { '@type':'ListItem', position:2, name:title, item:url }] });
+    if (sub || showsMatch) graph.push({ '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:cn ? '首页' : 'Home', item:base + '/' }, { '@type':'ListItem', position:2, name:title, item:url }] });
     var schema = document.head.querySelector('script[data-pccs-seo]') || document.createElement('script'); schema.type='application/ld+json'; schema.dataset.pccsSeo='true'; schema.textContent=JSON.stringify({ '@context':'https://schema.org', '@graph':graph }); if (!schema.parentNode) document.head.appendChild(schema);
   })();
 
