@@ -13,7 +13,8 @@ const SITE_ROOT = 'Website/download code/pccs-proposal1-main/option1';
 const INPUT_JSON = `${SITE_ROOT}/content/news-articles.json`;
 const PAGES_DIR = `${SITE_ROOT}/pages`;
 const SITEMAP_PATH = `${SITE_ROOT}/sitemap.xml`;
-const SITE_BASE_URL = (process.env.SITE_BASE_URL || 'https://startfromx.github.io/pccs-proposal1').replace(/\/$/, '');
+const SITE_BASE_EN = (process.env.SITE_BASE_EN || 'https://www.pccsgroup.net').replace(/\/$/, '');
+const SITE_BASE_CN = (process.env.SITE_BASE_CN || 'https://www.pccsgroup.cn').replace(/\/$/, '');
 
 const CATEGORY_LABELS = {
   en: { company:'Company News', people:'People', community:'Community & Sustainability', training:'Safety & Training', letters:'Letters & Reports', notice:'Special Announcements' },
@@ -102,7 +103,8 @@ function truncateTitle(text, max = 70) {
   return clean.slice(0, max - 1).replace(/\s+\S*$/, '') + '…';
 }
 
-function absoluteUrl(maybeRelative, basePath) {
+function absoluteUrl(maybeRelative, basePath, baseUrl) {
+  const SITE_BASE_URL = baseUrl || SITE_BASE_EN;
   if (!maybeRelative) return '';
   if (/^https?:\/\//i.test(maybeRelative)) return maybeRelative;
   if (maybeRelative.startsWith('../')) {
@@ -151,12 +153,13 @@ function pageHtml(row, lang) {
 
   const enFile = `article-${slug}-en.html`;
   const cnFile = `article-${slug}-cn.html`;
-  const selfUrl = `${SITE_BASE_URL}/pages/${isZh ? cnFile : enFile}`;
-  const enUrl = `${SITE_BASE_URL}/pages/${enFile}`;
-  const cnUrl = `${SITE_BASE_URL}/pages/${cnFile}`;
+  const selfBase = isZh ? SITE_BASE_CN : SITE_BASE_EN;
+  const selfUrl = `${selfBase}/pages/${isZh ? cnFile : enFile}`;
+  const enUrl = `${SITE_BASE_EN}/pages/${enFile}`;
+  const cnUrl = `${SITE_BASE_CN}/pages/${cnFile}`;
 
   const cover = row.cover_image_url || '';
-  const ogImage = cover ? absoluteUrl(cover, 'pages') : '';
+  const ogImage = cover ? absoluteUrl(cover, 'pages', selfBase) : '';
   const coverAlt = String(row[`cover_alt_${lang}`] || '').trim() || title;
 
   const category = row.category || 'company';
@@ -216,7 +219,7 @@ function pageHtml(row, lang) {
       <div class="article-foot"><a href="${escapeAttr(newsroomHref)}">${footLabel}</a></div>
     </div>
   </main>
-  <script src="../assets/js/pccs-home.js?v=20261219-1"></script>
+  <script src="../assets/js/pccs-home.js?v=20261219-3"></script>
   <script src="../assets/js/newsroom.js?v=20261209-3"></script>
   <script src="../assets/js/icp-footer.js?v=20261218-1"></script>
 </body>
@@ -235,8 +238,8 @@ async function updateSitemap(articles) {
 
   const entries = articles.flatMap((row) => {
     const slug = safeSlug(row, 'en');
-    const enUrl = `${SITE_BASE_URL}/pages/article-${slug}-en.html`;
-    const cnUrl = `${SITE_BASE_URL}/pages/article-${slug}-cn.html`;
+    const enUrl = `${SITE_BASE_EN}/pages/article-${slug}-en.html`;
+    const cnUrl = `${SITE_BASE_CN}/pages/article-${slug}-cn.html`;
     const lastmod = row.updated_at || row.published_at || row.event_date || '';
     const lastmodTag = lastmod ? `<lastmod>${escapeHtml(String(lastmod).slice(0, 10))}</lastmod>` : '';
     const alt = `<xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${cnUrl}"/><xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>`;

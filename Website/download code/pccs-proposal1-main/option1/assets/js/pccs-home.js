@@ -58,7 +58,72 @@
     var alternate = function(lang, href){ var link = document.head.querySelector('link[rel="alternate"][hreflang="' + lang + '"]') || document.createElement('link'); link.rel='alternate'; link.hreflang=lang; link.href=href; if (!link.parentNode) document.head.appendChild(link); };
     var enUrl = 'https://www.pccsgroup.net' + pagePath(englishFile); var cnUrl = 'https://www.pccsgroup.cn' + pagePath(englishFile.replace(/\.html$/, '-cn.html'));
     alternate('en', enUrl); alternate('zh-CN', cnUrl); alternate('x-default', enUrl);
-    var graph = [{ '@type':'Organization', '@id':base + '/#organization', name:'PCCS Group Berhad', url:base + '/', logo:base + '/images/PCCS_logo.svg' }, { '@type':'WebSite', '@id':base + '/#website', name:'PCCS Group Berhad', url:base + '/', publisher:{ '@id':base + '/#organization' }, inLanguage:cn ? 'zh-CN' : 'en' }];
+    var graph = [{
+      '@type': 'Organization',
+      '@id': 'https://www.pccsgroup.net/#organization',
+      name: 'PCCS Group Berhad',
+      alternateName: '成工业集团有限公司',
+      legalName: 'PCCS Group Berhad',
+      url: 'https://www.pccsgroup.net/',
+      logo: 'https://www.pccsgroup.net/images/PCCS_logo.svg',
+      foundingDate: '1973',
+      email: 'communication@pccsgroup.net',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang',
+        addressLocality: 'Batu Pahat',
+        addressRegion: 'Johor',
+        postalCode: '83000',
+        addressCountry: 'MY'
+      },
+      sameAs: [
+        'https://www.linkedin.com/company/pccs-group-berhad-my'
+      ],
+      areaServed: [
+        { '@type': 'Country', name: 'Malaysia' },
+        { '@type': 'Country', name: 'Cambodia' },
+        { '@type': 'Country', name: 'China' },
+        { '@type': 'Country', name: 'Vietnam' },
+        { '@type': 'Country', name: 'Hong Kong' },
+        { '@type': 'Country', name: 'Singapore' }
+      ],
+      knowsAbout: [
+        'Technical Sportswear Manufacturing',
+        'Performance Apparel OEM',
+        'Football Jersey Manufacturing',
+        'Sports Jersey OEM',
+        'Performance Base Layer Apparel',
+        'Seamless Garment Construction',
+        'Sublimation Printing',
+        'Screen Printing on Apparel',
+        'Embroidery Services',
+        'Specialty Craft on Apparel',
+        'Yoga Apparel Manufacturing',
+        "Women's Activewear OEM",
+        'Sports Bra Manufacturing',
+        'Training and Fitness Apparel',
+        'Cycling Jersey Manufacturing',
+        'Pro Cycling Team Kit OEM',
+        'Badminton Apparel Manufacturing',
+        'Table Tennis Apparel Manufacturing',
+        'Indoor Court Sports Apparel'
+      ],
+      numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 13000 },
+      hasCredential: [
+        { '@type': 'EducationalOccupationalCredential', name: 'Global Recycled Standard (GRS)' },
+        { '@type': 'EducationalOccupationalCredential', name: 'Recycled Claim Standard (RCS)' },
+        { '@type': 'EducationalOccupationalCredential', name: 'ZDHC Supplier to Zero' },
+        { '@type': 'EducationalOccupationalCredential', name: 'OEKO-TEX' },
+        { '@type': 'EducationalOccupationalCredential', name: 'ILO Better Factories Cambodia' },
+        { '@type': 'EducationalOccupationalCredential', name: 'Higgs FEM Verification' },
+        { '@type': 'EducationalOccupationalCredential', name: 'Science Based Targets initiative (SBTi)' }
+      ],
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'BURSA_MALAYSIA',
+        value: '6068'
+      }
+    }, { '@type':'WebSite', '@id':base + '/#website', name:'PCCS Group Berhad', url:base + '/', publisher:{ '@id':'https://www.pccsgroup.net/#organization' }, inLanguage:cn ? 'zh-CN' : 'en' }];
     if (sub || showsMatch) graph.push({ '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:cn ? '首页' : 'Home', item:base + '/' }, { '@type':'ListItem', position:2, name:title, item:url }] });
     var schema = document.head.querySelector('script[data-pccs-seo]') || document.createElement('script'); schema.type='application/ld+json'; schema.dataset.pccsSeo='true'; schema.textContent=JSON.stringify({ '@context':'https://schema.org', '@graph':graph }); if (!schema.parentNode) document.head.appendChild(schema);
   })();
