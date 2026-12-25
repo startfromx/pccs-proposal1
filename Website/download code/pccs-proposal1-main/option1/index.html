@@ -185,7 +185,7 @@
   opacity: .6;
 }
 .pur-pillars { list-style: none; margin: 20px 0 0; padding: 0; }
-.pur-pillar { margin-bottom: 18px; }
+.pur-pillar { margin-bottom: 10px; }
 .pur-pillar-t {
   font-size: clamp(13px,.95cqw,15px);
   font-weight: 600;
@@ -219,10 +219,9 @@
 .pur-col-label { color: var(--red); opacity: 1; }
 /* Change 1: condensed pillar line */
 .pur-sep {
-  color: var(--grey,#9a9a9a);
+  color: rgba(0,0,0,.35);
   padding: 0 .45em;
   font-weight: 300;
-  opacity: .45;
 }
 .pur-pillar-sub {
   font-size: clamp(12px,.82cqw,13px);
@@ -252,6 +251,18 @@
 /* Fix 2: tighten Manifesto → Purpose gap */
 .manifesto-sec { padding-bottom: clamp(40px,4vw,64px); }
 .pur-sec { padding-top: clamp(40px,4vw,64px); }
+
+/* Fix 1: pillar wipe-in (same family as column-heading wipe) */
+#purpose .pur-pillar {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .7s cubic-bezier(.19,1,.22,1) calc(var(--d,0s) + 1.05s + var(--pi,0) * .08s);
+}
+#purpose .rv-g.in .pur-pillar { clip-path: inset(0 0% 0 0); }
+/* Fix 4: thin border frame */
+#purpose { border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); }
+@media (prefers-reduced-motion: reduce) {
+  #purpose .pur-pillar { clip-path: none; transition: none; }
+}
 </style>
 
 </head>
@@ -409,10 +420,10 @@
         <div class="pur-col-label" data-t="pur.cv.label">Core Value</div>
         <div class="pur-col-h" data-t="pur.cv.h">People first. A sustainable legacy.</div>
         <ul class="pur-pillars">
-          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.passion.t">Passion</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.passion.sub">Passion for work, people &amp; life</span></li>
-          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.care.t">Care</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.care.sub">Care for people &amp; community</span></li>
-          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.commit.t">Commitment</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.commit.sub">Commitment to people, product &amp; community</span></li>
-          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.sustain.t">Sustainability</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.sustain.sub">Sustainable talent, product &amp; company</span></li>
+          <li class="pur-pillar" style="--pi:0"><span class="pur-pillar-t" data-t="pur.cv.passion.t">Passion</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.passion.sub">Passion for work, people &amp; life</span></li>
+          <li class="pur-pillar" style="--pi:1"><span class="pur-pillar-t" data-t="pur.cv.care.t">Care</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.care.sub">Care for people &amp; community</span></li>
+          <li class="pur-pillar" style="--pi:2"><span class="pur-pillar-t" data-t="pur.cv.commit.t">Commitment</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.commit.sub">Commitment to people, product &amp; community</span></li>
+          <li class="pur-pillar" style="--pi:3"><span class="pur-pillar-t" data-t="pur.cv.sustain.t">Sustainability</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.sustain.sub">Sustainable talent, product &amp; company</span></li>
         </ul>
       </div>
 
