@@ -19,6 +19,228 @@
 <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/pccs.css?v=20261217-badge-fix3">
 
+<style>
+/* ── Manifesto section (home) ───────────────────────────────────────── */
+.manifesto-sec {
+  padding: clamp(88px,12vw,180px) clamp(24px,5vw,80px);
+  background: #fff;
+  container-type: inline-size;
+}
+.manifesto-wrap {
+  max-width: 1840px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px,6cqw,120px);
+  align-items: start;
+}
+.manifesto-kicker {
+  font-size: clamp(11px,.8cqw,14px);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 28px;
+}
+.manifesto-h2 {
+  font-family: 'Inter','Noto Sans SC',system-ui,sans-serif;
+  font-weight: 300;
+  font-size: clamp(32px,4.2cqw,76px);
+  line-height: 1.02;
+  letter-spacing: -.048em;
+  color: var(--ink);
+  margin-bottom: 40px;
+}
+.manifesto-body {
+  font-size: clamp(17px,1.38cqw,24px);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: -.012em;
+  color: var(--ink);
+  max-width: 36em;
+}
+.manifesto-body p + p { margin-top: 1.2em; }
+.manifesto-sign {
+  margin-top: 40px;
+  font-size: clamp(20px,2cqw,36px);
+  font-weight: 300;
+  letter-spacing: -.03em;
+  color: var(--green);
+  line-height: 1.2;
+}
+.manifesto-right { position: relative; }
+.manifesto-imgwrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+.manifesto-imgwrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 1s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+.manifesto-imgwrap.in img { transform: scale(1); }
+.manifesto-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72) 100%);
+}
+.manifesto-img-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: clamp(20px,2.4cqw,40px) clamp(18px,2.2cqw,36px);
+  color: #fff;
+}
+.manifesto-img-caption-q {
+  font-size: clamp(17px,1.4cqw,24px);
+  font-weight: 300;
+  line-height: 1.38;
+  letter-spacing: -.018em;
+}
+.rv-g {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .75s cubic-bezier(.22,.61,.36,1), transform .75s cubic-bezier(.22,.61,.36,1);
+  transition-delay: var(--d,0s);
+  will-change: opacity,transform;
+}
+.rv-g.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-g { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 900px) {
+  .manifesto-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .manifesto-right { display: none; }
+}
+/* badge-image: true 50:50 split (overrides pccs.css 56:44) */
+#ourwork .badge-image {
+  grid-template-columns: 1fr 1fr;
+}
+#ourwork .badge-image::before {
+  width: 50%;
+}
+
+/* ── Purpose section (Mission · Vision · Core Value) ──────────────────────── */
+.pur-sec {
+  padding: clamp(80px,10vw,160px) clamp(24px,5vw,80px);
+  background: #fff;
+  container-type: inline-size;
+}
+.pur-wrap {
+  max-width: 1840px;
+  margin: 0 auto;
+}
+.pur-eyebrow {
+  font-size: clamp(11px,.8cqw,14px);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 52px;
+}
+.pur-cols {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  align-items: start;
+}
+.pur-div {
+  background: rgba(0,0,0,.1);
+  align-self: stretch;
+}
+.pur-col {
+  padding: 0 clamp(24px,2.8cqw,52px);
+}
+.pur-col:first-child { padding-left: 0; }
+.pur-col:last-child { padding-right: 0; }
+.pur-col-label {
+  font-size: clamp(11px,.78cqw,13px);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: .35;
+  margin-bottom: 20px;
+}
+.pur-col-h {
+  font-family: 'Inter','Noto Sans SC',system-ui,sans-serif;
+  font-weight: 300;
+  font-size: clamp(22px,2.5cqw,42px);
+  line-height: 1.12;
+  letter-spacing: -.038em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.pur-col-sub {
+  font-size: clamp(14px,1.05cqw,17px);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  opacity: .6;
+}
+.pur-pillars { list-style: none; margin: 20px 0 0; padding: 0; }
+.pur-pillar { margin-bottom: 10px; }
+.pur-pillar-t {
+  font-size: clamp(13px,.95cqw,15px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.pur-bullets { list-style: none; margin: 0; padding: 0; }
+.pur-bullets li {
+  font-size: clamp(12px,.82cqw,13px);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--ink);
+  opacity: .5;
+  letter-spacing: -.005em;
+  padding-left: 14px;
+  position: relative;
+}
+.pur-bullets li::before {
+  content: '\2013';
+  position: absolute;
+  left: 0;
+  opacity: .6;
+}
+@media (max-width: 900px) {
+  .pur-cols { grid-template-columns: 1fr; gap: 44px; }
+  .pur-div { display: none; }
+}
+
+/* ── Purpose tweaks (commit 7) ───────────────────────────── */
+/* Change 2: red column labels */
+.pur-col-label { color: var(--red); opacity: 1; }
+/* Change 1: condensed pillar line */
+.pur-sep {
+  color: rgba(0,0,0,.35);
+  padding: 0 .45em;
+  font-weight: 300;
+}
+.pur-pillar-sub {
+  font-size: clamp(12px,.82cqw,13px);
+  font-weight: 300;
+  color: var(--ink);
+  opacity: .55;
+  letter-spacing: -.005em;
+}
+
+/* Fix 2: tighten Manifesto → Purpose gap */
+.manifesto-sec { padding-bottom: clamp(40px,4vw,64px); }
+.pur-sec { padding-top: clamp(40px,4vw,64px); padding-bottom: clamp(40px,4vw,64px); }
+
+/* Fix 4: thin border frame */
+#purpose { border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); }
+
+/* Breathing room between Purpose bottom border and Specialty Craft */
+#purpose + .badge-section { padding-top: clamp(80px,10vw,140px); }
+</style>
+
 </head>
 <body>
 
@@ -112,16 +334,88 @@
   </div>
 </section>
 
+<!-- ===== MANIFESTO ===== -->
+<section class="manifesto-sec" id="manifesto" aria-labelledby="manifesto-h2">
+  <div class="manifesto-wrap">
+
+    <div class="manifesto-left">
+      <div class="rv-g">
+        <div class="manifesto-kicker">企业宣言</div>
+        <h2 class="manifesto-h2" id="manifesto-h2">
+          有些企业追逐未来。<br>我们，用工程把它造出来。
+        </h2>
+      </div>
+      <div class="rv-g" style="--d:.1s">
+        <div class="manifesto-body">
+          <p>别人看到一件衣服、一件器械、一门生意——而在我们眼中，那是需要被精准破解的工程课题。</p>
+          <p>不是时尚，不是运气——靠的是工程。严谨度量、实力验证、历久弥坚。如今，我们的业务早已跨越传统服装制造的边界——延伸至医疗健康，融入人们的生活，去满足未来不断涌现的新需求。</p>
+          <p>一套准则，无限未来。</p>
+        </div>
+        <div class="manifesto-sign">成工业。智造未来。</div>
+      </div>
+    </div>
+
+    <div class="manifesto-right rv-g" style="--d:.18s">
+      <div class="manifesto-imgwrap">
+        <img src="images/group/manifesto.webp" alt="成工业精工——品牌背后的匠心">
+        <div class="manifesto-img-overlay" aria-hidden="true"></div>
+        <div class="manifesto-img-caption" aria-hidden="true">
+          <div class="manifesto-img-caption-q">
+            &ldquo;全球最大的品牌，不会把这份重托交给任何人。五十年来，他们把它交给了我们。&rdquo;
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PURPOSE: MISSION · VISION · CORE VALUE ===== -->
+<section class="pur-sec" id="purpose">
+  <div class="pur-wrap">
+    <div class="pur-eyebrow" data-t="pur.eyebrow">我们的理念</div>
+    <div class="pur-cols">
+
+      <div class="pur-col rv-g" style="--d:0s">
+        <div class="pur-col-label" data-t="pur.mission.label">使命</div>
+        <div class="pur-col-h" data-t="pur.mission.h">为更美好的世界而投资</div>
+        <p class="pur-col-sub" data-t="pur.mission.body">「投资」是指我们投入资源的去向，「更美好的世界」是指为下一代打造可持续的未来。</p>
+      </div>
+
+      <div class="pur-div" aria-hidden="true"></div>
+
+      <div class="pur-col rv-g" style="--d:.15s">
+        <div class="pur-col-label" data-t="pur.vision.label">愿景</div>
+        <div class="pur-col-h" data-t="pur.vision.h">打造可持续发展、各方共荣的企业集团</div>
+      </div>
+
+      <div class="pur-div" aria-hidden="true"></div>
+
+      <div class="pur-col rv-g" style="--d:.3s">
+        <div class="pur-col-label" data-t="pur.cv.label">核心价値观</div>
+        <div class="pur-col-h" data-t="pur.cv.h">以人为本 传承永续</div>
+        <ul class="pur-pillars">
+          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.passion.t">热忱</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.passion.sub">热爱工作、关爱他人、热爱生活</span></li>
+          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.care.t">关怀</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.care.sub">关爱他人、关爱社区</span></li>
+          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.commit.t">担当</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.commit.sub">对人负责、对产品负责、对社区负责</span></li>
+          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.sustain.t">永续</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.sustain.sub">育才永续、产品永续、企业永续</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <section class="badge-section" id="ourwork">
   <div class="badge-head">
     <div class="k" data-t="badge.eyebrow">Specialty Craft</div>
-    <h2 data-t="badge.h2">The Smallest Mark<br>Carries Everything.</h2>
+    <h2 data-t="badge.h2">您赋予徽章意义，<br>我们赋予它品质。</h2>
   </div>
 
   <div class="badge-image">
     <div class="badge-quote">
-      <p data-t="badge.quote"><span class="w">&ldquo;We don&rsquo;t make the badge to be seen.</span> <span class="g">We make it to be worn with pride.&rdquo;</span></p>
-      <cite data-t="badge.cite">成工业标准</cite>
+      <p data-t="badge.quote"><span class="w">徽标须与成衣同等耐久——</span><span class="g">边缘清晰，色泽如一，历久弥新。</span></p>
+      <cite data-t="badge.cite">精工于质，而非流于形式。</cite>
     </div>
     <div class="badge-art">
       <img src="images/pccs-embroidery.webp" alt="成工业特殊工艺刺绣" data-parallax="1.15,0.18,12">
@@ -131,8 +425,8 @@
   <div class="badge-copy">
     <div></div>
     <div class="badge-copy-col">
-      <p data-t="badge.body1">It&rsquo;s the part people touch first and trust most &mdash; the mark that turns cloth into something you&rsquo;re proud to put on. The world&rsquo;s biggest names don&rsquo;t hand that to just anyone. For fifty years, they&rsquo;ve handed it to us.</p>
-      <p data-t="badge.body2">Anyone can cut cloth. The official crest is entrusted only to a maker who meets the brand&rsquo;s standards &mdash; that&rsquo;s us.</p>
+      <p data-t="badge.body1">一枚标识，必须经得起与成衣同等长久的穿着——轮廓清晰，色彩恒久，历久弥新。</p>
+      <p data-t="badge.body2">官方徽章，只托付给达到品牌严苛标准的制造方。因需而研，精工致用，被国际知名品牌信赖。</p>
     </div>
   </div>
 </section>
@@ -329,6 +623,25 @@
 <!-- ===== SEC 10: FOOTER ===== -->
 
   <script src="assets/js/pccs-home.js?v=20261219-5"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.rv-g');
+  if (!items.length) return;
+  if (reduced) { items.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  items.forEach(function(el){ io.observe(el); });
+  var imgWraps = document.querySelectorAll('.manifesto-imgwrap');
+  if (imgWraps.length) {
+    var imgIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); imgIo.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    imgWraps.forEach(function(el){ imgIo.observe(el); });
+  }
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
 <script src="admin/supabase-config.js"></script>
 <script src="assets/js/home-faq.js"></script>
