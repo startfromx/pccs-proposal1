@@ -215,6 +215,41 @@
   .pur-cols { grid-template-columns: 1fr; gap: 44px; }
   .pur-div { display: none; }
 }
+
+/* ── Purpose tweaks (commit 7) ───────────────────────────── */
+/* Change 2: red column labels */
+.pur-col-label { color: var(--red); opacity: 1; }
+/* Change 1: condensed pillar line */
+.pur-sep {
+  color: var(--grey,#9a9a9a);
+  padding: 0 .45em;
+  font-weight: 300;
+  opacity: .45;
+}
+.pur-pillar-sub {
+  font-size: clamp(12px,.82cqw,13px);
+  font-weight: 300;
+  color: var(--ink);
+  opacity: .55;
+  letter-spacing: -.005em;
+}
+/* Change 3: stronger reveal scoped to #purpose */
+#purpose .rv-g {
+  transform: translateY(72px) scale(0.96);
+  transition: opacity 1s cubic-bezier(.19,1,.22,1) var(--d,0s),
+              transform 1s cubic-bezier(.19,1,.22,1) var(--d,0s);
+}
+#purpose .rv-g.in { opacity: 1; transform: translateY(0) scale(1); }
+/* Heading wipe-in */
+#purpose .pur-col-h {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .85s cubic-bezier(.19,1,.22,1) calc(var(--d,0s) + .2s);
+}
+#purpose .rv-g.in .pur-col-h { clip-path: inset(0 0% 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  #purpose .rv-g { transform: none; opacity: 1; }
+  #purpose .pur-col-h { clip-path: none; transition: none; }
+}
 </style>
 
 </head>
@@ -361,48 +396,21 @@
 
       <div class="pur-div" aria-hidden="true"></div>
 
-      <div class="pur-col rv-g" style="--d:.1s">
+      <div class="pur-col rv-g" style="--d:.15s">
         <div class="pur-col-label" data-t="pur.vision.label">Vision</div>
         <div class="pur-col-h" data-t="pur.vision.h">A Group of Sustainable Companies with Happy Stakeholders</div>
       </div>
 
       <div class="pur-div" aria-hidden="true"></div>
 
-      <div class="pur-col rv-g" style="--d:.2s">
+      <div class="pur-col rv-g" style="--d:.3s">
         <div class="pur-col-label" data-t="pur.cv.label">Core Value</div>
         <div class="pur-col-h" data-t="pur.cv.h">People first. A sustainable legacy.</div>
         <ul class="pur-pillars">
-          <li class="pur-pillar">
-            <span class="pur-pillar-t" data-t="pur.cv.passion.t">Passion</span>
-            <ul class="pur-bullets">
-              <li data-t="pur.cv.passion.b1">Passion for work</li>
-              <li data-t="pur.cv.passion.b2">Passion for people</li>
-              <li data-t="pur.cv.passion.b3">Passion for life</li>
-            </ul>
-          </li>
-          <li class="pur-pillar">
-            <span class="pur-pillar-t" data-t="pur.cv.care.t">Care</span>
-            <ul class="pur-bullets">
-              <li data-t="pur.cv.care.b1">Care for people</li>
-              <li data-t="pur.cv.care.b2">Care for community</li>
-            </ul>
-          </li>
-          <li class="pur-pillar">
-            <span class="pur-pillar-t" data-t="pur.cv.commit.t">Commitment</span>
-            <ul class="pur-bullets">
-              <li data-t="pur.cv.commit.b1">Commitment to people</li>
-              <li data-t="pur.cv.commit.b2">Commitment to product</li>
-              <li data-t="pur.cv.commit.b3">Commitment to community</li>
-            </ul>
-          </li>
-          <li class="pur-pillar">
-            <span class="pur-pillar-t" data-t="pur.cv.sustain.t">Sustainability</span>
-            <ul class="pur-bullets">
-              <li data-t="pur.cv.sustain.b1">Sustainable talent</li>
-              <li data-t="pur.cv.sustain.b2">Sustainable product</li>
-              <li data-t="pur.cv.sustain.b3">Sustainable company</li>
-            </ul>
-          </li>
+          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.passion.t">Passion</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.passion.sub">Passion for work, people &amp; life</span></li>
+          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.care.t">Care</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.care.sub">Care for people &amp; community</span></li>
+          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.commit.t">Commitment</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.commit.sub">Commitment to people, product &amp; community</span></li>
+          <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.sustain.t">Sustainability</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.sustain.sub">Sustainable talent, product &amp; company</span></li>
         </ul>
       </div>
 
