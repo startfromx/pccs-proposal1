@@ -117,6 +117,13 @@
   .manifesto-wrap { grid-template-columns: 1fr; gap: 48px; }
   .manifesto-right { display: none; }
 }
+/* badge-image: true 50:50 split (overrides pccs.css 56:44) */
+#ourwork .badge-image {
+  grid-template-columns: 1fr 1fr;
+}
+#ourwork .badge-image::before {
+  width: 50%;
+}
 </style>
 
 </head>
@@ -221,7 +228,7 @@
   <div class="badge-image">
     <div class="badge-quote">
       <p data-t="badge.quote"><span class="w">徽标须与成衣同等耐久——</span><span class="g">边缘清晰，色泽如一，历久弥新。</span></p>
-      <cite data-t="badge.cite">品牌宣言</cite>
+      <cite data-t="badge.cite">精工于质，而非流于形式。</cite>
     </div>
     <div class="badge-art">
       <img src="images/pccs-embroidery.webp" alt="成工业特殊工艺刺绣" data-parallax="1.15,0.18,12">
@@ -231,9 +238,8 @@
   <div class="badge-copy">
     <div></div>
     <div class="badge-copy-col">
-      <p data-t="badge.body1">徽标须与成衣同等耐久——边缘清晰，色泽如一，历久弥新。</p>
-      <cite data-t="badge.tagline" style="display:block;font-style:normal;font-size:clamp(11px,.65cqw,13px);letter-spacing:.17em;text-transform:uppercase;color:var(--ink);font-weight:600;opacity:.6;">不仅是装饰，更是严苛的工程。</cite>
-      <p data-t="badge.body2">官方徽标只交给达到品牌标准的制造商。由工程主导，经过精心设计，受到知名品牌信赖。</p>
+      <p data-t="badge.body1">一枚标识，必须经得起与成衣同等长久的穿着——轮廓清晰，色彩恒久，历久弥新。</p>
+      <p data-t="badge.body2">官方徽章，只托付给达到品牌严苛标准的制造方。因需而研，精工致用，被国际知名品牌信赖。</p>
     </div>
   </div>
 </section>

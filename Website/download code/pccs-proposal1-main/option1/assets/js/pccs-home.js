@@ -316,9 +316,8 @@
       'badge.eyebrow': 'Specialty Craft',
       'badge.h2': 'You own the badge.<br>We make it worthy of it.',
       'badge.quote': '<span class="w">&ldquo;We don&rsquo;t make the badge to be seen.</span> <span class="g">We make it to be worn with pride.&rdquo;</span>',
-      'badge.cite': 'The PCCS Manifesto',
+      'badge.cite': 'Engineering, not decoration.',
       'badge.body1': 'A logo has to wear as long as the garment — clean edges, true colour, year after year.',
-      'badge.tagline': 'Engineering, not decoration.',
       'badge.body2': 'The official crest is entrusted to makers who meet the brand’s standard. Engineered for purpose. Trusted by renowned brands.',
 
       'wtd.eyebrow': 'The Engineering',
@@ -464,11 +463,10 @@
 
     'badge.eyebrow': '特殊工艺',
     'badge.h2': '您赋予徽章意义，<br>我们赋予它品质。',
-    'badge.quote': '<span class="w">徽标须与成衣同等耐久——</span><span class="g">边缘清晰，色泽如一，历久弥新。</span>',
-    'badge.cite': '品牌宣言',
-    'badge.body1': '徽标须与成衣同等耐久——边缘清晰，色泽如一，历久弥新。',
-    'badge.tagline': '不仅是装饰，更是严苛的工程。',
-    'badge.body2': '官方徽标只交给达到品牌标准的制造商。由工程主导，经过精心设计，受到知名品牌信赖。',
+    'badge.quote': '<span class="w">我们铸就的每一枚徽章，</span><span class="g">不只为被看见，更为承载荣耀。</span>',
+    'badge.cite': '精工于质，而非流于形式。',
+    'badge.body1': '一枚标识，必须经得起与成衣同等长久的穿着——轮廓清晰，色彩恒久，历久弥新。',
+    'badge.body2': '官方徽章，只托付给达到品牌严苛标准的制造方。因需而研，精工致用，被国际知名品牌信赖。',
 
     'wtd.eyebrow': '工程能力',
     'wtd.h2': '您负责构想，<br>技术实现交给我们。',

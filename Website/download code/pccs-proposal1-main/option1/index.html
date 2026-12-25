@@ -118,6 +118,13 @@
   .manifesto-wrap { grid-template-columns: 1fr; gap: 48px; }
   .manifesto-right { display: none; }
 }
+/* badge-image: true 50:50 split (overrides pccs.css 56:44) */
+#ourwork .badge-image {
+  grid-template-columns: 1fr 1fr;
+}
+#ourwork .badge-image::before {
+  width: 50%;
+}
 </style>
 
 </head>
@@ -223,7 +230,7 @@
   <div class="badge-image">
     <div class="badge-quote">
       <p data-t="badge.quote"><span class="w">&ldquo;We don&rsquo;t make the badge to be seen.</span> <span class="g">We make it to be worn with pride.&rdquo;</span></p>
-      <cite data-t="badge.cite">The PCCS Manifesto</cite>
+      <cite data-t="badge.cite">Engineering, not decoration.</cite>
     </div>
     <div class="badge-art">
       <img src="images/pccs-embroidery.webp" alt="PCCS badge embroidery" data-parallax="1.15,0.18,12">
@@ -234,7 +241,6 @@
     <div></div>
     <div class="badge-copy-col">
       <p data-t="badge.body1">A logo has to wear as long as the garment &mdash; clean edges, true colour, year after year.</p>
-      <cite data-t="badge.tagline" style="display:block;font-style:normal;font-size:clamp(11px,.65cqw,13px);letter-spacing:.17em;text-transform:uppercase;color:var(--ink);font-weight:600;opacity:.6;">Engineering, not decoration.</cite>
       <p data-t="badge.body2">The official crest is entrusted to makers who meet the brand&rsquo;s standard. Engineered for purpose. Trusted by renowned brands.</p>
     </div>
   </div>
