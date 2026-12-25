@@ -125,6 +125,96 @@
 #ourwork .badge-image::before {
   width: 50%;
 }
+
+/* ── Purpose section (Mission · Vision · Core Value) ──────────────────────── */
+.pur-sec {
+  padding: clamp(80px,10vw,160px) clamp(24px,5vw,80px);
+  background: #fff;
+  container-type: inline-size;
+}
+.pur-wrap {
+  max-width: 1840px;
+  margin: 0 auto;
+}
+.pur-eyebrow {
+  font-size: clamp(11px,.8cqw,14px);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 52px;
+}
+.pur-cols {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  align-items: start;
+}
+.pur-div {
+  background: rgba(0,0,0,.1);
+  align-self: stretch;
+}
+.pur-col {
+  padding: 0 clamp(24px,2.8cqw,52px);
+}
+.pur-col:first-child { padding-left: 0; }
+.pur-col:last-child { padding-right: 0; }
+.pur-col-label {
+  font-size: clamp(11px,.78cqw,13px);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: .35;
+  margin-bottom: 20px;
+}
+.pur-col-h {
+  font-family: 'Inter','Noto Sans SC',system-ui,sans-serif;
+  font-weight: 300;
+  font-size: clamp(22px,2.5cqw,42px);
+  line-height: 1.12;
+  letter-spacing: -.038em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.pur-col-sub {
+  font-size: clamp(14px,1.05cqw,17px);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  opacity: .6;
+}
+.pur-pillars { list-style: none; margin: 20px 0 0; padding: 0; }
+.pur-pillar { margin-bottom: 18px; }
+.pur-pillar-t {
+  display: block;
+  font-size: clamp(13px,.95cqw,15px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.pur-bullets { list-style: none; margin: 0; padding: 0; }
+.pur-bullets li {
+  font-size: clamp(12px,.82cqw,13px);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--ink);
+  opacity: .5;
+  letter-spacing: -.005em;
+  padding-left: 14px;
+  position: relative;
+}
+.pur-bullets li::before {
+  content: '\2013';
+  position: absolute;
+  left: 0;
+  opacity: .6;
+}
+@media (max-width: 900px) {
+  .pur-cols { grid-template-columns: 1fr; gap: 44px; }
+  .pur-div { display: none; }
+}
 </style>
 
 </head>
@@ -254,6 +344,69 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ===== PURPOSE: MISSION · VISION · CORE VALUE ===== -->
+<section class="pur-sec" id="purpose">
+  <div class="pur-wrap">
+    <div class="pur-eyebrow" data-t="pur.eyebrow">Purpose</div>
+    <div class="pur-cols">
+
+      <div class="pur-col rv-g" style="--d:0s">
+        <div class="pur-col-label" data-t="pur.mission.label">Mission</div>
+        <div class="pur-col-h" data-t="pur.mission.h">Invest for a better world</div>
+        <p class="pur-col-sub" data-t="pur.mission.body">&ldquo;Invest&rdquo; is where we put our resources. &ldquo;A better world&rdquo; is a sustainable future for the next generation.</p>
+      </div>
+
+      <div class="pur-div" aria-hidden="true"></div>
+
+      <div class="pur-col rv-g" style="--d:.1s">
+        <div class="pur-col-label" data-t="pur.vision.label">Vision</div>
+        <div class="pur-col-h" data-t="pur.vision.h">A Group of Sustainable Companies with Happy Stakeholders</div>
+      </div>
+
+      <div class="pur-div" aria-hidden="true"></div>
+
+      <div class="pur-col rv-g" style="--d:.2s">
+        <div class="pur-col-label" data-t="pur.cv.label">Core Value</div>
+        <div class="pur-col-h" data-t="pur.cv.h">People first. A sustainable legacy.</div>
+        <ul class="pur-pillars">
+          <li class="pur-pillar">
+            <span class="pur-pillar-t" data-t="pur.cv.passion.t">Passion</span>
+            <ul class="pur-bullets">
+              <li data-t="pur.cv.passion.b1">Passion for work</li>
+              <li data-t="pur.cv.passion.b2">Passion for people</li>
+              <li data-t="pur.cv.passion.b3">Passion for life</li>
+            </ul>
+          </li>
+          <li class="pur-pillar">
+            <span class="pur-pillar-t" data-t="pur.cv.care.t">Care</span>
+            <ul class="pur-bullets">
+              <li data-t="pur.cv.care.b1">Care for people</li>
+              <li data-t="pur.cv.care.b2">Care for community</li>
+            </ul>
+          </li>
+          <li class="pur-pillar">
+            <span class="pur-pillar-t" data-t="pur.cv.commit.t">Commitment</span>
+            <ul class="pur-bullets">
+              <li data-t="pur.cv.commit.b1">Commitment to people</li>
+              <li data-t="pur.cv.commit.b2">Commitment to product</li>
+              <li data-t="pur.cv.commit.b3">Commitment to community</li>
+            </ul>
+          </li>
+          <li class="pur-pillar">
+            <span class="pur-pillar-t" data-t="pur.cv.sustain.t">Sustainability</span>
+            <ul class="pur-bullets">
+              <li data-t="pur.cv.sustain.b1">Sustainable talent</li>
+              <li data-t="pur.cv.sustain.b2">Sustainable product</li>
+              <li data-t="pur.cv.sustain.b3">Sustainable company</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+    </div>
   </div>
 </section>
 

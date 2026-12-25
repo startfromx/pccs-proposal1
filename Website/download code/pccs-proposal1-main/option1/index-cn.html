@@ -124,6 +124,96 @@
 #ourwork .badge-image::before {
   width: 50%;
 }
+
+/* ── Purpose section (Mission · Vision · Core Value) ──────────────────────── */
+.pur-sec {
+  padding: clamp(80px,10vw,160px) clamp(24px,5vw,80px);
+  background: #fff;
+  container-type: inline-size;
+}
+.pur-wrap {
+  max-width: 1840px;
+  margin: 0 auto;
+}
+.pur-eyebrow {
+  font-size: clamp(11px,.8cqw,14px);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 52px;
+}
+.pur-cols {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  align-items: start;
+}
+.pur-div {
+  background: rgba(0,0,0,.1);
+  align-self: stretch;
+}
+.pur-col {
+  padding: 0 clamp(24px,2.8cqw,52px);
+}
+.pur-col:first-child { padding-left: 0; }
+.pur-col:last-child { padding-right: 0; }
+.pur-col-label {
+  font-size: clamp(11px,.78cqw,13px);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: .35;
+  margin-bottom: 20px;
+}
+.pur-col-h {
+  font-family: 'Inter','Noto Sans SC',system-ui,sans-serif;
+  font-weight: 300;
+  font-size: clamp(22px,2.5cqw,42px);
+  line-height: 1.12;
+  letter-spacing: -.038em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.pur-col-sub {
+  font-size: clamp(14px,1.05cqw,17px);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  opacity: .6;
+}
+.pur-pillars { list-style: none; margin: 20px 0 0; padding: 0; }
+.pur-pillar { margin-bottom: 18px; }
+.pur-pillar-t {
+  display: block;
+  font-size: clamp(13px,.95cqw,15px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.pur-bullets { list-style: none; margin: 0; padding: 0; }
+.pur-bullets li {
+  font-size: clamp(12px,.82cqw,13px);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--ink);
+  opacity: .5;
+  letter-spacing: -.005em;
+  padding-left: 14px;
+  position: relative;
+}
+.pur-bullets li::before {
+  content: '\2013';
+  position: absolute;
+  left: 0;
+  opacity: .6;
+}
+@media (max-width: 900px) {
+  .pur-cols { grid-template-columns: 1fr; gap: 44px; }
+  .pur-div { display: none; }
+}
 </style>
 
 </head>
@@ -252,6 +342,69 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ===== PURPOSE: MISSION · VISION · CORE VALUE ===== -->
+<section class="pur-sec" id="purpose">
+  <div class="pur-wrap">
+    <div class="pur-eyebrow" data-t="pur.eyebrow">我们的理念</div>
+    <div class="pur-cols">
+
+      <div class="pur-col rv-g" style="--d:0s">
+        <div class="pur-col-label" data-t="pur.mission.label">使命</div>
+        <div class="pur-col-h" data-t="pur.mission.h">为更美好的世界而投资</div>
+        <p class="pur-col-sub" data-t="pur.mission.body">「投资」是指我们投入资源的去向，「更美好的世界」是指为下一代打造可持续的未来。</p>
+      </div>
+
+      <div class="pur-div" aria-hidden="true"></div>
+
+      <div class="pur-col rv-g" style="--d:.1s">
+        <div class="pur-col-label" data-t="pur.vision.label">愿景</div>
+        <div class="pur-col-h" data-t="pur.vision.h">打造可持续发展、各方共荣的企业集团</div>
+      </div>
+
+      <div class="pur-div" aria-hidden="true"></div>
+
+      <div class="pur-col rv-g" style="--d:.2s">
+        <div class="pur-col-label" data-t="pur.cv.label">核心价値观</div>
+        <div class="pur-col-h" data-t="pur.cv.h">以人为本 传承永续</div>
+        <ul class="pur-pillars">
+          <li class="pur-pillar">
+            <span class="pur-pillar-t" data-t="pur.cv.passion.t">热忱</span>
+            <ul class="pur-bullets">
+              <li data-t="pur.cv.passion.b1">热爱工作</li>
+              <li data-t="pur.cv.passion.b2">关爱他人</li>
+              <li data-t="pur.cv.passion.b3">热爱生活</li>
+            </ul>
+          </li>
+          <li class="pur-pillar">
+            <span class="pur-pillar-t" data-t="pur.cv.care.t">关怀</span>
+            <ul class="pur-bullets">
+              <li data-t="pur.cv.care.b1">关爱他人</li>
+              <li data-t="pur.cv.care.b2">关爱社区</li>
+            </ul>
+          </li>
+          <li class="pur-pillar">
+            <span class="pur-pillar-t" data-t="pur.cv.commit.t">担当</span>
+            <ul class="pur-bullets">
+              <li data-t="pur.cv.commit.b1">对人负责</li>
+              <li data-t="pur.cv.commit.b2">对产品负责</li>
+              <li data-t="pur.cv.commit.b3">对社区负责</li>
+            </ul>
+          </li>
+          <li class="pur-pillar">
+            <span class="pur-pillar-t" data-t="pur.cv.sustain.t">永续</span>
+            <ul class="pur-bullets">
+              <li data-t="pur.cv.sustain.b1">育才永续</li>
+              <li data-t="pur.cv.sustain.b2">产品永续</li>
+              <li data-t="pur.cv.sustain.b3">企业致远</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+    </div>
   </div>
 </section>
 
