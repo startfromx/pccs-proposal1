@@ -187,12 +187,10 @@
 .pur-pillars { list-style: none; margin: 20px 0 0; padding: 0; }
 .pur-pillar { margin-bottom: 18px; }
 .pur-pillar-t {
-  display: block;
   font-size: clamp(13px,.95cqw,15px);
   font-weight: 600;
   letter-spacing: -.01em;
   color: var(--ink);
-  margin-bottom: 4px;
 }
 .pur-bullets { list-style: none; margin: 0; padding: 0; }
 .pur-bullets li {
@@ -250,6 +248,10 @@
   #purpose .rv-g { transform: none; opacity: 1; }
   #purpose .pur-col-h { clip-path: none; transition: none; }
 }
+
+/* Fix 2: tighten Manifesto → Purpose gap */
+.manifesto-sec { padding-bottom: clamp(40px,4vw,64px); }
+.pur-sec { padding-top: clamp(40px,4vw,64px); }
 </style>
 
 </head>
