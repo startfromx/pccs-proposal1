@@ -490,9 +490,9 @@
     'pur.cv.care.t': '关怀',
     'pur.cv.care.sub': '关爱他人、关爱社区',
     'pur.cv.commit.t': '担当',
-    'pur.cv.commit.sub': '对人、对产品、对社区负责',
+    'pur.cv.commit.sub': '对人负责、对产品负责、对社区负责',
     'pur.cv.sustain.t': '永续',
-    'pur.cv.sustain.sub': '育才、产品、企业永续',
+    'pur.cv.sustain.sub': '育才永续、产品永续、企业永续',
 
     'badge.eyebrow': '特殊工艺',
     'badge.h2': '您赋予徽章意义，<br>我们赋予它品质。',
