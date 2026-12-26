@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="stylesheet" href="../assets/css/fonts.css">
-  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261217-badge-fix2">
+  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261226-manifesto-2">
   <link rel="stylesheet" href="../assets/css/pccs-pages.css?v=20261126-1">
 
   <style>
@@ -186,109 +186,6 @@
       font-weight: 700;
       color: var(--muted);
       margin-top: 0;
-    }
-
-    /* ─────────────────────────────────────────────────────────────────────────
-       SECTION 2 — MANIFESTO SPLIT
-       Asymmetric: large editorial text left, image with quote-overlay right.
-    ───────────────────────────────────────────────────────────────────────── */
-    .manifesto-sec {
-      padding: clamp(88px, 12vw, 180px) clamp(24px, 5vw, 80px);
-      background: #fff;
-      container-type: inline-size;
-    }
-    .manifesto-wrap {
-      max-width: 1840px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(48px, 6cqw, 120px);
-      align-items: start;
-    }
-    .manifesto-left {}
-    .manifesto-kicker {
-      font-size: clamp(11px, .8cqw, 14px);
-      letter-spacing: .19em;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: var(--green);
-      margin-bottom: 28px;
-    }
-    .manifesto-h2 {
-      font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
-      font-weight: 300;
-      font-size: clamp(32px, 4.2cqw, 76px);
-      line-height: 1.02;
-      letter-spacing: -.048em;
-      color: var(--ink);
-      margin-bottom: 40px;
-    }
-    .manifesto-body {
-      font-size: clamp(17px, 1.38cqw, 24px);
-      font-weight: 300;
-      line-height: 1.65;
-      letter-spacing: -.012em;
-      color: var(--ink);
-      max-width: 36em;
-    }
-    .manifesto-body p + p { margin-top: 1.2em; }
-    .manifesto-body-cn {
-      margin-top: 1.6em;
-      font-size: clamp(13px, 1cqw, 17px);
-      line-height: 1.7;
-      color: var(--muted);
-    }
-    .manifesto-sign {
-      margin-top: 40px;
-      font-size: clamp(20px, 2cqw, 36px);
-      font-weight: 300;
-      letter-spacing: -.03em;
-      color: var(--green);
-      line-height: 1.2;
-    }
-    /* Right column: image with embedded quote overlay */
-    .manifesto-right {
-      position: relative;
-    }
-    .manifesto-imgwrap {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      aspect-ratio: 3 / 2;
-    }
-    .manifesto-imgwrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      transform: scale(1.04);
-      transition: transform 1s cubic-bezier(.22,.61,.36,1);
-      will-change: transform;
-    }
-    .manifesto-imgwrap.in img { transform: scale(1); }
-    .manifesto-img-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.72) 100%);
-    }
-    .manifesto-img-caption {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      padding: clamp(20px, 2.4cqw, 40px) clamp(18px, 2.2cqw, 36px);
-      color: #fff;
-    }
-    .manifesto-img-caption-q {
-      font-size: clamp(17px, 1.4cqw, 24px);
-      font-weight: 300;
-      line-height: 1.38;
-      letter-spacing: -.018em;
-      margin-bottom: 10px;
-    }
-    .manifesto-img-caption-cn {
-      font-size: clamp(12px, .85cqw, 15px);
-      font-weight: 300;
-      color: rgba(255,255,255,.58);
-      line-height: 1.5;
     }
 
     /* ─────────────────────────────────────────────────────────────────────────
@@ -1204,6 +1101,13 @@
     @media (max-width: 420px) {
       .grp-hero.hero-stage { min-height: 620px; }
     }
+
+    /* Group-only: Manifesto + Purpose full-bleed to match home page width */
+    .manifesto-sec,
+    .pur-sec {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+    }
   </style>
   <link rel="stylesheet" href="../assets/css/leadership-modal.css?v=20261208-1">
 </head>
@@ -1242,53 +1146,9 @@
   <!-- ══ Main content ════════════════════════════════════════════════════════ -->
   <main id="main-content">
 
-    <!-- ── SECTION 2: MANIFESTO SPLIT ────────────────────────────────────── -->
-    <section class="manifesto-sec" aria-labelledby="manifesto-h2">
-      <div class="manifesto-wrap">
+    <div data-component="manifesto-purpose"></div>
 
-        <div class="manifesto-left">
-          <div class="rv-g">
-            <div class="manifesto-kicker">The Manifesto</div>
-            <h2 class="manifesto-h2" id="manifesto-h2">
-              Some companies<br>chase the future.<br>We engineer it.
-            </h2>
-          </div>
-          <div class="rv-g" style="--d:.1s">
-            <div class="manifesto-body">
-              <p>
-                Where others see a garment, a device, a business &mdash; we see a problem to be solved, precisely.
-              </p>
-              <p>
-                Not fashion. Not luck. Engineering. Measured, proven, built to last.
-                And it reaches further than cloth now &mdash; into health, into how people live,
-                into whatever the next fifty years demand.
-              </p>
-              <p>
-                One discipline. Many futures.
-              </p>
-            </div>
-            <div class="manifesto-sign">PCCS. Engineering Future.</div>
-          </div>
-        </div>
-
-        <!-- Right column: image with quote -->
-        <div class="manifesto-right rv-g" style="--d:.18s">
-          <div class="manifesto-imgwrap">
-            <img src="../images/group/manifesto.webp"
-                 alt="PCCS craftsmanship — the mark behind the marks">
-            <div class="manifesto-img-overlay" aria-hidden="true"></div>
-            <div class="manifesto-img-caption" aria-hidden="true">
-              <div class="manifesto-img-caption-q">
-                &ldquo;The world&rsquo;s biggest brands don&rsquo;t hand that to just anyone. For fifty years, they&rsquo;ve handed it to us.&rdquo;
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ── SECTION 3: ONE SYSTEM (dark) ──────────────────────────────────── -->
+        <!-- ── SECTION 3: ONE SYSTEM (dark) ──────────────────────────────────── -->
     <section class="onesys-sec" id="one-system" aria-labelledby="onesys-h2">
       <div class="onesys-wrap">
 
@@ -1587,7 +1447,7 @@
 
   <!-- ══ Footer ══════════════════════════════════════════════════════════════ -->
 
-  <script src="../assets/js/pccs-home.js?v=20261219-5"></script>
+  <script src="../assets/js/pccs-home.js?v=20261226-manifesto"></script>
   <script>
   (function () {
     'use strict';

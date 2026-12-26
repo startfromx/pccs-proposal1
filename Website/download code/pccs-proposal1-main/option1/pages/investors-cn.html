@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="stylesheet" href="../assets/css/fonts.css">
-  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261217-badge-fix2">
+  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261226-manifesto-2">
   <link rel="stylesheet" href="../assets/css/pccs-pages.css?v=20261126-1">
 
   <style>
@@ -1088,7 +1088,7 @@
 
 <!-- ===== PAGE FOOTER ===== -->
 
-<script src="../assets/js/pccs-home.js?v=20261219-5"></script>
+<script src="../assets/js/pccs-home.js?v=20261226-manifesto"></script>
 <script src="../assets/js/investor-documents.js?v=20261209-1"></script>
 <script src="../assets/js/group-content.js?v=20261210-1"></script>
 <script src="../assets/js/investor-documents-remote.js?v=13"></script>
@@ -1120,6 +1120,25 @@
     });
   } else {
     document.querySelectorAll('.rv').forEach(function (el) {
+      el.classList.add('in');
+    });
+  }
+
+  /* ---- 2. SCROLL REVEAL (.rv-g) — leadership section ---- */
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    var rvgObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          rvgObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.rv-g').forEach(function (el) {
+      rvgObserver.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.rv-g').forEach(function (el) {
       el.classList.add('in');
     });
   }
