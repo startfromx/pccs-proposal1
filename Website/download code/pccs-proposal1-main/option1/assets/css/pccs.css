@@ -835,3 +835,5 @@
 .pur-pillar-sub{font-size:clamp(12px,.82cqw,13px);font-weight:300;color:var(--ink);opacity:.55;letter-spacing:-.005em;}
 #purpose{border-top:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08);}
 @media(max-width:900px){.pur-cols{grid-template-columns:1fr;gap:44px;}.pur-div{display:none;}.pur-col{padding:0;}}
+.nowrap-desktop{white-space:nowrap;}
+@media(max-width:900px){.nowrap-desktop{white-space:normal;}}
