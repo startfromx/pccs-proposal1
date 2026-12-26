@@ -1124,6 +1124,25 @@
     });
   }
 
+  /* ---- 2. SCROLL REVEAL (.rv-g) — leadership section ---- */
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    var rvgObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          rvgObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.rv-g').forEach(function (el) {
+      rvgObserver.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.rv-g').forEach(function (el) {
+      el.classList.add('in');
+    });
+  }
+
   /* Chinese Investors keeps its translated leadership markup; bind the shared modal behavior without replacing it. */
   var leaderModal = document.querySelector('[data-leader-modal]');
   if (leaderModal) {
