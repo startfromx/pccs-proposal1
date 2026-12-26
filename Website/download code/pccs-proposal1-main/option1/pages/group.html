@@ -291,6 +291,81 @@
       line-height: 1.5;
     }
 
+
+    /* ── Purpose section (Mission · Vision · Core Value) ────────────────── */
+    .pur-sec {
+      padding: clamp(80px,10vw,160px) clamp(24px,5vw,80px);
+      background: #fff;
+      container-type: inline-size;
+    }
+    .pur-sec { padding-top: clamp(40px,4vw,64px); padding-bottom: clamp(40px,4vw,64px); }
+    .pur-wrap { max-width: 1840px; margin: 0 auto; }
+    .pur-eyebrow {
+      font-size: clamp(11px,.8cqw,14px);
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 52px;
+    }
+    .pur-cols {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr 1px 1fr;
+      align-items: start;
+    }
+    .pur-div { background: rgba(0,0,0,.1); align-self: stretch; }
+    .pur-col { padding: 0 clamp(24px,2.8cqw,52px); }
+    .pur-col:first-child { padding-left: 0; }
+    .pur-col:last-child { padding-right: 0; }
+    .pur-col-label {
+      font-size: clamp(11px,.78cqw,13px);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--red);
+      opacity: 1;
+      margin-bottom: 20px;
+    }
+    .pur-col-h {
+      font-family: 'Inter','Noto Sans SC',system-ui,sans-serif;
+      font-weight: 300;
+      font-size: clamp(22px,2.5cqw,42px);
+      line-height: 1.12;
+      letter-spacing: -.038em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .pur-col-sub {
+      font-size: clamp(14px,1.05cqw,17px);
+      font-weight: 300;
+      line-height: 1.65;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      opacity: .6;
+    }
+    .pur-pillars { list-style: none; margin: 20px 0 0; padding: 0; }
+    .pur-pillar { margin-bottom: 10px; }
+    .pur-pillar-t {
+      font-size: clamp(13px,.95cqw,15px);
+      font-weight: 600;
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+    .pur-sep { color: rgba(0,0,0,.35); padding: 0 .45em; font-weight: 300; }
+    .pur-pillar-sub {
+      font-size: clamp(12px,.82cqw,13px);
+      font-weight: 300;
+      color: var(--ink);
+      opacity: .55;
+      letter-spacing: -.005em;
+    }
+    .manifesto-sec { padding-bottom: clamp(40px,4vw,64px); }
+    #purpose { border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); }
+    @media (max-width: 900px) {
+      .pur-cols { grid-template-columns: 1fr; gap: 44px; }
+      .pur-div { display: none; }
+      .pur-col { padding: 0; }
+    }
     /* ─────────────────────────────────────────────────────────────────────────
        SECTION 3 — ONE SYSTEM (dark)
        The group arms. Asymmetric grid (2fr 1fr 1fr) on dark ground.
@@ -1243,7 +1318,7 @@
   <main id="main-content">
 
     <!-- ── SECTION 2: MANIFESTO SPLIT ────────────────────────────────────── -->
-    <section class="manifesto-sec" aria-labelledby="manifesto-h2">
+    <section class="manifesto-sec" id="manifesto" aria-labelledby="manifesto-h2">
       <div class="manifesto-wrap">
 
         <div class="manifesto-left">
@@ -1285,6 +1360,42 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ── PURPOSE: MISSION · VISION · CORE VALUE ───────────────────────── -->
+    <section class="pur-sec" id="purpose">
+      <div class="pur-wrap">
+        <div class="pur-eyebrow" data-t="pur.eyebrow">Purpose</div>
+        <div class="pur-cols">
+
+          <div class="pur-col rv-g" style="--d:0s">
+            <div class="pur-col-label" data-t="pur.mission.label">Mission</div>
+            <div class="pur-col-h" data-t="pur.mission.h">Invest for a better world</div>
+            <p class="pur-col-sub" data-t="pur.mission.body">&ldquo;Invest&rdquo; is where we put our resources. &ldquo;A better world&rdquo; is a sustainable future for the next generation.</p>
+          </div>
+
+          <div class="pur-div" aria-hidden="true"></div>
+
+          <div class="pur-col rv-g" style="--d:.15s">
+            <div class="pur-col-label" data-t="pur.vision.label">Vision</div>
+            <div class="pur-col-h" data-t="pur.vision.h">A Group of Sustainable Companies with Happy Stakeholders</div>
+          </div>
+
+          <div class="pur-div" aria-hidden="true"></div>
+
+          <div class="pur-col rv-g" style="--d:.3s">
+            <div class="pur-col-label" data-t="pur.cv.label">Core Value</div>
+            <div class="pur-col-h" data-t="pur.cv.h">People first. A sustainable legacy.</div>
+            <ul class="pur-pillars">
+              <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.passion.t">Passion</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.passion.sub">Passion for work, people &amp; life</span></li>
+              <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.care.t">Care</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.care.sub">Care for people &amp; community</span></li>
+              <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.commit.t">Commitment</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.commit.sub">Commitment to people, product &amp; community</span></li>
+              <li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.sustain.t">Sustainability</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.sustain.sub">Sustainable talent, product &amp; company</span></li>
+            </ul>
+          </div>
+
+        </div>
       </div>
     </section>
 
