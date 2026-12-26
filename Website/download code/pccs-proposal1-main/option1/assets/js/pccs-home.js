@@ -783,7 +783,7 @@
       html('.grp-hero-card-label', '关于集团');
       html('.grp-hero-foot', '<span>成工业集团 · 成立于 1973 年 · 马来西亚交易所 股票代码 6068</span><span>热忱 · 关怀 · 担当 · 永续</span>');
       html('.manifesto-kicker', '企业宣言');
-      html('.manifesto-h2', '有些企业追逐未来。<br>我们，<br>用工程把它造出来。');
+      html('.manifesto-h2', '有些企业追逐未来。<br><span class="nowrap-desktop">我们，用工程把它造出来。</span>');
       html('.onesys-kicker', '集团业务');
       html('.onesys-h2', '智造<br><em>未来。</em>');
       html('.story-kicker', '我们的故事');
