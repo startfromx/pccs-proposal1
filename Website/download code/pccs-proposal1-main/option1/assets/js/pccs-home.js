@@ -272,6 +272,30 @@
     document.body.insertAdjacentHTML('beforeend', footer);
   })();
 
+  /* ============ MANIFESTO + PURPOSE INJECTION ============
+     Finds <div data-component="manifesto-purpose"></div> on any host page
+     and replaces it with the Manifesto + Purpose sections in the correct lang.
+     Runs synchronously so the page-local rv-g IntersectionObserver (inline
+     <script> at end of <body>) finds .rv-g elements already in the DOM.
+  ============================================== */
+  (function(){
+    var placeholder = document.querySelector('[data-component="manifesto-purpose"]');
+    if (!placeholder) return;
+    var file = window.location.pathname.split('/').pop() || 'index.html';
+    var isCn = /-cn\.html$/.test(file);
+    var sub = window.location.pathname.indexOf('/pages/') !== -1;
+    var r = sub ? '../' : '';
+    var imgSrc = r + 'images/group/manifesto.webp';
+
+    var manifesto = isCn
+      ? '<section class="manifesto-sec" id="manifesto" aria-labelledby="manifesto-h2"><div class="manifesto-wrap"><div class="manifesto-left"><div class="rv-g"><div class="manifesto-kicker">企业宣言</div><h2 class="manifesto-h2" id="manifesto-h2">有些企业追逐未来。<br>我们，用工程把它造出来。</h2></div><div class="rv-g" style="--d:.1s"><div class="manifesto-body"><p>别人看到一件衣服、一件器械、一门生意——而在我们眼中，那是需要被精准破解的工程课题。</p><p>不是时尚，不是运气——靠的是工程。严谨度量、实力验证、历久弥坚。如今，我们的业务早已跨越传统服装制造的边界——延伸至医疗健康，融入人们的生活，去满足未来不断涌现的新需求。</p><p>一套准则，无限未来。</p></div><div class="manifesto-sign">成工业。智造未来。</div></div></div><div class="manifesto-right rv-g" style="--d:.18s"><div class="manifesto-imgwrap"><img src="' + imgSrc + '" alt="成工业精工——品牌背后的匠心"><div class="manifesto-img-overlay" aria-hidden="true"></div><div class="manifesto-img-caption" aria-hidden="true"><div class="manifesto-img-caption-q">&ldquo;全球最大的品牌，不会把这份重托交给任何人。五十年来，他们把它交给了我们。&rdquo;</div></div></div></div></div></section>'
+      : '<section class="manifesto-sec" id="manifesto" aria-labelledby="manifesto-h2"><div class="manifesto-wrap"><div class="manifesto-left"><div class="rv-g"><div class="manifesto-kicker">The Manifesto</div><h2 class="manifesto-h2" id="manifesto-h2">Some companies<br>chase the future.<br>We engineer it.</h2></div><div class="rv-g" style="--d:.1s"><div class="manifesto-body"><p>Where others see a garment, a device, a business &mdash; we see a problem to be solved, precisely.</p><p>Not fashion. Not luck. Engineering. Measured, proven, built to last. And it reaches further than cloth now &mdash; into health, into how people live, into whatever the next fifty years demand.</p><p>One discipline. Many futures.</p></div><div class="manifesto-sign">PCCS. Engineering Future.</div></div></div><div class="manifesto-right rv-g" style="--d:.18s"><div class="manifesto-imgwrap"><img src="' + imgSrc + '" alt="PCCS craftsmanship &mdash; the mark behind the marks"><div class="manifesto-img-overlay" aria-hidden="true"></div><div class="manifesto-img-caption" aria-hidden="true"><div class="manifesto-img-caption-q">&ldquo;The world&rsquo;s biggest brands don&rsquo;t hand that to just anyone. For fifty years, they&rsquo;ve handed it to us.&rdquo;</div></div></div></div></div></section>';
+
+    var purpose = '<section class="pur-sec" id="purpose"><div class="pur-wrap"><div class="pur-eyebrow" data-t="pur.eyebrow">Purpose</div><div class="pur-cols"><div class="pur-col rv-g" style="--d:0s"><div class="pur-col-label" data-t="pur.mission.label">Mission</div><div class="pur-col-h" data-t="pur.mission.h">Invest for a better world</div><p class="pur-col-sub" data-t="pur.mission.body">&ldquo;Invest&rdquo; is where we put our resources. &ldquo;A better world&rdquo; is a sustainable future for the next generation.</p></div><div class="pur-div" aria-hidden="true"></div><div class="pur-col rv-g" style="--d:.15s"><div class="pur-col-label" data-t="pur.vision.label">Vision</div><div class="pur-col-h" data-t="pur.vision.h">A Group of Sustainable Companies with Happy Stakeholders</div></div><div class="pur-div" aria-hidden="true"></div><div class="pur-col rv-g" style="--d:.3s"><div class="pur-col-label" data-t="pur.cv.label">Core Value</div><div class="pur-col-h" data-t="pur.cv.h">People first. A sustainable legacy.</div><ul class="pur-pillars"><li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.passion.t">Passion</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.passion.sub">Passion for work, people &amp; life</span></li><li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.care.t">Care</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.care.sub">Care for people &amp; community</span></li><li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.commit.t">Commitment</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.commit.sub">Commitment to people, product &amp; community</span></li><li class="pur-pillar"><span class="pur-pillar-t" data-t="pur.cv.sustain.t">Sustainability</span><span class="pur-sep" aria-hidden="true">｜</span><span class="pur-pillar-sub" data-t="pur.cv.sustain.sub">Sustainable talent, product &amp; company</span></li></ul></div></div></div></section>';
+
+    placeholder.outerHTML = manifesto + purpose;
+  })();
+
   /* Re-apply deep links after the shared navigation and footer have been
      inserted, so section links land correctly on every page. */
   (function(){
