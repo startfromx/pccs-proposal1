@@ -836,6 +836,8 @@
 .pur-pillar-sub{font-size:clamp(12px,.82cqw,13px);font-weight:300;color:var(--ink);opacity:.55;letter-spacing:-.005em;}
 #purpose{border-top:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08);}
 @media(max-width:900px){.pur-cols{grid-template-columns:1fr;gap:44px;}.pur-div{display:none;}.pur-col{padding:0;}}
+.hide-core-value .pur-cols{grid-template-columns:1fr 1px 1fr;}
+.hide-core-value .pur-col:nth-child(5),.hide-core-value .pur-div:nth-child(4){display:none;}
 .manifesto-h2 .nowrap-desktop,
 .manifesto-h2 span.nowrap-desktop{
   display:inline-block!important;
