@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
 <link rel="stylesheet" href="../assets/css/fonts.css">
-<link rel="stylesheet" href="../assets/css/pccs.css?v=20261226-manifesto-3">
+<link rel="stylesheet" href="../assets/css/pccs.css?v=20261228-values">
 <link rel="stylesheet" href="../assets/css/pccs-pages.css">
 <style>
 /* =====================================================================
@@ -291,12 +291,10 @@ html[lang="zh-CN"] .cr-values-h2 { letter-spacing: 0; }
 }
 .cr-value-item {
   padding: clamp(28px, 2.8cqw, 48px) clamp(22px, 2.2cqw, 38px);
-  border-right: 1px solid rgba(255,255,255,.16);
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-.cr-value-item:last-child { border-right: none; }
 .cr-value-letter {
   font-size: clamp(48px, 6cqw, 108px);
   font-weight: 700;
@@ -787,15 +785,6 @@ html[lang="zh-CN"] span.cr-zh { display: inline; }
 
   .cr-belief-grid { grid-template-columns: 1fr; gap: 24px; }
   .cr-values-grid { grid-template-columns: repeat(2, 1fr); }
-  .cr-value-item:nth-child(2) { border-right: none; }
-  .cr-value-item:nth-child(3) {
-    border-right: 1px solid rgba(255,255,255,.16);
-    border-top: 1px solid rgba(255,255,255,.16);
-  }
-  .cr-value-item:nth-child(4) {
-    border-right: none;
-    border-top: 1px solid rgba(255,255,255,.16);
-  }
 
   .cr-disciplines-header { flex-direction: column; align-items: flex-start; gap: 12px; }
   .cr-disciplines-tools { align-self: flex-start; }
@@ -829,11 +818,9 @@ html[lang="zh-CN"] span.cr-zh { display: inline; }
 
   .cr-values-grid { grid-template-columns: 1fr; border: none; gap: 0; }
   .cr-value-item {
-    border-right: none;
     border-top: none;
     border-bottom: 1px solid rgba(255,255,255,.16);
   }
-  .cr-value-item:last-child { border-bottom: none; }
 
   .cr-disciplines-header { flex-direction: column; align-items: flex-start; gap: 12px; }
   .cr-disciplines-h2 { font-size: clamp(24px, 8vw, 40px); letter-spacing: -.03em; }
@@ -1013,32 +1000,43 @@ html[lang="zh-CN"] .cr-hero.hero-stage .cr-hero-h1 { line-height:1.04; letter-sp
         <article class="cr-value-item rv" style="--d:.08s;" role="listitem">
           <span class="cr-value-letter" aria-hidden="true">P</span>
           <h3 class="cr-value-name">热忱</h3>
-          <p class="cr-value-desc">别人只是供应，我们把它解决。</p>
+          <ul class="cr-value-lines">
+            <li>热爱工作</li>
+            <li>关爱他人</li>
+            <li>热爱生活</li>
+          </ul>
         </article>
 
         <article class="cr-value-item rv" style="--d:.15s;" role="listitem">
           <span class="cr-value-letter" aria-hidden="true">C</span>
           <h3 class="cr-value-name">关怀</h3>
-          <p class="cr-value-desc">我们不留任何侥幸。</p>
+          <ul class="cr-value-lines">
+            <li>关爱他人</li>
+            <li>关爱社区</li>
+          </ul>
         </article>
 
         <article class="cr-value-item rv" style="--d:.22s;" role="listitem">
           <span class="cr-value-letter" aria-hidden="true">C</span>
           <h3 class="cr-value-name">担当</h3>
-          <p class="cr-value-desc">一单接一单，守住标准。</p>
+          <ul class="cr-value-lines">
+            <li>对人负责</li>
+            <li>对产品负责</li>
+            <li>对社区负责</li>
+          </ul>
         </article>
 
         <article class="cr-value-item rv" style="--d:.29s;" role="listitem">
           <span class="cr-value-letter" aria-hidden="true">S</span>
           <h3 class="cr-value-name">永续</h3>
-          <p class="cr-value-desc">建设，但不花掉明天。</p>
+          <ul class="cr-value-lines">
+            <li>育才永续</li>
+            <li>产品永续</li>
+            <li>企业永续</li>
+          </ul>
         </article>
       </div>
 
-      <div class="cr-values-vision rv" style="--d:.36s;">
-        愿景 —— 一家让每位利益相关者都安心的永续企业集团。<br>
-        使命 —— 为更美好的世界而投资。
-      </div>
 
       </div>
     </section>
