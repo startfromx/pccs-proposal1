@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="stylesheet" href="../assets/css/fonts.css">
-  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261226-manifesto-3">
+  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261228-values-6">
   <link rel="stylesheet" href="../assets/css/pccs-pages.css?v=20261126-1">
 
   <style>
@@ -819,12 +819,10 @@
     }
     .values-item {
       padding: clamp(28px, 2.8cqw, 48px) clamp(22px, 2.2cqw, 38px);
-      border-right: 1px solid rgba(255,255,255,.16);
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-    .values-item:last-child { border-right: none; }
     .values-letter {
       font-size: clamp(48px, 6cqw, 108px);
       font-weight: 700;
@@ -917,15 +915,6 @@
       .values-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .values-item:nth-child(2) { border-right: none; }
-      .values-item:nth-child(3) {
-        border-right: 1px solid rgba(255,255,255,.16);
-        border-top: 1px solid rgba(255,255,255,.16);
-      }
-      .values-item:last-child {
-        border-right: none;
-        border-top: 1px solid rgba(255,255,255,.16);
-      }
       .proof-nums {
         grid-template-columns: 1fr 1fr;
         gap: 0;
@@ -1000,8 +989,6 @@
       .proof-num:nth-child(4) { border-left: 1px solid var(--line); padding-left: 16px; }
       .footprint-grid { grid-template-columns: 1fr; }
       .values-grid { grid-template-columns: 1fr; border: none; gap: 0; }
-      .values-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.16); }
-      .values-item:last-child { border-bottom: none; }
       .group-cta-inner { flex-direction: column; align-items: flex-start; }
       .group-cta-pills { width: 100%; }
       .group-cta-pills .pill-btn { flex: 1; min-width: 140px; justify-content: center; }
@@ -1073,7 +1060,7 @@
   </style>
   <link rel="stylesheet" href="../assets/css/leadership-modal.css?v=20261208-1">
 </head>
-<body class="page-document">
+<body class="page-document hide-core-value">
 
   <!-- ══ SECTION 1: HERO ════════════════════════════════════════════════════ -->
   <div class="page">
@@ -1112,6 +1099,56 @@
   <main id="main-content">
 
     <div data-component="manifesto-purpose"></div>
+
+    <!-- ── SECTION 8: VALUES (PCCS acronym) ──────────────────────────────── -->
+    <section class="values-sec" id="values" aria-labelledby="values-h2">
+      <div class="values-wrap">
+
+        <div class="values-kicker rv-g">我们的价值观</div>
+        <p class="values-intro rv-g" id="values-h2" style="--d:.1s">
+          以人为本，传承永续。
+        </p>
+
+        <div class="values-grid" role="list">
+          <div class="values-item rv-g" style="--d:.08s" role="listitem">
+            <div class="values-letter" aria-hidden="true">P</div>
+            <div class="values-name">热忱</div>
+            <ul class="values-lines">
+              <li>热爱工作</li>
+              <li>关爱他人</li>
+              <li>热爱生活</li>
+            </ul>
+          </div>
+          <div class="values-item rv-g" style="--d:.16s" role="listitem">
+            <div class="values-letter" aria-hidden="true">C</div>
+            <div class="values-name">关怀</div>
+            <ul class="values-lines">
+              <li>关爱他人</li>
+              <li>关爱社区</li>
+            </ul>
+          </div>
+          <div class="values-item rv-g" style="--d:.24s" role="listitem">
+            <div class="values-letter" aria-hidden="true">C</div>
+            <div class="values-name">担当</div>
+            <ul class="values-lines">
+              <li>对人负责</li>
+              <li>对产品负责</li>
+              <li>对社区负责</li>
+            </ul>
+          </div>
+          <div class="values-item rv-g" style="--d:.32s" role="listitem">
+            <div class="values-letter" aria-hidden="true">S</div>
+            <div class="values-name">永续</div>
+            <ul class="values-lines">
+              <li>育才永续</li>
+              <li>产品永续</li>
+              <li>企业永续</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
 
         <!-- ── SECTION 3: ONE SYSTEM (dark) ──────────────────────────────────── -->
     <section class="onesys-sec" id="one-system" aria-labelledby="onesys-h2">
@@ -1369,45 +1406,6 @@
       </div>
     </section>
 
-    <!-- ── SECTION 8: VALUES (PCCS acronym) ──────────────────────────────── -->
-    <section class="values-sec" id="values" aria-labelledby="values-h2">
-      <div class="values-wrap">
-
-        <div class="values-kicker rv-g">我们的价值观</div>
-        <p class="values-intro rv-g" id="values-h2" style="--d:.1s">
-          以人为本，传承永续。
-        </p>
-
-        <div class="values-grid" role="list">
-          <div class="values-item rv-g" style="--d:.08s" role="listitem">
-            <div class="values-letter" aria-hidden="true">P</div>
-            <div class="values-name">热忱</div>
-            <div class="values-desc">别人只是供应，我们把它解决。</div>
-          </div>
-          <div class="values-item rv-g" style="--d:.16s" role="listitem">
-            <div class="values-letter" aria-hidden="true">C</div>
-            <div class="values-name">关怀</div>
-            <div class="values-desc">我们不留任何侥幸。</div>
-          </div>
-          <div class="values-item rv-g" style="--d:.24s" role="listitem">
-            <div class="values-letter" aria-hidden="true">C</div>
-            <div class="values-name">担当</div>
-            <div class="values-desc">一单接一单，守住标准。</div>
-          </div>
-          <div class="values-item rv-g" style="--d:.32s" role="listitem">
-            <div class="values-letter" aria-hidden="true">S</div>
-            <div class="values-name">永续</div>
-            <div class="values-desc">建设，但不花掉明天。</div>
-          </div>
-        </div>
-
-        <div class="values-vision rv-g" style="--d:.4s">
-          愿景 —— 一家让每位利益相关者都安心的永续企业集团。<br>
-          使命 —— 为更美好的世界而投资。
-        </div>
-
-      </div>
-    </section>
 
   </main>
 

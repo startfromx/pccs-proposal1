@@ -836,6 +836,8 @@
 .pur-pillar-sub{font-size:clamp(12px,.82cqw,13px);font-weight:300;color:var(--ink);opacity:.55;letter-spacing:-.005em;}
 #purpose{border-top:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08);}
 @media(max-width:900px){.pur-cols{grid-template-columns:1fr;gap:44px;}.pur-div{display:none;}.pur-col{padding:0;}}
+.hide-core-value .pur-cols{grid-template-columns:1fr 1px 1fr;}
+.hide-core-value .pur-col:nth-child(5),.hide-core-value .pur-div:nth-child(4){display:none;}
 .manifesto-h2 .nowrap-desktop,
 .manifesto-h2 span.nowrap-desktop{
   display:inline-block!important;
@@ -851,3 +853,14 @@
     white-space:normal!important;
   }
 }
+
+/* === OUR VALUES — image-background card redesign (2026-12-28) === */
+.values-item:nth-child(1),.cr-value-item:nth-child(1){background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('../../images/group/Value/Passion.webp') center/cover no-repeat;}
+.values-item:nth-child(2),.cr-value-item:nth-child(2){background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('../../images/group/Value/Care.webp') center/cover no-repeat;}
+.values-item:nth-child(3),.cr-value-item:nth-child(3){background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('../../images/group/Value/Commitment.webp') center/cover no-repeat;}
+.values-item:nth-child(4),.cr-value-item:nth-child(4){background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('../../images/group/Value/Sustainability.webp') center/cover no-repeat;}
+.values-grid,.cr-values-grid{border:none !important;gap:4px !important;}
+.values-item,.values-item:last-child,.cr-value-item,.cr-value-item:last-child{border:none;min-height:clamp(260px,26cqw,440px);border-radius:16px;overflow:hidden;}
+.values-letter,.cr-value-letter{color:#fff !important;opacity:1 !important;}
+.values-lines,.cr-value-lines{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;}
+.values-lines li,.cr-value-lines li{font-size:clamp(12px,.95cqw,16px);line-height:1.5;color:rgba(255,255,255,.85);font-weight:300;}

@@ -707,7 +707,6 @@
         html('.values-kicker', 'Our Values');
         html('.values-intro', 'People first. A sustainable legacy.');
         textAll('.values-name', ['Passion','Care','Commitment','Sustainability']);
-        textAll('.values-desc', ['We solve what others just supply.','We leave nothing to chance.','We hold the standard, order after order.','We build without costing tomorrow.']);
       }
       if (document.querySelector('.inv-hero')) {
         html('.inv-kicker', 'Equity Story');
@@ -798,8 +797,6 @@
       html('.group-cta-h2', '工程能力，<br>远不止于布料。');
       html('.group-cta-sub', '探索成工业背后的业务、数据与机会。');
       textAll('.values-name', ['热忱','关怀','担当','永续']);
-      textAll('.values-desc', ['我们解决问题，而非仅仅供货。','我们不留任何侥幸。','一单接一单，守住标准。','建设，但不花掉明天。']);
-      html('.values-vision', '愿景 —— 一家让每位利益相关者都安心的永续企业集团。<br>使命 —— 为更美好的世界而投资。');
       textAll('.onesys-card h3', ['服装工程','医疗工程','金融（EZFY）','酒店 · 餐饮']);
       textAll('.timeline th', ['年份','里程碑','里程碑']);
       document.querySelectorAll('.group-cta-pills .pill-btn').forEach(function(el, i) {

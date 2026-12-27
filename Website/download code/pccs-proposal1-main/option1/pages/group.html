@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="../images/PCCS_logo.svg">
   <link rel="stylesheet" href="../assets/css/fonts.css">
-  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261226-manifesto-3">
+  <link rel="stylesheet" href="../assets/css/pccs.css?v=20261228-values-6">
   <link rel="stylesheet" href="../assets/css/pccs-pages.css?v=20261126-1">
 
   <style>
@@ -860,12 +860,10 @@
     }
     .values-item {
       padding: clamp(28px, 2.8cqw, 48px) clamp(22px, 2.2cqw, 38px);
-      border-right: 1px solid rgba(255,255,255,.16);
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-    .values-item:last-child { border-right: none; }
     .values-letter {
       font-size: clamp(48px, 6cqw, 108px);
       font-weight: 700;
@@ -958,15 +956,6 @@
       .values-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .values-item:nth-child(2) { border-right: none; }
-      .values-item:nth-child(3) {
-        border-right: 1px solid rgba(255,255,255,.16);
-        border-top: 1px solid rgba(255,255,255,.16);
-      }
-      .values-item:last-child {
-        border-right: none;
-        border-top: 1px solid rgba(255,255,255,.16);
-      }
       .proof-nums {
         grid-template-columns: 1fr 1fr;
         gap: 0;
@@ -1041,8 +1030,6 @@
       .proof-num:nth-child(4) { border-left: 1px solid var(--line); padding-left: 16px; }
       .footprint-grid { grid-template-columns: 1fr; }
       .values-grid { grid-template-columns: 1fr; border: none; gap: 0; }
-      .values-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.16); }
-      .values-item:last-child { border-bottom: none; }
       .group-cta-inner { flex-direction: column; align-items: flex-start; }
       .group-cta-pills { width: 100%; }
       .group-cta-pills .pill-btn { flex: 1; min-width: 140px; justify-content: center; }
@@ -1111,7 +1098,7 @@
   </style>
   <link rel="stylesheet" href="../assets/css/leadership-modal.css?v=20261208-1">
 </head>
-<body class="page-document">
+<body class="page-document hide-core-value">
 
   <!-- ══ SECTION 1: HERO ════════════════════════════════════════════════════ -->
   <div class="page">
@@ -1147,6 +1134,56 @@
   <main id="main-content">
 
     <div data-component="manifesto-purpose"></div>
+
+    <!-- ── SECTION 8: VALUES (PCCS acronym) ──────────────────────────────── -->
+    <section class="values-sec" id="values" aria-labelledby="values-h2">
+      <div class="values-wrap">
+
+        <div class="values-kicker rv-g">Our Values</div>
+        <p class="values-intro rv-g" id="values-h2" style="--d:.1s">
+          People first. A sustainable legacy.
+        </p>
+
+        <div class="values-grid" role="list">
+          <div class="values-item rv-g" style="--d:.08s" role="listitem">
+            <div class="values-letter" aria-hidden="true">P</div>
+            <div class="values-name">Passion</div>
+            <ul class="values-lines">
+              <li>Passion for work</li>
+              <li>Passion for people</li>
+              <li>Passion for life</li>
+            </ul>
+          </div>
+          <div class="values-item rv-g" style="--d:.16s" role="listitem">
+            <div class="values-letter" aria-hidden="true">C</div>
+            <div class="values-name">Care</div>
+            <ul class="values-lines">
+              <li>Care for people</li>
+              <li>Care for community</li>
+            </ul>
+          </div>
+          <div class="values-item rv-g" style="--d:.24s" role="listitem">
+            <div class="values-letter" aria-hidden="true">C</div>
+            <div class="values-name">Commitment</div>
+            <ul class="values-lines">
+              <li>Commitment to people</li>
+              <li>Commitment to product</li>
+              <li>Commitment to community</li>
+            </ul>
+          </div>
+          <div class="values-item rv-g" style="--d:.32s" role="listitem">
+            <div class="values-letter" aria-hidden="true">S</div>
+            <div class="values-name">Sustainability</div>
+            <ul class="values-lines">
+              <li>Sustainable talent</li>
+              <li>Sustainable product</li>
+              <li>Sustainable company</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
 
         <!-- ── SECTION 3: ONE SYSTEM (dark) ──────────────────────────────────── -->
     <section class="onesys-sec" id="one-system" aria-labelledby="onesys-h2">
@@ -1403,45 +1440,6 @@
       </div>
     </section>
 
-    <!-- ── SECTION 8: VALUES (PCCS acronym) ──────────────────────────────── -->
-    <section class="values-sec" id="values" aria-labelledby="values-h2">
-      <div class="values-wrap">
-
-        <div class="values-kicker rv-g">Our Values</div>
-        <p class="values-intro rv-g" id="values-h2" style="--d:.1s">
-          People first. A sustainable legacy.
-        </p>
-
-        <div class="values-grid" role="list">
-          <div class="values-item rv-g" style="--d:.08s" role="listitem">
-            <div class="values-letter" aria-hidden="true">P</div>
-            <div class="values-name">Passion</div>
-            <div class="values-desc">We solve what others just supply.</div>
-          </div>
-          <div class="values-item rv-g" style="--d:.16s" role="listitem">
-            <div class="values-letter" aria-hidden="true">C</div>
-            <div class="values-name">Care</div>
-            <div class="values-desc">We leave nothing to chance.</div>
-          </div>
-          <div class="values-item rv-g" style="--d:.24s" role="listitem">
-            <div class="values-letter" aria-hidden="true">C</div>
-            <div class="values-name">Commitment</div>
-            <div class="values-desc">We hold the standard, order after order.</div>
-          </div>
-          <div class="values-item rv-g" style="--d:.32s" role="listitem">
-            <div class="values-letter" aria-hidden="true">S</div>
-            <div class="values-name">Sustainability</div>
-            <div class="values-desc">We build without costing tomorrow.</div>
-          </div>
-        </div>
-
-        <div class="values-vision rv-g" style="--d:.4s">
-          Vision &mdash; A Group of Sustainable Companies with Happy Stakeholders.<br>
-          Mission &mdash; Invest for a Better World.<br>
-        </div>
-
-      </div>
-    </section>
 
   </main>
 
