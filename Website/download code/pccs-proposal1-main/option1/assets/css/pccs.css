@@ -853,10 +853,10 @@
 }
 
 /* === OUR VALUES — image-background card redesign (2026-12-28) === */
-.values-item:nth-child(1),.cr-value-item:nth-child(1){background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url('../../images/group/Value/Passion.webp') center/cover no-repeat;}
-.values-item:nth-child(2),.cr-value-item:nth-child(2){background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url('../../images/group/Value/Care.webp') center/cover no-repeat;}
-.values-item:nth-child(3),.cr-value-item:nth-child(3){background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url('../../images/group/Value/Commitment.webp') center/cover no-repeat;}
-.values-item:nth-child(4),.cr-value-item:nth-child(4){background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url('../../images/group/Value/Sustainability.webp') center/cover no-repeat;}
+.values-item:nth-child(1),.cr-value-item:nth-child(1){background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('../../images/group/Value/Passion.webp') center/cover no-repeat;}
+.values-item:nth-child(2),.cr-value-item:nth-child(2){background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('../../images/group/Value/Care.webp') center/cover no-repeat;}
+.values-item:nth-child(3),.cr-value-item:nth-child(3){background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('../../images/group/Value/Commitment.webp') center/cover no-repeat;}
+.values-item:nth-child(4),.cr-value-item:nth-child(4){background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url('../../images/group/Value/Sustainability.webp') center/cover no-repeat;}
 .values-grid,.cr-values-grid{border:none !important;gap:4px !important;}
 .values-item,.values-item:last-child,.cr-value-item,.cr-value-item:last-child{border:none;min-height:clamp(260px,26cqw,440px);border-radius:16px;overflow:hidden;}
 .values-letter,.cr-value-letter{color:#fff !important;opacity:1 !important;}
