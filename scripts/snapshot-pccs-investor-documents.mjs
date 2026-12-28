@@ -7,6 +7,8 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 const SITE_ROOT = 'Website/download code/pccs-proposal1-main/option1';
 const OUTPUT_JSON = `${SITE_ROOT}/content/investor-documents.json`;
+const SETTINGS_OUTPUT_JSON = `${SITE_ROOT}/content/investor-settings.json`;
+const DEFAULT_ANNOUNCEMENTS_URL = 'https://my.bursamalaysia.com/market/market-updates/company-announcements';
 const CMS_DISK_ROOT = `${SITE_ROOT}/assets/cms`;
 const CMS_PUBLIC_PREFIX = '../assets/cms'; // relative to pages/*.html
 const STORAGE_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/pccs-media/`;
@@ -87,7 +89,22 @@ for (const row of data) {
 await mkdir(dirname(OUTPUT_JSON), { recursive: true });
 await writeFile(OUTPUT_JSON, JSON.stringify(mirrored, null, 2) + '\n');
 
+const { data: settingsData, error: settingsError } = await supabase
+  .from('pccs_settings')
+  .select('value')
+  .eq('key', 'investors_bursa_announcements_url')
+  .maybeSingle();
+
+if (settingsError) {
+  console.error('Supabase settings query failed:', settingsError);
+  process.exit(1);
+}
+
+const announcementsUrl = String(settingsData?.value || DEFAULT_ANNOUNCEMENTS_URL).trim() || DEFAULT_ANNOUNCEMENTS_URL;
+await writeFile(SETTINGS_OUTPUT_JSON, JSON.stringify({ bursa_announcements_url: announcementsUrl }, null, 2) + '\n');
+
 console.log(`Wrote ${mirrored.length} investor-documents rows -> ${OUTPUT_JSON}`);
+console.log(`Wrote investor settings -> ${SETTINGS_OUTPUT_JSON}`);
 console.log(`  Files downloaded: ${downloaded}, cached: ${cached}, kept external: ${kept}, failed: ${failed}`);
 
 if (failed > 0) process.exit(2);
