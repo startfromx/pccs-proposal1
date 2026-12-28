@@ -19,6 +19,7 @@
   }
   function showStatus(message, target = status) { target.textContent = message; clearTimeout(target._timer); target._timer = setTimeout(() => { target.textContent = ''; }, 4500); }
   function markDirty() { state.dirty = true; $('#save-button').textContent = 'Save *'; }
+  function activeStory() { return state.language === 'zh' ? state.story.zh : state.story.en; }
   function setSection(section) { state.section = section; $('#story-editor').hidden = section !== 'story'; $('#leadership-editor').hidden = section !== 'leadership'; $('.language-tabs').hidden = section === 'leadership'; document.querySelectorAll('.group-tab').forEach((tab) => tab.classList.toggle('is-active', tab.dataset.section === section)); $('#page-title').textContent = section === 'story' ? 'Our Story.' : 'Leadership.'; $('#breadcrumb-section').textContent = section === 'story' ? 'Our Story' : 'Leadership'; render(); }
   function setLanguage(language) { state.language = language; document.querySelectorAll('[data-language]').forEach((tab) => tab.classList.toggle('is-active', tab.dataset.language === language)); render(); }
 
@@ -60,7 +61,7 @@
   }
 
   function render() {
-    const story = state.story[state.language];
+    const story = activeStory();
     $('#story-kicker').value = story.kicker || '';
     const milestones = $('#milestone-list'); milestones.replaceChildren();
     story.milestones.forEach((item, index) => {
@@ -145,7 +146,14 @@
     history.replaceState({}, '', 'group.html?section=' + section);
     setSection(section);
   }));
-  $('#add-milestone').addEventListener('click', () => { state.story[state.language].milestones.push({ year: '', text: '' }); markDirty(); render(); });
+  function addMilestone() {
+    const story = activeStory();
+    if (!story) return;
+    story.milestones.push({ year: '', text: '' });
+    markDirty();
+    render();
+  }
+  document.addEventListener('click', (event) => { if (event.target.closest('#add-milestone')) addMilestone(); });
   $('#add-leader').addEventListener('click', () => { const index = state.leaders.en.length; state.leaders.en.push({ language:'en', sort_order:index, name:'', role:'', bio:'', image_path:null, classification:'board' }); state.leaders.zh.push({ language:'zh', sort_order:index, name:'', role:'', bio:'', image_path:null, classification:'board' }); render(); });
   $('#save-button').addEventListener('click', () => save().then(() => { state.dirty = false; $('#save-button').textContent = 'Save'; }).catch((error) => showStatus('Save failed: ' + error.message)));
   $('#reset-button').addEventListener('click', () => load().catch((error) => showStatus('Reset failed: ' + error.message)));
