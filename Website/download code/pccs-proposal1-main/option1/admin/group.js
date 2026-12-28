@@ -159,6 +159,11 @@
   $('#add-leader').addEventListener('click', () => { const index = state.leaders.en.length; state.leaders.en.push({ language:'en', sort_order:index, name:'', role:'', bio:'', image_path:null, classification:'board' }); state.leaders.zh.push({ language:'zh', sort_order:index, name:'', role:'', bio:'', image_path:null, classification:'board' }); render(); });
   $('#save-button').addEventListener('click', () => save().then(() => { state.dirty = false; $('#save-button').textContent = 'Save'; }).catch((error) => showStatus('Save failed: ' + error.message)));
   $('#reset-button').addEventListener('click', () => load().catch((error) => showStatus('Reset failed: ' + error.message)));
+  window.PCCS_ADMIN_SAVE = async () => {
+    await save();
+    state.dirty = false;
+    $('#save-button').textContent = 'Save';
+  };
   let sessionShown = false;
   function restoreSession(session) {
     if (session && !sessionShown) { sessionShown = true; showAdmin(session.user); }

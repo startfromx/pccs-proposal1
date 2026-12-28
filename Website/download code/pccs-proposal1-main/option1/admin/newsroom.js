@@ -163,8 +163,9 @@
     button.disabled=true; button.textContent='Saving…';
     const result=await client.from('pccs_settings').upsert({ key:'newsroom_visible_categories',value:JSON.stringify(selected),description:'Ordered category list shown on the public Newsroom',updated_at:new Date().toISOString() });
     button.disabled=false; button.textContent='Save categories';
-    if (result.error) { showStatus('Category visibility save failed: ' + result.error.message,$('#status'),'error'); return; }
+    if (result.error) { showStatus('Category visibility save failed: ' + result.error.message,$('#status'),'error'); return false; }
     showStatus(selected.length ? 'Public newsroom categories saved. Publish to update the website.' : 'Empty selection saved. The public safety fallback will show all categories.');
+    return true;
   }
   function updateYearFilter() {
     const select=$('#article-year-filter'); if (!select) return;
@@ -303,5 +304,9 @@
   $('#article-cover-url').addEventListener('input',() => { const value=$('#article-cover-url').value.trim(); const preview=$('#article-cover-preview'); preview.src=value; preview.hidden=!value; updateCoverDimensions(); });
   $('#article-cover-file').addEventListener('change',async () => { const file=$('#article-cover-file').files[0]; if (!file) return; try { updateLanguageFromFields(); updateSharedFromFields(); const url=await uploadWebp(file,state.current.slug || slugify(titleFor(state.current)) || 'article'); state.current.cover_image_url=url; $('#article-cover-url').value=url; $('#article-cover-preview').src=url; $('#article-cover-preview').hidden=false; showStatus('Cover uploaded. Save the article to keep it.'); } catch(error) { showStatus('Cover upload failed: ' + error.message); } });
   $('#save-article-button').addEventListener('click',save); $('#save-article-button-bottom').addEventListener('click',save); $('#preview-button').addEventListener('click',preview); $('#preview-button-bottom').addEventListener('click',preview); $('#archive-button').addEventListener('click',archive); $('#delete-article-button').addEventListener('click',deleteArticle);
+  window.PCCS_ADMIN_SAVE = async () => {
+    if (!$('#newsroom-editor-view').hidden && state.current) return save();
+    return saveVisibleCategories();
+  };
   client.auth.getSession().then(({ data }) => { if (data.session) showAdmin(data.session.user); });
 }());
