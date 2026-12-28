@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
-  const state = { language: 'en', section: new URLSearchParams(location.search).get('section') === 'leadership' ? 'leadership' : 'story', story: { en: blankStory(), zh: blankStory() }, leaders: { en: [], zh: [] }, classificationReady: false };
+  const state = { language: 'en', section: new URLSearchParams(location.search).get('section') === 'leadership' ? 'leadership' : 'story', story: { en: blankStory(), zh: blankStory() }, leaders: { en: [], zh: [] }, classificationReady: false, dirty: false };
   const $ = (selector) => document.querySelector(selector);
   const authScreen = $('#auth-screen');
   const adminApp = $('#admin-app');
@@ -18,6 +18,7 @@
     });
   }
   function showStatus(message, target = status) { target.textContent = message; clearTimeout(target._timer); target._timer = setTimeout(() => { target.textContent = ''; }, 4500); }
+  function markDirty() { state.dirty = true; $('#save-button').textContent = 'Save *'; }
   function setSection(section) { state.section = section; $('#story-editor').hidden = section !== 'story'; $('#leadership-editor').hidden = section !== 'leadership'; $('.language-tabs').hidden = section === 'leadership'; document.querySelectorAll('.group-tab').forEach((tab) => tab.classList.toggle('is-active', tab.dataset.section === section)); $('#page-title').textContent = section === 'story' ? 'Our Story.' : 'Leadership.'; $('#breadcrumb-section').textContent = section === 'story' ? 'Our Story' : 'Leadership'; render(); }
   function setLanguage(language) { state.language = language; document.querySelectorAll('[data-language]').forEach((tab) => tab.classList.toggle('is-active', tab.dataset.language === language)); render(); }
 
@@ -34,6 +35,8 @@
     (leaderResult.data || []).forEach((row) => state.leaders[row.language].push(row));
     await loadMissingStaticContent();
     render();
+    state.dirty = false;
+    $('#save-button').textContent = 'Save';
     showStatus((storyResult.data?.length || leaderResult.data?.length ? 'Our Group content loaded from Supabase.' : 'Existing website content loaded. Save to Supabase to create the Group records.') + (state.classificationReady ? '' : ' Run the leadership classification migration to edit Board / Management labels.'));
   }
 
@@ -62,10 +65,13 @@
     const milestones = $('#milestone-list'); milestones.replaceChildren();
     story.milestones.forEach((item, index) => {
       const row = document.createElement('div'); row.className = 'milestone-row';
-      row.innerHTML = '<input aria-label="Year"><textarea rows="2" aria-label="Milestone"><\/textarea><button class="row-remove" type="button" aria-label="Remove milestone" title="Remove milestone"><span aria-hidden="true">×</span><\/button>';
+      row.innerHTML = '<input aria-label="Year"><textarea rows="2" aria-label="Milestone"><\/textarea><div class="milestone-row-actions"><button class="row-move" type="button" data-direction="up" aria-label="Move milestone up" title="Move up">↑</button><button class="row-move" type="button" data-direction="down" aria-label="Move milestone down" title="Move down">↓</button><button class="row-remove" type="button" aria-label="Remove milestone" title="Remove milestone"><span aria-hidden="true">×</span><\/button></div>';
       row.children[0].value = item.year || ''; row.children[1].value = item.text || '';
-      row.children[0].addEventListener('input', (event) => { item.year = event.target.value; }); row.children[1].addEventListener('input', (event) => { item.text = event.target.value; });
-      row.children[2].addEventListener('click', () => { story.milestones.splice(index, 1); render(); }); milestones.appendChild(row);
+      row.children[0].addEventListener('input', (event) => { item.year = event.target.value; markDirty(); }); row.children[1].addEventListener('input', (event) => { item.text = event.target.value; markDirty(); });
+      const moveUp = row.querySelector('[data-direction="up"]'); const moveDown = row.querySelector('[data-direction="down"]');
+      moveUp.disabled = index === 0; moveDown.disabled = index === story.milestones.length - 1;
+      moveUp.addEventListener('click', () => moveMilestone(index, -1)); moveDown.addEventListener('click', () => moveMilestone(index, 1));
+      row.querySelector('.row-remove').addEventListener('click', () => { story.milestones.splice(index, 1); markDirty(); render(); }); milestones.appendChild(row);
     });
     const leaders = $('#leader-list'); leaders.replaceChildren();
     $('#leadership-kicker-en').value = state.story.en.leadership_kicker || ''; $('#leadership-kicker-zh').value = state.story.zh.leadership_kicker || '';
@@ -91,6 +97,17 @@
       row.querySelector('input[type=file]').addEventListener('change', async (event) => { if (event.target.files[0]) { const imagePath = await uploadWebp(event.target.files[0], leaderEn.name || 'profile'); leaderEn.image_path = imagePath; leaderZh.image_path = imagePath; showStatus('WebP image uploaded. Save to Supabase to keep the profile.'); render(); } });
       row.querySelector('.row-remove').addEventListener('click', () => { state.leaders.en.splice(index, 1); const zhIndex = state.leaders.zh.indexOf(leaderZh); if (zhIndex >= 0) state.leaders.zh.splice(zhIndex, 1); render(); }); leaders.appendChild(row);
     });
+  }
+
+  function moveMilestone(index, direction) {
+    const nextIndex = index + direction;
+    const enMilestones = state.story.en.milestones;
+    const zhMilestones = state.story.zh.milestones;
+    if (nextIndex < 0 || nextIndex >= enMilestones.length || nextIndex >= zhMilestones.length) return;
+    [enMilestones[index], enMilestones[nextIndex]] = [enMilestones[nextIndex], enMilestones[index]];
+    [zhMilestones[index], zhMilestones[nextIndex]] = [zhMilestones[nextIndex], zhMilestones[index]];
+    markDirty();
+    render();
   }
 
   function updateStoryFields() { const story = state.story[state.language]; story.kicker = $('#story-kicker').value; state.story.en.leadership_kicker = $('#leadership-kicker-en').value; state.story.zh.leadership_kicker = $('#leadership-kicker-zh').value; state.story.en.leadership_headline = $('#leadership-headline-en').value; state.story.zh.leadership_headline = $('#leadership-headline-zh').value; state.story.en.leadership_intro = $('#leadership-intro-en').value; state.story.zh.leadership_intro = $('#leadership-intro-zh').value; }
@@ -128,9 +145,9 @@
     history.replaceState({}, '', 'group.html?section=' + section);
     setSection(section);
   }));
-  $('#add-milestone').addEventListener('click', () => { state.story[state.language].milestones.push({ year: '', text: '' }); render(); });
+  $('#add-milestone').addEventListener('click', () => { state.story[state.language].milestones.push({ year: '', text: '' }); markDirty(); render(); });
   $('#add-leader').addEventListener('click', () => { const index = state.leaders.en.length; state.leaders.en.push({ language:'en', sort_order:index, name:'', role:'', bio:'', image_path:null, classification:'board' }); state.leaders.zh.push({ language:'zh', sort_order:index, name:'', role:'', bio:'', image_path:null, classification:'board' }); render(); });
-  $('#save-button').addEventListener('click', () => save().catch((error) => showStatus('Save failed: ' + error.message)));
+  $('#save-button').addEventListener('click', () => save().then(() => { state.dirty = false; $('#save-button').textContent = 'Save'; }).catch((error) => showStatus('Save failed: ' + error.message)));
   $('#reset-button').addEventListener('click', () => load().catch((error) => showStatus('Reset failed: ' + error.message)));
   let sessionShown = false;
   function restoreSession(session) {
