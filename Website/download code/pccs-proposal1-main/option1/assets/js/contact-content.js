@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const source = new URL('../content/contact-content.json', document.currentScript.src).href;
+  const source = new URL('../../content/contact-content.json', document.currentScript.src).href;
   const language = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
   const fallback = { en: {}, zh: {} };
   const keys = ['info_email', 'investors_email', 'careers_email', 'phone', 'address'];
