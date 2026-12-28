@@ -33,8 +33,12 @@
     .contact-card-kicker{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
     .contact-card h2{font-size:clamp(28px,3vw,54px);font-weight:300;line-height:1.02;letter-spacing:-.045em;margin:0 0 22px}
     .contact-card p{max-width:28em;color:var(--muted);font-size:clamp(15px,1.15vw,19px);line-height:1.55;margin:0 0 18px}
-    .contact-card a{color:var(--ink);font-size:clamp(15px,1.15vw,19px);text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:3px}
+    .contact-card a{display:block;width:max-content;color:var(--ink);font-size:clamp(15px,1.15vw,19px);text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:3px}
+    .contact-card a + a{margin-top:12px}
+    .contact-card a.contact-action{border:0;border-radius:8px;background:var(--green);color:#fff;padding:14px 22px;text-decoration:none!important;transition:background-color .25s,color .25s}
+    .contact-card a.contact-action:hover{background:var(--green-dark);color:#fff;text-decoration:none!important}
     .contact-card a:hover{color:var(--green)}
+    .contact-icon{display:inline-block;width:1em;height:1em;margin-right:.45em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .contact-card .contact-meta{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:18px}
     .contact-location{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:110px;padding-top:30px;border-top:1px solid var(--line)}
     .contact-location h2{font-size:clamp(32px,4vw,70px);font-weight:300;line-height:.98;letter-spacing:-.055em;margin:0}
@@ -62,15 +66,15 @@
   <main class="contact-main">
     <div class="contact-kicker">联系我们</div>
     <h2 class="contact-title">优质沟通，<br><span class="accent">从这里开始。</span></h2>
-    <p class="contact-intro">无论是业务垂询、商务合作、人才招聘，还是投资者关系，欢迎选择最适合您的方向与我们联系。</p>
+    <p class="contact-intro">无论是业务垂询、商务合作、人才招聘，还是投资者关系，欢迎选择最适合您的方向与我们联系。建议您通过电子邮件与我们联系。我们会将您的来信转交相关负责人，由其直接与您联系。</p>
     <div class="contact-rule"></div>
     <section class="contact-grid" aria-label="成工业联系方式">
-      <article class="contact-card"><div class="contact-card-kicker">一般咨询</div><h2>开启沟通。</h2><p>告诉我们您的构想、您对生产环节的把控需求，以及产品的最终预期。</p><a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net <span aria-hidden="true">↗</span></a></article>
-      <article class="contact-card"><div class="contact-card-kicker">投资者关系</div><h2>了解公司。</h2><p>获取股东信息、马来西亚交易所公告披露及投资者关系服务。</p><a href="investors-cn.html">前往投资者关系 <span aria-hidden="true">→</span></a><span class="contact-meta">PCCS Group Berhad（马来西亚交易所代码：6068）</span></article>
-      <article class="contact-card"><div class="contact-card-kicker">职业机会</div><h2>加入我们。</h2><p>探索打造全球服饰产品背后的团队、岗位与实力。</p><a href="careers-cn.html">查看招聘岗位 <span aria-hidden="true">→</span></a></article>
-      <article class="contact-card"><div class="contact-card-kicker">我们的集团</div><h2>找到对的团队。</h2><p>了解集团如何把设计、材料、制造、技术与交付串起来。</p><a href="group-cn.html">探索集团更多信息 <span aria-hidden="true">→</span></a></article>
+      <article class="contact-card"><h2>一般咨询</h2><p>如需了解集团、产品或合作事宜，欢迎联系我们。</p><a href="mailto:info@pccsgroup.net" target="_blank" rel="noopener" class="contact-action" data-dynamic="contact.info_email"><svg class="contact-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>info@pccsgroup.net</a></article>
+      <article class="contact-card"><h2>投资者关系</h2><p>股东及投资者相关事宜，请联系我们。</p><a href="investors-cn.html">前往投资者关系 <span aria-hidden="true">→</span></a><a href="mailto:investors@pccsgroup.net" target="_blank" rel="noopener" class="contact-action" data-dynamic="contact.investors_email"><svg class="contact-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>investors@pccsgroup.net</a><span class="contact-meta">PCCS Group Berhad（马来西亚交易所代码：6068）</span></article>
+      <article class="contact-card"><h2>职业机会</h2><p>请发送简历，并注明应聘职位及意向国家。</p><a href="careers-cn.html">查看招聘岗位 <span aria-hidden="true">→</span></a><a href="mailto:careers@pccsgroup.net" target="_blank" rel="noopener" class="contact-action" data-dynamic="contact.careers_email"><svg class="contact-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>careers@pccsgroup.net</a></article>
+      <article class="contact-card"><h2>联系电话</h2><p>集团统一联系电话。如有具体事宜，请发送电子邮件。</p><a href="tel:+6074568981" class="contact-action" data-dynamic="contact.phone"><svg class="contact-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 0-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92Z"></path></svg>+60 7-456 8981</a></article>
     </section>
-    <section class="contact-location" aria-labelledby="contact-location-title"><h2 id="contact-location-title">我们的总部。</h2><p><strong>PCCS Group Berhad（成工业集团）<br></strong>Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang<br>83000 Batu Pahat, Johor, Malaysia<br><button type="button" class="contact-copy-btn" data-copy-address="PCCS Group Berhad, Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia">复制地址</button><br><br>请发送邮件至 <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a>，相关部门会尽快与您联系。</p></section>
+    <section class="contact-location" aria-labelledby="contact-location-title"><h2 id="contact-location-title">集团总部</h2><p><strong>PCCS Group Berhad（成工业集团）<br></strong><span data-dynamic="contact.address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang<br>83000 Batu Pahat, Johor, Malaysia</span><br><button type="button" class="contact-copy-btn" data-copy-address="PCCS Group Berhad, Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia">复制地址</button></p></section>
     <section class="footprint-sec" id="footprint" aria-labelledby="footprint-h2">
       <div class="footprint-wrap">
         <div class="footprint-head">

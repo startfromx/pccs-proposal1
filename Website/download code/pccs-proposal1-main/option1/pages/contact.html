@@ -33,8 +33,12 @@
     .contact-card-kicker{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
     .contact-card h2{font-size:clamp(28px,3vw,54px);font-weight:300;line-height:1.02;letter-spacing:-.045em;margin:0 0 22px}
     .contact-card p{max-width:28em;color:var(--muted);font-size:clamp(15px,1.15vw,19px);line-height:1.55;margin:0 0 18px}
-    .contact-card a{color:var(--ink);font-size:clamp(15px,1.15vw,19px);text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:3px}
+    .contact-card a{display:block;width:max-content;color:var(--ink);font-size:clamp(15px,1.15vw,19px);text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:3px}
+    .contact-card a + a{margin-top:12px}
+    .contact-card a.contact-action{border:0;border-radius:8px;background:var(--green);color:#fff;padding:14px 22px;text-decoration:none!important;transition:background-color .25s,color .25s}
+    .contact-card a.contact-action:hover{background:var(--green-dark);color:#fff;text-decoration:none!important}
     .contact-card a:hover{color:var(--green)}
+    .contact-icon{display:inline-block;width:1em;height:1em;margin-right:.45em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .contact-card .contact-meta{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:18px}
     .contact-location{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:110px;padding-top:30px;border-top:1px solid var(--line)}
     .contact-location h2{font-size:clamp(32px,4vw,70px);font-weight:300;line-height:.98;letter-spacing:-.055em;margin:0}
@@ -70,43 +74,40 @@
   <main class="contact-main">
     <div class="contact-kicker">Contact PCCS</div>
     <h2 class="contact-title">The right<br>conversation<br><span class="accent">starts here.</span></h2>
-    <p class="contact-intro">For business enquiries, partnerships, careers, or investor relations, choose the route that best suits your needs and get in touch.</p>
+    <p class="contact-intro">For business enquiries, partnerships, careers, or investor relations, choose the route that best suits your needs and get in touch. Email is the best way to reach us. We will pass your message to the right person, who will contact you directly.</p>
 
     <div class="contact-rule"></div>
     <section class="contact-grid" aria-label="PCCS contact routes">
       <article class="contact-card">
-        <div class="contact-card-kicker">General enquiries</div>
-        <h2>Start a conversation.</h2>
-        <p>Tell us what you are building, where you need control, and what the finished product needs to do.</p>
-        <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net <span aria-hidden="true">↗</span></a>
+        <h2>General Enquiries</h2>
+        <p>Questions about our group, products or partnerships? Start here.</p>
+        <a href="mailto:info@pccsgroup.net" target="_blank" rel="noopener" class="contact-action" data-dynamic="contact.info_email"><svg class="contact-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>info@pccsgroup.net</a>
       </article>
       <article class="contact-card">
-        <div class="contact-card-kicker">Investors</div>
-        <h2>Company information.</h2>
-        <p>For shareholder information, Bursa Malaysia disclosures, and investor relations.</p>
+        <h2>Investor Relations</h2>
+        <p>For shareholder and investor matters.</p>
         <a href="investors.html">Visit Investor Relations <span aria-hidden="true">→</span></a>
+        <a href="mailto:investors@pccsgroup.net" target="_blank" rel="noopener" class="contact-action" data-dynamic="contact.investors_email"><svg class="contact-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>investors@pccsgroup.net</a>
         <span class="contact-meta">PCCS Group Berhad · Bursa Malaysia 6068</span>
       </article>
       <article class="contact-card">
-        <div class="contact-card-kicker">Careers</div>
-        <h2>Make what matters.</h2>
-        <p>Explore the people, roles, and capabilities behind the work the world wears.</p>
+        <h2>Careers</h2>
+        <p>Send us your CV, the role and your preferred country.</p>
         <a href="careers.html">Explore Careers <span aria-hidden="true">→</span></a>
+        <a href="mailto:careers@pccsgroup.net" target="_blank" rel="noopener" class="contact-action" data-dynamic="contact.careers_email"><svg class="contact-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>careers@pccsgroup.net</a>
       </article>
       <article class="contact-card">
-        <div class="contact-card-kicker">Our group</div>
-        <h2>Find the right team.</h2>
-        <p>See how PCCS connects design, materials, manufacturing, technology, and delivery across the group.</p>
-        <a href="group.html">Explore Our Group <span aria-hidden="true">→</span></a>
+        <h2>General Contact</h2>
+        <p>One number for the whole group. For specific matters, please email us.</p>
+        <a href="tel:+6074568981" class="contact-action" data-dynamic="contact.phone"><svg class="contact-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92Z"></path></svg>+60 7-456 8981</a>
       </article>
     </section>
 
     <section class="contact-location" aria-labelledby="contact-location-title">
-      <h2 id="contact-location-title">Our head office.</h2>
+      <h2 id="contact-location-title">Head Office</h2>
       <p>
-        <strong>PCCS Group Berhad<br></strong>Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang<br>83000 Batu Pahat, Johor, Malaysia<br>
+        <strong>PCCS Group Berhad<br></strong><span data-dynamic="contact.address">Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang<br>83000 Batu Pahat, Johor, Malaysia</span><br>
         <button type="button" class="contact-copy-btn" data-copy-address="PCCS Group Berhad, Lot 1376, GM 127, Mukim Simpang Kanan, Jalan Kluang, 83000 Batu Pahat, Johor, Malaysia">Copy address</button>
-        <br><br>For general enquiries, please email <a href="mailto:communication@pccsgroup.net">communication@pccsgroup.net</a> and the right team will respond.
       </p>
     </section>
     <section class="footprint-sec" id="footprint" aria-labelledby="footprint-h2">
