@@ -94,6 +94,11 @@ h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 350; letter-spac
 .icon-button.delete:hover { border-color: #b73d32; color: #b73d32; }
 .empty-state { margin: 28px 0 0; color: var(--muted); }
 .status { min-height: 24px; margin: 18px 0 0; color: var(--green); font-size: 14px; }
+.contact-admin-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-top: 24px; }
+.contact-admin-fields .field { display: grid; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.contact-admin-fields input, .contact-admin-fields textarea { width: 100%; border: 1px solid #cdd5d0; border-radius: 6px; padding: 10px 11px; outline: none; background: var(--white); color: var(--ink); font-weight: 400; letter-spacing: normal; text-transform: none; }
+.contact-admin-fields input:focus, .contact-admin-fields textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px #78f2cd55; }
+.contact-address-field { grid-column: 1 / -1; }
 
 @media (max-width: 760px) {
   .admin-app { display: block; }
@@ -110,6 +115,8 @@ h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 350; letter-spac
   .actions { flex-wrap: wrap; }
   .editor { padding: 18px; }
   .faq-card { grid-template-columns: 1fr; }
+  .contact-admin-fields { grid-template-columns: 1fr; }
+  .contact-address-field { grid-column: auto; }
   .card-actions { display: flex; }
 }
 
