@@ -32,7 +32,7 @@
     if (storyResult.error || leaderResult.error) { showStatus('Group tables are not ready. Run supabase-pccs-group.sql first.'); return; }
     state.classificationReady = !classificationResult.error;
     state.story = { en: blankStory(), zh: blankStory() }; state.leaders = { en: [], zh: [] };
-    (storyResult.data || []).forEach((row) => { state.story[row.language] = { ...blankStory(), ...row, milestones: Array.isArray(row.milestones) ? row.milestones : [] }; });
+    (storyResult.data || []).forEach((row) => { state.story[row.language] = { ...blankStory(), ...row, milestones: Array.isArray(row.milestones) ? row.milestones.filter(Boolean) : [] }; });
     (leaderResult.data || []).forEach((row) => state.leaders[row.language].push(row));
     await loadMissingStaticContent();
     render();
@@ -64,7 +64,9 @@
     const story = activeStory();
     $('#story-kicker').value = story.kicker || '';
     const milestones = $('#milestone-list'); milestones.replaceChildren();
-    story.milestones.forEach((item, index) => {
+    const milestoneItems = Array.isArray(story.milestones) ? story.milestones.filter(Boolean) : [];
+    if (milestoneItems.length !== story.milestones.length) story.milestones = milestoneItems;
+    milestoneItems.forEach((item, index) => {
       const row = document.createElement('div'); row.className = 'milestone-row';
       row.innerHTML = '<input aria-label="Year"><textarea rows="2" aria-label="Milestone"><\/textarea><div class="milestone-row-actions"><button class="row-move" type="button" data-direction="up" aria-label="Move milestone up" title="Move up">↑</button><button class="row-move" type="button" data-direction="down" aria-label="Move milestone down" title="Move down">↓</button><button class="row-remove" type="button" aria-label="Remove milestone" title="Remove milestone"><span aria-hidden="true">×</span><\/button></div>';
       row.children[0].value = item.year || ''; row.children[1].value = item.text || '';
