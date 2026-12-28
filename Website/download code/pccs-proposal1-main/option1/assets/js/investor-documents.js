@@ -174,16 +174,16 @@
   var isZh = document.documentElement.lang === 'zh-CN';
   var categories = isZh ? [
     { id: 'governance', label: '企业管治' },
-    { id: 'announcements', label: '公司公告', href: 'https://www.bursamalaysia.com/market/listed-companies/company-announcements/subscribe/6068/option1/', external: true },
     { id: 'agm', label: '股东大会（AGM/EGM）' },
     { id: 'quarterly', label: '季度财务报告' },
-    { id: 'annual', label: '年度财务报告' }
+    { id: 'annual', label: '年度财务报告' },
+    { id: 'announcements', label: '公司公告', href: 'https://my.bursamalaysia.com/market/market-updates/company-announcements', external: true }
   ] : [
     { id: 'governance', label: 'Corporate Governance' },
-    { id: 'announcements', label: 'Company Announcements', href: 'https://www.bursamalaysia.com/market/listed-companies/company-announcements/subscribe/6068/option1/', external: true },
     { id: 'agm', label: 'AGM/EGM' },
     { id: 'quarterly', label: 'Quarterly Financial Report' },
-    { id: 'annual', label: 'Annual Financial Report' }
+    { id: 'annual', label: 'Annual Financial Report' },
+    { id: 'announcements', label: 'Company Announcements', href: 'https://my.bursamalaysia.com/market/market-updates/company-announcements', external: true }
   ];
   var root = document.querySelector('[data-investor-library]');
   if (!root) return;
@@ -255,7 +255,7 @@
   categories.forEach(function (category) {
     var item = document.createElement(category.href ? 'a' : 'button');
     item.className = 'investor-category'; item.textContent = category.label;
-    if (category.href) { item.href = category.href; if (category.external) { item.target = '_blank'; item.rel = 'noopener'; } }
+      if (category.href) { item.href = category.href; item.dataset.dynamic = 'investors.bursa_announcements_url'; if (category.external) { item.target = '_blank'; item.rel = 'noopener'; } }
     else { item.type = 'button'; item.setAttribute('data-investor-category', category.id); item.addEventListener('click', function () { renderCategory(category.id, 'push'); }); }
     categoryNav.appendChild(item);
     if (select) { var option = document.createElement('option'); option.value = category.id; option.textContent = category.label; if (!category.href) select.appendChild(option); }

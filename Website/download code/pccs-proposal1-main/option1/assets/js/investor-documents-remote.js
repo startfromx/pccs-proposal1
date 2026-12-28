@@ -3,6 +3,7 @@
   const root = document.querySelector('[data-investor-library]');
   if (!root) return;
   const source = new URL('../../content/investor-documents.json', document.currentScript.src).href;
+  const DEFAULT_ANNOUNCEMENTS_URL = 'https://my.bursamalaysia.com/market/market-updates/company-announcements';
   const language = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
   const labels = language === 'zh' ? { annual: '年度财务报告', quarterly: '季度财务报告', governance: '企业管治', agm: '股东大会（AGM/EGM）' } : { annual: 'Annual Financial Report', quarterly: 'Quarterly Financial Report', governance: 'Corporate Governance', agm: 'AGM/EGM' };
   const descriptions = language === 'zh' ? { annual: '年度报告、声明、管治报告及股东大会相关文件。', quarterly: '按报告期间整理的季度财务报告。', governance: '政策、章程及委员会职权范围。', agm: '股东大会会议记录、摘要及股东问询回复。' } : { annual: 'Annual reports, statements, governance reports and supporting AGM documents.', quarterly: 'Quarterly financial reports arranged by reporting period.', governance: 'Policies, charters and committee terms of reference.', agm: 'AGM minutes, summaries and responses to shareholder queries.' };
@@ -13,6 +14,7 @@
     const byCategory = { annual: [], quarterly: [], governance: [], agm: [] };
     rows.forEach((row) => { if (byCategory[row.category]) byCategory[row.category].push(row); });
     const categories = Object.keys(byCategory).map((id) => ({ id, label: labels[id] }));
+    categories.push({ id: 'announcements', label: language === 'zh' ? '公司公告' : 'Company Announcements', href: DEFAULT_ANNOUNCEMENTS_URL, external: true });
     const nav = root.querySelector('[data-investor-categories]'); const select = root.querySelector('[data-investor-select]'); const panel = root.querySelector('[data-investor-documents]');
     nav.replaceChildren(); if (select) select.replaceChildren();
     const requested = new URLSearchParams(window.location.search).get('category');
@@ -33,7 +35,7 @@
       nav.querySelectorAll('[data-investor-category]').forEach((button) => button.classList.toggle('active', button.dataset.investorCategory === type)); if (select) select.value = type; active = type;
       if (updateUrl) showLegacyUrl(type);
     }
-    categories.forEach((category) => { const button = document.createElement('button'); button.type = 'button'; button.className = 'investor-category'; button.dataset.investorCategory = category.id; button.textContent = category.label; button.addEventListener('click', () => renderCategory(category.id, true)); nav.appendChild(button); if (select) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.label; select.appendChild(option); } });
+    categories.forEach((category) => { const button = document.createElement(category.href ? 'a' : 'button'); if (!category.href) { button.type = 'button'; button.dataset.investorCategory = category.id; button.addEventListener('click', () => renderCategory(category.id, true)); } else { button.href = category.href; button.target = '_blank'; button.rel = 'noopener'; button.dataset.dynamic = 'investors.bursa_announcements_url'; } button.className = 'investor-category'; button.textContent = category.label; nav.appendChild(button); if (select && !category.href) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.label; select.appendChild(option); } });
     if (select) select.onchange = () => renderCategory(select.value, true);
     renderCategory(active);
     window.addEventListener('popstate', () => {
