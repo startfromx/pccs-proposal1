@@ -1,15 +1,5 @@
 (function () {
   'use strict';
-  if (!window.supabase || !window.PCCS_SUPABASE_URL) return;
-  document.querySelectorAll('.sidebar-nav').forEach((nav) => {
-    if (nav.querySelector('a[href="contact.html"]')) return;
-    const link = document.createElement('a');
-    link.className = 'nav-item';
-    link.href = 'contact.html';
-    link.innerHTML = '<span class="nav-icon">✉</span>Contact';
-    nav.appendChild(link);
-  });
-
   const SIDEBAR_STATE_KEY = 'pccs-admin-sidebar-expanded';
   let expandedState = {};
   try { expandedState = JSON.parse(sessionStorage.getItem(SIDEBAR_STATE_KEY) || '{}'); } catch { expandedState = {}; }
@@ -32,6 +22,16 @@
       setExpanded(expandedState[key] !== false);
     });
   });
+  if (!window.supabase || !window.PCCS_SUPABASE_URL) return;
+  document.querySelectorAll('.sidebar-nav').forEach((nav) => {
+    if (nav.querySelector('a[href="contact.html"]')) return;
+    const link = document.createElement('a');
+    link.className = 'nav-item';
+    link.href = 'contact.html';
+    link.innerHTML = '<span class="nav-icon">✉</span>Contact';
+    nav.appendChild(link);
+  });
+
   const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
   Promise.all([
     client.from('pccs_investor_documents_shared').select('category').eq('published', true),
