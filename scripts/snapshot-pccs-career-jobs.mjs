@@ -38,9 +38,25 @@ if (error) {
   process.exit(1);
 }
 
-if (!data || data.length === 0) {
-  console.error('pccs_career_jobs returned 0 published rows — refusing to overwrite JSON.');
+if (!Array.isArray(data)) {
+  console.error('pccs_career_jobs returned malformed data — expected an array.');
   process.exit(1);
+}
+
+if (data.some((row) => (
+  !row
+  || typeof row !== 'object'
+  || Array.isArray(row)
+  || !row.id
+  || row.status !== 'published'
+  || (!row.title_en && !row.title_zh)
+))) {
+  console.error('pccs_career_jobs returned malformed row data.');
+  process.exit(1);
+}
+
+if (data.length === 0) {
+  console.log('Warning: pccs_career_jobs returned 0 published rows — writing an empty JSON array.');
 }
 
 await mkdir(dirname(OUTPUT_PATH), { recursive: true });
