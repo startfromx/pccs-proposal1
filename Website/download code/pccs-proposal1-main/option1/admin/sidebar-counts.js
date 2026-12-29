@@ -1,6 +1,37 @@
 (function () {
   'use strict';
+  const SIDEBAR_STATE_KEY = 'pccs-admin-sidebar-expanded';
+  let expandedState = {};
+  try { expandedState = JSON.parse(sessionStorage.getItem(SIDEBAR_STATE_KEY) || '{}'); } catch { expandedState = {}; }
+  document.querySelectorAll('.sidebar-nav').forEach((nav) => {
+    [...nav.querySelectorAll(':scope > .nav-item')].forEach((parent) => {
+      const submenu = parent.nextElementSibling;
+      if (!submenu || !submenu.classList.contains('nav-subitems')) return;
+      const key = parent.getAttribute('href') || parent.textContent.trim();
+      const setExpanded = (expanded) => {
+        submenu.hidden = !expanded;
+        parent.setAttribute('aria-expanded', String(expanded));
+        expandedState[key] = expanded;
+        try { sessionStorage.setItem(SIDEBAR_STATE_KEY, JSON.stringify(expandedState)); } catch { /* ignore */ }
+      };
+      parent.setAttribute('aria-haspopup', 'true');
+      parent.addEventListener('click', (event) => {
+        event.preventDefault();
+        setExpanded(submenu.hidden);
+      });
+      setExpanded(expandedState[key] !== false);
+    });
+  });
   if (!window.supabase || !window.PCCS_SUPABASE_URL) return;
+  document.querySelectorAll('.sidebar-nav').forEach((nav) => {
+    if (nav.querySelector('a[href="contact.html"]')) return;
+    const link = document.createElement('a');
+    link.className = 'nav-item';
+    link.href = 'contact.html';
+    link.innerHTML = '<span class="nav-icon">✉</span>Contact';
+    nav.appendChild(link);
+  });
+
   const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
   Promise.all([
     client.from('pccs_investor_documents_shared').select('category').eq('published', true),

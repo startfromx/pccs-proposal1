@@ -660,6 +660,7 @@
     save().catch((error) => showStatus('Save failed: ' + error.message));
   });
   $('#reset-button').addEventListener('click', () => load().catch((error) => showStatus('Reset failed: ' + error.message)));
+  window.PCCS_ADMIN_SAVE = save;
 
   let sessionShown = false;
   function restoreSession(session) {

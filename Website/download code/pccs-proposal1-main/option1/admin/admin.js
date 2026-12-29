@@ -325,6 +325,8 @@
       .catch((error) => showStatus('Reset failed: ' + error.message));
   });
 
+  window.PCCS_ADMIN_SAVE = saveRemote;
+
   supabase.auth.getSession().then(({ data }) => {
     if (data.session) showAdmin(data.session.user);
     else showLogin();

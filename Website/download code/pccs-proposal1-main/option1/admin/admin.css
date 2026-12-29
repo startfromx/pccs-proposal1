@@ -94,6 +94,11 @@ h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 350; letter-spac
 .icon-button.delete:hover { border-color: #b73d32; color: #b73d32; }
 .empty-state { margin: 28px 0 0; color: var(--muted); }
 .status { min-height: 24px; margin: 18px 0 0; color: var(--green); font-size: 14px; }
+.contact-admin-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-top: 24px; }
+.contact-admin-fields .field { display: grid; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.contact-admin-fields input, .contact-admin-fields textarea { width: 100%; border: 1px solid #cdd5d0; border-radius: 6px; padding: 10px 11px; outline: none; background: var(--white); color: var(--ink); font-weight: 400; letter-spacing: normal; text-transform: none; }
+.contact-admin-fields input:focus, .contact-admin-fields textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px #78f2cd55; }
+.contact-address-field { grid-column: 1 / -1; }
 
 @media (max-width: 760px) {
   .admin-app { display: block; }
@@ -110,6 +115,8 @@ h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 350; letter-spac
   .actions { flex-wrap: wrap; }
   .editor { padding: 18px; }
   .faq-card { grid-template-columns: 1fr; }
+  .contact-admin-fields { grid-template-columns: 1fr; }
+  .contact-address-field { grid-column: auto; }
   .card-actions { display: flex; }
 }
 
@@ -192,6 +199,7 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .group-form input:focus, .group-form textarea:focus, .group-form select:focus { outline:none; border-color:#18181b; box-shadow:0 0 0 3px #18181b12; }
 .milestone-list, .leader-list { display:grid; gap:10px; }
 .milestone-row, .leader-row { display:grid; grid-template-columns:110px minmax(0,1fr) auto; gap:10px; align-items:start; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.milestone-row-actions { display:flex; gap:6px; align-items:start; }
 .leader-row { grid-template-columns:minmax(150px,.55fr) minmax(180px,.8fr) minmax(170px,.65fr) minmax(240px,1.5fr) auto; }
 .editor-note { margin-top:8px; color:#71717a; font-size:13px; line-height:1.5; }
 .leadership-copy-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
@@ -213,6 +221,8 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .leader-image-preview span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .investor-category-tabs { flex-wrap:wrap; }
 .shared-record-note { color:#71717a; font-size:13px; }
+.investor-announcements-field { display:grid; gap:7px; min-width:260px; max-width:460px; color:#71717a; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.investor-announcements-field input { width:100%; border:1px solid #d4d4d8; border-radius:6px; padding:7px 9px; font:inherit; font-size:14px; font-weight:400; letter-spacing:normal; text-transform:none; }
 .investor-admin-list { display:grid; gap:10px; }
 .investor-admin-year { margin:18px 0 0; padding:10px 2px 6px; border-bottom:2px solid #18181b; color:#18181b; font-size:18px; }
 .investor-admin-row { display:grid; grid-template-columns:minmax(80px,.35fr) minmax(190px,1fr) minmax(190px,1fr) minmax(240px,1.4fr) minmax(210px,.9fr) auto; gap:10px; align-items:start; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
@@ -231,6 +241,7 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .investor-row-actions { display:flex; flex-direction:row; gap:8px; }
 .row-move { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#18181b; padding:0; font-size:18px; cursor:pointer; }
 .row-move:hover { background:#f4f4f5; }
+.row-move:disabled { opacity:.4; cursor:not-allowed; }
 .nav-subitems { display:grid; gap:2px; margin:-2px 0 8px 46px; }
 .nav-subitem { padding:7px 10px; border-radius:6px; color:#71717a; font-size:12px; text-decoration:none; }
 .nav-subitem:hover { background:#f4f4f5; color:#09090b; }

@@ -1,8 +1,9 @@
 (function () {
   'use strict';
   const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
+  const DEFAULT_ANNOUNCEMENTS_URL = 'https://my.bursamalaysia.com/market/market-updates/company-announcements';
   const requestedCategory = new URLSearchParams(window.location.search).get('category');
-  const state = { category: ['annual', 'quarterly', 'governance', 'agm'].includes(requestedCategory) ? requestedCategory : 'annual', rows: [] };
+  const state = { category: ['annual', 'quarterly', 'governance', 'agm'].includes(requestedCategory) ? requestedCategory : 'annual', rows: [], announcementsUrl: DEFAULT_ANNOUNCEMENTS_URL };
   const $ = (selector) => document.querySelector(selector);
   const categories = ['annual', 'quarterly', 'governance', 'agm'];
   const labels = { annual: 'Annual reports', quarterly: 'Quarterly reports', governance: 'Corporate governance', agm: 'AGM documents' };
@@ -19,8 +20,10 @@
     state.rows = categories.flatMap((category) => documents[category].map((file, index) => ({ category, year: yearFrom(file), title_en: file.replace(/\.pdf$/i, ''), title_zh: file.replace(/\.pdf$/i, ''), file_url: fallbackUrl(category, file), sort_order: index, published: true })));
   }
   async function load() {
-    const { data, error } = await client.from('pccs_investor_documents_shared').select('*').order('category').order('year', { ascending: false }).order('sort_order');
+    const [{ data, error }, settingsResult] = await Promise.all([client.from('pccs_investor_documents_shared').select('*').order('category').order('year', { ascending: false }).order('sort_order'), client.from('pccs_settings').select('value').eq('key', 'investors_bursa_announcements_url').maybeSingle()]);
     if (error) { status('Shared investor table is not ready. Run the migration SQL first.'); return; }
+    state.announcementsUrl = String(settingsResult.data?.value || DEFAULT_ANNOUNCEMENTS_URL).trim() || DEFAULT_ANNOUNCEMENTS_URL;
+    $('#investor-announcements-url').value = state.announcementsUrl;
     state.rows = (data || []).map((row) => { row.title_en = row.title_en || row.title_zh || ''; row.title_zh = row.title_zh || row.title_en || ''; row.year = row.year || yearFrom(row.title_en); return row; });
     if (!state.rows.length) await loadStatic();
     render();
@@ -81,11 +84,15 @@
     const button = $('#save-button'); button.disabled = true; button.textContent = 'Saving…'; status('Saving changes to Supabase…');
     try {
       const rows = categories.flatMap((category) => sortRows(state.rows.filter((row) => row.category === category))).map((row, index) => ({ category: row.category, year: row.year || yearFrom(row.title_en), title_en: row.title_en || '', title_zh: row.title_zh || row.title_en || '', file_url: row.file_url || '', sort_order: row.sort_order ?? index, published: row.published !== false }));
+      const announcementsUrl = String($('#investor-announcements-url').value || '').trim() || DEFAULT_ANNOUNCEMENTS_URL;
       const { error: deleteError } = await client.from('pccs_investor_documents_shared').delete().neq('id', '00000000-0000-0000-0000-000000000000');
       if (deleteError) throw deleteError;
       if (rows.length) { const { error } = await client.from('pccs_investor_documents_shared').insert(rows); if (error) throw error; }
+      const { error: settingsError } = await client.from('pccs_settings').upsert({ key: 'investors_bursa_announcements_url', value: announcementsUrl, description: 'Company announcements URL shown on the Investors page', updated_at: new Date().toISOString() }, { onConflict: 'key' });
+      if (settingsError) throw settingsError;
+      state.announcementsUrl = announcementsUrl;
       button.textContent = 'Saved!'; status('Saved to Supabase. The public Investors pages are updated.'); setTimeout(() => { button.textContent = 'Save to Supabase'; button.disabled = false; }, 2600);
-    } catch (error) { button.textContent = 'Save to Supabase'; button.disabled = false; status('Save failed: ' + error.message); }
+    } catch (error) { button.textContent = 'Save to Supabase'; button.disabled = false; status('Save failed: ' + error.message); throw error; }
   }
   const authScreen = $('#auth-screen'); const adminApp = $('#admin-app'); let shown = false;
   function showAdmin(user) { if (shown) return; shown = true; authScreen.hidden = true; authScreen.style.display = 'none'; adminApp.hidden = false; adminApp.style.display = 'flex'; $('#user-email').textContent = user.email || 'Admin'; load().catch((error) => status(error.message)); }
@@ -95,6 +102,7 @@
   document.querySelectorAll('[data-category]').forEach((tab) => tab.addEventListener('click', () => { state.category = tab.dataset.category; render(); }));
   $('#add-document').addEventListener('click', () => { const row = { category: state.category, year: new Date().getFullYear(), title_en: '', title_zh: '', file_url: '', sort_order: state.rows.length, published: true, _new: true }; state.rows.push(row); render(); const item = $('#document-list .investor-admin-row:last-child'); if (item) { item.scrollIntoView({ behavior: 'smooth', block: 'center' }); item.classList.add('is-new-row'); item.querySelector('.investor-title-input').focus(); } status('New shared document added. Enter both titles and upload one PDF.'); });
   $('#save-button').addEventListener('click', save);
+  window.PCCS_ADMIN_SAVE = save;
   $('#reset-button').addEventListener('click', () => load().catch((error) => status('Reset failed: ' + error.message)));
   client.auth.onAuthStateChange((_event, session) => { if (session) showAdmin(session.user); });
   client.auth.getSession().then(({ data }) => data.session ? showAdmin(data.session.user) : showLogin()).catch(() => showLogin());

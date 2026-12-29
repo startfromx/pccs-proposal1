@@ -10,6 +10,40 @@
   const POLL_TIMEOUT_MS = 10 * 60 * 1000;
 
   const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
+  const saveSelectors = '#save-button, #save-article-button, #save-article-button-bottom, #save-visible-categories';
+  let draftDirty = false;
+  let saveInFlight = null;
+
+  function saveButtons() {
+    return [...document.querySelectorAll(saveSelectors)].filter((button) => {
+      const owner = button.closest('#admin-app');
+      return owner && !owner.hidden && button.offsetParent !== null;
+    });
+  }
+
+  function markDraftDirty(event) {
+    if (!event.target.closest('#admin-app')) return;
+    draftDirty = true;
+    saveButtons().forEach((button) => {
+      if (!/\*$/.test(button.textContent.trim())) button.textContent = button.textContent.trim() + ' *';
+    });
+  }
+
+  document.addEventListener('input', markDraftDirty, true);
+  document.addEventListener('change', markDraftDirty, true);
+
+  async function saveDraftBeforePublish() {
+    const dirty = draftDirty || saveButtons().some((button) => /\*$/.test(button.textContent.trim()));
+    if (!dirty) return;
+    if (saveInFlight) return saveInFlight;
+    if (typeof window.PCCS_ADMIN_SAVE !== 'function') throw new Error('The active editor cannot save changes.');
+    saveInFlight = Promise.resolve().then(() => window.PCCS_ADMIN_SAVE()).then((result) => {
+      if (result === false) throw new Error('The active editor reported that saving failed.');
+      draftDirty = false;
+      saveButtons().forEach((button) => { button.textContent = button.textContent.replace(/\s*\*$/, ''); });
+    }).finally(() => { saveInFlight = null; });
+    return saveInFlight;
+  }
 
   function formatRelative(ms) {
     if (ms < 60000) return 'just now';
@@ -136,6 +170,18 @@
     const button = ev.currentTarget;
     const originalLabel = (button.querySelector('.publish-widget-label') || button).textContent;
     button.disabled = true;
+    setButtonState(button, true, 'Saving…');
+    setStatusLine('Saving unsaved changes before publishing…');
+
+    try {
+      await saveDraftBeforePublish();
+    } catch (err) {
+      button.disabled = false;
+      setButtonState(button, false, originalLabel);
+      setStatusLine('✗ Save failed: ' + err.message);
+      return;
+    }
+
     setButtonState(button, true, 'Publishing…');
     setStatusLine('Sending publish signal to GitHub…');
 
