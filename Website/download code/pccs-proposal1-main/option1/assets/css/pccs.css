@@ -401,7 +401,16 @@
   @media(max-width:768px){
     .hero-stage{flex-direction:row;align-items:center;justify-content:center;}
     .hero-stage .hero-frame{position:relative;inset:auto;z-index:auto;}
-    .hero-stage .hero-content{position:absolute;left:0;right:0;bottom:0;inset-inline:auto;width:auto;padding:0 20px 28px;z-index:1;}
+    .hero-stage .hero-content{
+      position:absolute;left:0;right:0;bottom:0;inset-inline:auto;width:auto;
+      margin-inline:0;padding:0 20px 28px;z-index:1;text-align:left;
+    }
+    .hero-stage .hero-content h1,
+    .hero-stage .hero-content .grp-hero-h1,
+    .hero-stage .hero-content .inv-hero-h1,
+    .hero-stage .hero-content .hero-subline{
+      margin-left:0;margin-right:0;text-align:left;
+    }
     body .hero-stage:has(.news-card) .hero-content{bottom:260px;padding-bottom:0;}
     body .hero-stage:has(.grp-hero-card) .hero-content{bottom:112px;padding-bottom:0;}
     body .hero-stage:has(.inv-hero-badge) .hero-content{bottom:280px;padding-bottom:0;}
