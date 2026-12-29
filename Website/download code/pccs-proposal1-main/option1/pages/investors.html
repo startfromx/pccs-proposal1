@@ -910,6 +910,13 @@
 
     .investors-leadership { padding:clamp(64px,8vw,112px) clamp(24px,5vw,80px); }
     .investors-leadership .leadership-h2 { font-size:clamp(32px,4.5cqw,72px); }
+
+    @media(min-width:769px) and (max-width:1300px){
+      .inv-hero .hero-content{padding-right:clamp(340px,32vw,460px)!important;}
+    }
+    @media(min-width:601px) and (max-width:768px){
+      body .inv-hero.hero-stage:has(.inv-hero-badge) .hero-content{bottom:320px!important;padding-bottom:0!important;}
+    }
 </style>
 <link rel="stylesheet" href="../assets/css/leadership-modal.css?v=20261208-1">
 </head>
