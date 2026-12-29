@@ -400,6 +400,9 @@
   /* Keep every shared hero's headline and subhead in the lower third on phones. */
   @media(max-width:768px){
     .hero-stage .hero-content{bottom:0;padding-bottom:28px;}
+    .hero-stage:has(.news-card) .hero-content,
+    .hero-stage:has(.grp-hero-card) .hero-content,
+    .hero-stage:has(.inv-hero-badge) .hero-content{bottom:240px;}
   }
 
   /* ===================== BELIEF STRIP (section 2) ===================== */
