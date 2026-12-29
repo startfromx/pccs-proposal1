@@ -397,6 +397,11 @@
     .mobile-menu-links a{min-height:62px;font-size:30px;}
   }
 
+  /* Keep every shared hero's headline and subhead in the lower third on phones. */
+  @media(max-width:768px){
+    .hero-stage .hero-content{bottom:0;padding-bottom:28px;}
+  }
+
   /* ===================== BELIEF STRIP (section 2) ===================== */
   .belief-strip{
     container-type:inline-size;
