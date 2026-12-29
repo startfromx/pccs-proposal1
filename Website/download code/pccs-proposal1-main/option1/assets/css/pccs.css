@@ -206,11 +206,11 @@
       bottom:clamp(300px,31vh,420px);
       padding:0 40px;
     }
-    .hero-content h1{max-width:100%;}
+    .hero-content h1{max-width:calc(100% - clamp(320px,42vw,540px));}
     .news-card{
       right:40px;
       bottom:36px;
-      width:min(520px,calc(100% - 80px));
+      width:min(clamp(300px,40vw,520px),calc(100% - 80px));
     }
   }
 
