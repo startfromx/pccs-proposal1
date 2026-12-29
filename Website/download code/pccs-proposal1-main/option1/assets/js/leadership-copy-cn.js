@@ -64,6 +64,10 @@
       var role = card.querySelector('.leader-card-role');
       if (image) { image.src = profile.image; image.alt = name; }
       if (role) role.textContent = profile.zh;
+      var displayName = profile.name_zh || card.dataset.leaderNameZh || name;
+      var nameNode = card.querySelector('.leader-card-name');
+      if (nameNode) nameNode.textContent = displayName;
+      card.dataset.leaderNameDisplay = displayName;
     }
     if (bios[name]) card.dataset.leaderBio = bios[name].join(' ');
   });

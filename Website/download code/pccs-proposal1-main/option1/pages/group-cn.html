@@ -1489,7 +1489,7 @@
       var modalBio = leaderModal.querySelector('[data-leader-modal-bio]');
       var modalClose = leaderModal.querySelector('[data-leader-close]');
       var lastLeader = null;
-      function openLeader(card) { lastLeader = card; modalImage.src = card.dataset.leaderImage; modalImage.alt = card.dataset.leaderName; modalName.textContent = card.dataset.leaderName; modalRole.textContent = card.dataset.leaderRole; modalBio.textContent = card.dataset.leaderBio; leaderModal.classList.add('is-open'); leaderModal.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('leader-modal-open'); modalClose.focus(); }
+      function openLeader(card) { lastLeader = card; var displayName = card.dataset.leaderNameDisplay || card.dataset.leaderName; modalImage.src = card.dataset.leaderImage; modalImage.alt = displayName; modalName.textContent = displayName; modalRole.textContent = card.dataset.leaderRole; modalBio.textContent = card.dataset.leaderBio; leaderModal.classList.add('is-open'); leaderModal.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('leader-modal-open'); modalClose.focus(); }
       function closeLeader() { leaderModal.classList.remove('is-open'); leaderModal.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('leader-modal-open'); if (lastLeader) lastLeader.focus(); }
       document.querySelectorAll('.leader-card').forEach(function (card) { card.addEventListener('click', function () { openLeader(card); }); });
       modalClose.addEventListener('click', closeLeader);

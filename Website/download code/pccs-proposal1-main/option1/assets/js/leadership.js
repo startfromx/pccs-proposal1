@@ -18,16 +18,18 @@
 
   var cards = leaders.map(function (leader) {
     var name = leader[0];
+    var displayName = document.documentElement.lang === 'zh-CN' ? (leader[3] || name) : name;
     var role = leader[1];
     var image = '../images/group/leaders/' + leader[2];
     var bio = bios[name] || 'PCCS Group leadership profile.';
     return '<button class="leader-card" type="button" role="listitem"' +
       ' data-leader-image="' + image + '"' +
       ' data-leader-name="' + name.replace(/&/g, '&amp;') + '"' +
+      ' data-leader-name-display="' + displayName.replace(/&/g, '&amp;') + '"' +
       ' data-leader-role="' + role + '"' +
       ' data-leader-bio="' + bio.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">' +
-      '<span class="leader-photo"><img src="' + image + '" alt="' + name + '"></span>' +
-      '<span class="leader-card-body"><span class="leader-card-name">' + name + '</span>' +
+      '<span class="leader-photo"><img src="' + image + '" alt="' + displayName + '"></span>' +
+      '<span class="leader-card-body"><span class="leader-card-name">' + displayName + '</span>' +
       '<span class="leader-card-role">' + role + '</span></span></button>';
   }).join('');
 
@@ -64,8 +66,8 @@
   function open(card) {
     lastCard = card;
     image.src = card.dataset.leaderImage;
-    image.alt = card.dataset.leaderName;
-    name.textContent = card.dataset.leaderName;
+    image.alt = card.dataset.leaderNameDisplay || card.dataset.leaderName;
+    name.textContent = card.dataset.leaderNameDisplay || card.dataset.leaderName;
     role.textContent = card.dataset.leaderRole;
     bio.textContent = card.dataset.leaderBio;
     modal.classList.add('is-open');
