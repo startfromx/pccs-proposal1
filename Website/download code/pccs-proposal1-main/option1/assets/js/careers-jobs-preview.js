@@ -3,7 +3,11 @@
   const root = document.querySelector('[data-career-jobs]');
   if (!root) return;
   const source = new URL('../../content/career-jobs.json', document.currentScript.src).href;
+  const contactSource = new URL('../../content/contact-content.json', document.currentScript.src).href;
   const zh = document.documentElement.lang === 'zh-CN';
+  const language = zh ? 'zh' : 'en';
+  const fallbackCareersEmail = 'communication@pccsgroup.net';
+  let careersEmail = fallbackCareersEmail;
   let jobs = [
     { en:['Production Planning Executive','Batu Pahat, Johor','Production · Full-time','Oct 26, 2026','Coordinate production plans, capacity and delivery schedules across operating teams.','Plan production orders, monitor output and work with merchandising and factory teams.','Diploma or degree in production, operations, supply chain or a related field.'], zh:['生产计划主管','柔佛州峇株巴辖','生产 · 全职','2026年10月26日','协调生产计划、产能与交付时间表，支持各运营团队。','安排生产订单、跟进产量，并与商品及工厂团队合作。','生产、运营、供应链或相关领域的文凭或学位。'] },
     { en:['Quality Assurance Executive','Batu Pahat, Johor','Quality & Compliance · Full-time','Oct 18, 2026','Help build quality into every stage from cut to shipment.','Carry out inline inspections, record findings and support corrective actions.','Experience in garment quality, compliance or manufacturing is preferred.'], zh:['质量保证主管','柔佛州峇株巴辖','质量与合规 · 全职','2026年10月18日','在从裁剪到出货的每个环节建立质量标准。','进行生产线检查、记录结果并协助落实改善措施。','具备服装质量、合规或制造业经验者优先。'] },
@@ -106,16 +110,33 @@
       other: ['Location: ' + v[1], 'Employment: ' + v[2], 'Posted: ' + v[3]]
     });
     const copyText = (items) => '<div class="cr-job-copy"><p>' + items.map(esc).join(' ') + '</p></div>';
-    root.insertAdjacentHTML('beforeend', '<div class="cr-job-modal" role="dialog" aria-modal="true" aria-label="' + esc(v[0]) + '"><div class="cr-job-modal-panel"><button class="cr-job-modal-close" type="button" data-job-close aria-label="Close">×</button><div class="cr-job-detail-head"><h3>' + esc(v[0]) + '</h3><p>' + esc(v[1]) + ' · ' + esc(v[2]) + '</p><time>' + esc(v[3]) + '</time><a class="cr-job-apply" target="_blank" rel="noopener" href="mailto:' + encodeURIComponent(job.applicationEmail || 'communication@pccsgroup.net') + '?subject=' + encodeURIComponent(v[0]) + '">' + labels.apply + '</a></div><div class="cr-job-detail-body"><aside><strong>' + labels.summary + '</strong><span>' + esc(v[3]) + '</span></aside><div><section><h4>' + labels.summary + '</h4>' + copyText(copy.summary) + '</section><section><h4>' + labels.description + '</h4>' + copyText(copy.description) + '</section><section><h4>' + labels.responsibilities + '</h4>' + list(copy.responsibilities) + '</section><section><h4>' + labels.minimum + '</h4>' + list(copy.minimum) + '</section><section><h4>' + labels.preferred + '</h4>' + list(copy.preferred) + '</section><section><h4>' + labels.other + '</h4>' + list(copy.other) + '</section></div></div></div></div>');
+    root.insertAdjacentHTML('beforeend', '<div class="cr-job-modal" role="dialog" aria-modal="true" aria-label="' + esc(v[0]) + '"><div class="cr-job-modal-panel"><button class="cr-job-modal-close" type="button" data-job-close aria-label="Close">×</button><div class="cr-job-detail-head"><h3>' + esc(v[0]) + '</h3><p>' + esc(v[1]) + ' · ' + esc(v[2]) + '</p><time>' + esc(v[3]) + '</time><a class="cr-job-apply" target="_blank" rel="noopener" href="mailto:' + encodeURIComponent(careersEmail) + '?subject=' + encodeURIComponent('Application: ' + v[0]) + '">' + labels.apply + '</a></div><div class="cr-job-detail-body"><aside><strong>' + labels.summary + '</strong><span>' + esc(v[3]) + '</span></aside><div><section><h4>' + labels.summary + '</h4>' + copyText(copy.summary) + '</section><section><h4>' + labels.description + '</h4>' + copyText(copy.description) + '</section><section><h4>' + labels.responsibilities + '</h4>' + list(copy.responsibilities) + '</section><section><h4>' + labels.minimum + '</h4>' + list(copy.minimum) + '</section><section><h4>' + labels.preferred + '</h4>' + list(copy.preferred) + '</section><section><h4>' + labels.other + '</h4>' + list(copy.other) + '</section></div></div></div></div>');
     document.body.classList.add('cr-job-modal-open');
     const modal = root.querySelector('.cr-job-modal');
     modal.querySelector('[data-job-close]').addEventListener('click', closeModal);
     modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
     modal.querySelector('[data-job-close]').focus();
   }
+  function updateApplyLink() {
+    const modal = root.querySelector('.cr-job-modal');
+    const title = modal?.querySelector('h3')?.textContent;
+    const apply = modal?.querySelector('.cr-job-apply');
+    if (apply && title) apply.href = 'mailto:' + encodeURIComponent(careersEmail) + '?subject=' + encodeURIComponent('Application: ' + title);
+  }
+  async function loadContactContent() {
+    try {
+      const response = await fetch(contactSource);
+      if (!response.ok) return;
+      const data = await response.json();
+      const value = data?.[language]?.careers_email;
+      if (value) { careersEmail = String(value); updateApplyLink(); }
+    } catch (_) {
+      // Keep the hardcoded fallback email if the contact snapshot is unavailable.
+    }
+  }
   function closeModal() { const modal = root.querySelector('.cr-job-modal'); if (modal) modal.remove(); document.body.classList.remove('cr-job-modal-open'); activeJob = null; }
   function showBrowser() { closeModal(); root.querySelector('[data-job-detail-view]').hidden = true; root.querySelector('[data-job-browser]').hidden = false; renderList(); }
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeModal(); });
   root.innerHTML = '<div class="cr-job-browser" data-job-browser><div class="cr-job-tools"><div class="cr-job-search"><label>' + labels.filter + '</label><input data-job-search type="search" placeholder="' + labels.search + '"></div><label>' + labels.location + '<select data-job-location><option value="">' + labels.all + '</option>' + locations.map((item) => '<option>' + esc(item) + '</option>').join('') + '</select></label><label>' + labels.team + '<select data-job-team><option value="">' + labels.all + '</option>' + teams.map((item) => '<option>' + esc(item) + '</option>').join('') + '</select></label></div><div class="cr-job-results-head"><strong data-job-count></strong></div><div data-job-results></div><div class="cr-job-pager" data-job-pager></div></div><div data-job-detail-view hidden></div>';
-  root.querySelector('[data-job-search]').addEventListener('input', () => { currentPage = 1; renderList(); }); root.querySelector('[data-job-location]').addEventListener('change', () => { currentPage = 1; renderList(); }); root.querySelector('[data-job-team]').addEventListener('change', () => { currentPage = 1; renderList(); }); renderList(); loadRemoteJobs();
+  root.querySelector('[data-job-search]').addEventListener('input', () => { currentPage = 1; renderList(); }); root.querySelector('[data-job-location]').addEventListener('change', () => { currentPage = 1; renderList(); }); root.querySelector('[data-job-team]').addEventListener('change', () => { currentPage = 1; renderList(); }); renderList(); loadRemoteJobs(); loadContactContent();
 }());
