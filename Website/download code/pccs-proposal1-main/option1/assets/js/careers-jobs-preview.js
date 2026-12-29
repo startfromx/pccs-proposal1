@@ -37,7 +37,7 @@
   );
   const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const value = (job) => zh ? job.zh : job.en;
-  const labels = zh ? { filter:'筛选职位', all:'全部职位', location:'地点', team:'职能领域', results:'个职位', back:'返回职位列表', summary:'职位概览', description:'职位描述', responsibilities:'工作内容', minimum:'最低资格', preferred:'优先资格', other:'其他信息', apply:'申请职位 ↗', preview:'以下为版面预览资料，之后可由 Careers CMS 替换为正式职位。', search:'搜索职位、地点或职能' } : { filter:'Filter jobs', all:'All jobs', location:'Location', team:'Team', results:'results', back:'Back to search results', summary:'Summary', description:'Description', responsibilities:'Responsibilities', minimum:'Minimum Qualifications', preferred:'Preferred Qualifications', other:'Other details', apply:'Apply for this role ↗', preview:'Sample records for layout preview — these will be replaced by published Careers CMS vacancies.', search:'Search roles, locations or teams' };
+  const labels = zh ? { filter:'筛选职位', all:'全部职位', location:'地点', team:'职能领域', results:'个职位', back:'返回职位列表', summary:'职位概览', description:'职位描述', responsibilities:'工作内容', minimum:'最低资格', preferred:'优先资格', other:'其他信息', apply:'申请职位 ↗', preview:'以下为版面预览资料，之后可由 Careers CMS 替换为正式职位。', search:'搜索职位、地点或职能', emptyTitle:'目前暂无公开职位', emptyCopy:'我们一直期待认识认真做好工作的伙伴。请稍后回来查看最新机会。' } : { filter:'Filter jobs', all:'All jobs', location:'Location', team:'Team', results:'results', back:'Back to search results', summary:'Summary', description:'Description', responsibilities:'Responsibilities', minimum:'Minimum Qualifications', preferred:'Preferred Qualifications', other:'Other details', apply:'Apply for this role ↗', preview:'Sample records for layout preview — these will be replaced by published Careers CMS vacancies.', search:'Search roles, locations or teams', emptyTitle:'No open positions right now.', emptyCopy:'We are always interested in meeting people who care about making better work. Check back soon for new opportunities.' };
   let locations = [...new Set(jobs.map((job) => value(job)[1]))];
   let teams = [...new Set(jobs.map((job) => value(job)[2].split(' · ')[0]))];
   let activeJob = null;
@@ -66,18 +66,24 @@
     if (locationSelect) locationSelect.innerHTML = '<option value="">' + labels.all + '</option>' + locations.map((item) => '<option>' + esc(item) + '</option>').join('');
     if (teamSelect) teamSelect.innerHTML = '<option value="">' + labels.all + '</option>' + teams.map((item) => '<option>' + esc(item) + '</option>').join('');
   }
-  function useRemoteJobs(rows) { if (!rows.length) return; jobs = rows.map(fromRemote); refreshFilters(); currentPage = 1; renderList(); }
+  function useRemoteJobs(rows) { jobs = rows.map(fromRemote); refreshFilters(); currentPage = 1; renderList(); }
   async function loadRemoteJobs() {
     try {
       const response = await fetch(source);
       if (!response.ok) return;
       const data = await response.json();
-      if (Array.isArray(data) && data.length) useRemoteJobs(data);
+      if (Array.isArray(data)) useRemoteJobs(data);
     } catch (_) {
       // Keep the hardcoded preview jobs as a graceful fallback.
     }
   }
   function renderList() {
+    if (!jobs.length) {
+      root.querySelector('[data-job-count]').textContent = '';
+      root.querySelector('[data-job-results]').innerHTML = '<div class="cr-job-empty"><div><h3 class="cr-job-empty-title">' + labels.emptyTitle + '</h3><p class="cr-job-empty-copy">' + labels.emptyCopy + '</p></div><a class="cr-job-empty-link" href="mailto:' + encodeURIComponent(careersEmail) + '?subject=Career%20enquiry">' + (zh ? '发送求职咨询' : 'Send a career enquiry') + ' <span aria-hidden="true">↗</span></a></div>';
+      root.querySelector('[data-job-pager]').innerHTML = '';
+      return;
+    }
     const query = (root.querySelector('[data-job-search]')?.value || '').toLowerCase().trim();
     const location = root.querySelector('[data-job-location]')?.value || '';
     const team = root.querySelector('[data-job-team]')?.value || '';
