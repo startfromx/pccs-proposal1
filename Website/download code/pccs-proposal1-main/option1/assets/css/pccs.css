@@ -403,7 +403,7 @@
     /* Card-specific clearance keeps the copy directly above each bottom card. */
     .hero-stage:has(.news-card) .hero-content{bottom:200px;}
     .hero-stage:has(.grp-hero-card) .hero-content{bottom:120px;}
-    .hero-stage:has(.inv-hero-badge) .hero-content{bottom:160px;}
+    .hero-stage:has(.inv-hero-badge) .hero-content{bottom:456px;}
   }
 
   /* ===================== BELIEF STRIP (section 2) ===================== */
