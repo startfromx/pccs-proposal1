@@ -397,6 +397,40 @@
     .mobile-menu-links a{min-height:62px;font-size:30px;}
   }
 
+  /* Keep mobile cards compact and anchor hero copy directly above them. */
+  @media(max-width:768px){
+    .hero-stage{flex-direction:row;align-items:center;justify-content:center;}
+    .hero-stage .hero-frame{position:relative;inset:auto;z-index:auto;}
+    .hero-stage .hero-content{
+      position:absolute;inset-inline:0;bottom:0;width:auto;
+      margin-left:0!important;margin-right:0!important;
+      padding:0 20px 28px;z-index:1;text-align:left;
+    }
+    .hero-stage .hero-content h1,
+    .hero-stage .hero-content .grp-hero-h1,
+    .hero-stage .hero-content .inv-hero-h1,
+    .hero-stage .hero-content .hero-subline{
+      margin-left:0;margin-right:0;text-align:left;
+    }
+    body .hero-stage:has(.news-card) .hero-content{bottom:260px;padding-bottom:0;}
+    body .hero-stage:has(.grp-hero-card) .hero-content{bottom:112px;padding-bottom:0;}
+    body .hero-stage:has(.inv-hero-badge) .hero-content{bottom:280px;padding-bottom:0;}
+    body .hero-stage:has(.news-card) .news-card{position:absolute;left:20px;right:auto;bottom:24px;width:min(360px,calc(100% - 40px));margin:0;scale:.7;transform-origin:left bottom;}
+    body .hero-stage:has(.grp-hero-card) .grp-hero-card{position:absolute;left:16px;right:auto;bottom:16px;width:calc(100% - 32px);margin:0;scale:.7;transform-origin:left bottom;}
+    body .hero-stage:has(.inv-hero-badge) .inv-hero-badge{position:absolute;left:20px;right:auto;bottom:24px;width:min(360px,calc(100% - 40px));margin:0;scale:.7;transform-origin:left bottom;}
+  }
+  @media(max-width:420px){
+    body .hero-stage:has(.news-card) .hero-content{bottom:160px;}
+    body .hero-stage:has(.grp-hero-card) .hero-content{bottom:112px;}
+    body .hero-stage:has(.inv-hero-badge) .hero-content{bottom:180px;}
+    body .hero-stage:has(.news-card) .news-card{left:12px;bottom:20px;width:min(360px,calc(100% - 24px));}
+    body .hero-stage:has(.grp-hero-card) .grp-hero-card{left:16px;bottom:16px;width:calc(100% - 32px);}
+    body .hero-stage:has(.inv-hero-badge) .inv-hero-badge{left:12px;bottom:20px;width:min(360px,calc(100% - 24px));}
+  }
+  @media(min-width:681px) and (max-width:768px){
+    body .hero-stage:has(.inv-hero-badge) .hero-content{bottom:0;padding-bottom:28px;}
+  }
+
   /* ===================== BELIEF STRIP (section 2) ===================== */
   .belief-strip{
     container-type:inline-size;
