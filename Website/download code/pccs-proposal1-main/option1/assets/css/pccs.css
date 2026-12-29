@@ -397,13 +397,20 @@
     .mobile-menu-links a{min-height:62px;font-size:30px;}
   }
 
-  /* Keep every shared hero's headline and subhead in the lower third on phones. */
+  /* Stack mobile hero copy and cards at the bottom without fixed card offsets. */
   @media(max-width:768px){
-    .hero-stage .hero-content{bottom:0;padding-bottom:28px;}
-    /* Card-specific clearance keeps the copy directly above each bottom card. */
-    .hero-stage:has(.news-card) .hero-content{bottom:200px;}
-    .hero-stage:has(.grp-hero-card) .hero-content{bottom:120px;}
-    .hero-stage:has(.inv-hero-badge) .hero-content{bottom:456px;}
+    .hero-stage{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;}
+    .hero-stage .hero-frame{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+    .hero-stage .hero-content{position:relative;inset:auto;order:0;z-index:1;width:100%;bottom:auto;padding:0 20px 28px;}
+    body .hero-stage:has(.news-card) .hero-content,
+    body .hero-stage:has(.grp-hero-card) .hero-content,
+    body .hero-stage:has(.inv-hero-badge) .hero-content{padding-bottom:0;}
+    body .hero-stage:has(.news-card) .news-card,
+    body .hero-stage:has(.grp-hero-card) .grp-hero-card,
+    body .hero-stage:has(.inv-hero-badge) .inv-hero-badge{position:static;inset:auto;order:1;align-self:stretch;transform:none;scale:1;}
+    body .hero-stage:has(.news-card) .news-card{width:auto;margin:16px 20px 20px;}
+    body .hero-stage:has(.grp-hero-card) .grp-hero-card{width:auto;margin:16px 16px 16px;}
+    body .hero-stage:has(.inv-hero-badge) .inv-hero-badge{width:auto;margin:16px 20px 20px;}
   }
 
   /* ===================== BELIEF STRIP (section 2) ===================== */
