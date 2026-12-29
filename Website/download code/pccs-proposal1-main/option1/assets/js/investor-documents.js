@@ -225,7 +225,7 @@
     var files = documents[type].slice();
     if (type === 'governance') return [{ label: isZh ? '政策与企业管治文件' : 'Policies and governance documents', files: files.sort(function (a, b) { return a.localeCompare(b); }) }];
     if (type === 'agm') {
-      return [{ label: isZh ? '股东大会文件' : 'AGM documents', files: files }];
+      return [{ label: isZh ? '股东大会（AGM/EGM）文件' : 'AGM/EGM documents', files: files }];
     }
     var groups = {};
     files.forEach(function (file) { var key = yearOf(file); (groups[key] || (groups[key] = [])).push(file); });
