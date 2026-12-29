@@ -402,8 +402,9 @@
     .hero-stage{flex-direction:row;align-items:center;justify-content:center;}
     .hero-stage .hero-frame{position:relative;inset:auto;z-index:auto;}
     .hero-stage .hero-content{
-      position:absolute;left:0;right:0;bottom:0;inset-inline:auto;width:auto;
-      margin-inline:0;padding:0 20px 28px;z-index:1;text-align:left;
+      position:absolute;inset-inline:0;bottom:0;width:auto;
+      margin-left:0!important;margin-right:0!important;
+      padding:0 20px 28px;z-index:1;text-align:left;
     }
     .hero-stage .hero-content h1,
     .hero-stage .hero-content .grp-hero-h1,
