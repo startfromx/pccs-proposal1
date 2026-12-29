@@ -129,13 +129,17 @@
     const apply = modal?.querySelector('.cr-job-apply');
     if (apply && title) apply.href = 'mailto:' + encodeURIComponent(careersEmail) + '?subject=' + encodeURIComponent('Application: ' + title);
   }
+  function updateCareerEnquiryLinks() {
+    const href = 'mailto:' + encodeURIComponent(careersEmail) + '?subject=' + encodeURIComponent('Career enquiry');
+    root.querySelectorAll('.cr-job-empty-link').forEach((link) => { link.href = href; });
+  }
   async function loadContactContent() {
     try {
       const response = await fetch(contactSource);
       if (!response.ok) return;
       const data = await response.json();
       const value = data?.[language]?.careers_email;
-      if (value) { careersEmail = String(value); updateApplyLink(); }
+      if (value) { careersEmail = String(value); updateApplyLink(); updateCareerEnquiryLinks(); }
     } catch (_) {
       // Keep the hardcoded fallback email if the contact snapshot is unavailable.
     }
