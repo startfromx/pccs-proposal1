@@ -65,10 +65,11 @@
       }
       cards.forEach((card, index) => {
         const leader = visibleLeaders[index]; if (!leader) return;
-        card.dataset.leaderName = leader.name; card.dataset.leaderRole = leader.role; card.dataset.leaderBio = leader.bio;
+        const displayName = language === 'zh' ? (leader.name_zh || leader.name) : leader.name;
+        card.dataset.leaderName = leader.name; card.dataset.leaderNameZh = leader.name_zh || ''; card.dataset.leaderNameDisplay = displayName; card.dataset.leaderRole = leader.role; card.dataset.leaderBio = leader.bio;
         if (leader.image_path) card.dataset.leaderImage = leader.image_path;
         const name = card.querySelector('.leader-card-name'); const role = card.querySelector('.leader-card-role'); const image = card.querySelector('img');
-        if (name) name.textContent = leader.name; if (role) role.textContent = leader.role; if (image) { image.alt = leader.name; if (leader.image_path) image.src = leader.image_path; }
+        if (name) name.textContent = displayName; if (role) role.textContent = leader.role; if (image) { image.alt = displayName; if (leader.image_path) image.src = leader.image_path; }
         let groupLabel = card.querySelector('.leader-card-group');
         if (!groupLabel) { groupLabel = document.createElement('span'); groupLabel.className = 'leader-card-group'; card.querySelector('.leader-card-body')?.prepend(groupLabel); }
         card.dataset.leaderClassification = leader.classification || '';
@@ -105,8 +106,9 @@
       const modalClose = modal?.querySelector('[data-leader-close]');
       cards.slice(8).forEach((card) => card.addEventListener('click', () => {
         if (!modal) return;
-        modalImage.src = card.dataset.leaderImage || ''; modalImage.alt = card.dataset.leaderName || '';
-        modalName.textContent = card.dataset.leaderName || ''; modalRole.textContent = card.dataset.leaderRole || ''; modalBio.textContent = card.dataset.leaderBio || '';
+        const displayName = card.dataset.leaderNameDisplay || card.dataset.leaderName || '';
+        modalImage.src = card.dataset.leaderImage || ''; modalImage.alt = displayName;
+        modalName.textContent = displayName; modalRole.textContent = card.dataset.leaderRole || ''; modalBio.textContent = card.dataset.leaderBio || '';
         modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('leader-modal-open'); modalClose?.focus();
       }));
     })

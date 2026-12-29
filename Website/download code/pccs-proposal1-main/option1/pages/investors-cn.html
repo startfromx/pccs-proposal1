@@ -1164,7 +1164,7 @@
       lastLeader = card;
       modalImage.src = card.dataset.leaderImage;
       modalImage.alt = card.dataset.leaderName;
-      modalName.textContent = card.dataset.leaderName;
+      modalName.textContent = card.dataset.leaderNameDisplay || card.dataset.leaderName;
       modalRole.textContent = card.dataset.leaderRole;
       modalBio.textContent = card.dataset.leaderBio;
       leaderModal.classList.add('is-open');

@@ -86,7 +86,7 @@ for (const row of storyRows) {
 for (const row of leaderRows) {
   const lang = row.language === 'zh' ? 'zh' : 'en';
   const mirroredPath = await mirrorFile(row.image_path);
-  out[lang].leaders.push({ ...row, image_path: mirroredPath });
+  out[lang].leaders.push({ ...row, name_zh: row.name_zh || null, image_path: mirroredPath });
 }
 
 await mkdir(dirname(OUTPUT_JSON), { recursive: true });
