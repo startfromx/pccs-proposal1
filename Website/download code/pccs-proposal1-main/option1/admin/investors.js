@@ -33,7 +33,6 @@
     const rows = sortRows(state.rows.filter((item) => item.category === state.category));
     const index = rows.indexOf(row); const target = index + (direction === 'up' ? -1 : 1);
     if (target < 0 || target >= rows.length) return;
-    if (Number(rows[index].year || yearFrom(rows[index].title_en)) !== Number(rows[target].year || yearFrom(rows[target].title_en))) return;
     const oldOrder = rows[index].sort_order;
     rows[index].sort_order = rows[target].sort_order;
     rows[target].sort_order = oldOrder;
