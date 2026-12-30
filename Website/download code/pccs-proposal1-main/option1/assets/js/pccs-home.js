@@ -390,7 +390,6 @@
       'sus.focus2': 'Environmental Sustainability',
       'sus.focus3': 'Social Stability',
       'sus.focus4': 'Reporting & Metrics',
-      'sus.cert': 'Frameworks & certifications: GRS · RCS · OEKO-TEX · ZDHC · Higg FEM · WRAP Gold 2025 · Cambodia Green Industry Awards 2025 (Silver).',
       'sus.note': '',
 
       'grp.eyebrow': 'One system — “Engineering Future”',
@@ -554,7 +553,6 @@
     'sus.focus2': '环境可持续',
     'sus.focus3': '社会稳定',
     'sus.focus4': '报告与指标',
-    'sus.cert': '框架与认证：GRS · RCS · OEKO-TEX · ZDHC · Higg FEM · 柬埔寨 Better Factories · WRAP 金奖 2025 · 柬埔寨绿色工业奖 2025（银奖）。',
     'sus.note': '',
 
     'grp.eyebrow': '一套体系 ——「智造未来」',
