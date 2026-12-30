@@ -6,6 +6,7 @@
   const REPO = 'startfromx/pccs-proposal1';
   const WORKFLOW_FILE = 'deploy-current-design.yml';
   const EVENT_TYPE = 'publish';
+  const LIVE_EVENT_TYPE = 'publish-live';
   const POLL_INTERVAL_MS = 7000;
   const POLL_TIMEOUT_MS = 10 * 60 * 1000;
 
@@ -239,6 +240,68 @@
     }
   }
 
+  function closeLiveModal(modal) {
+    if (modal) modal.remove();
+  }
+
+  function showLiveModal() {
+    return new Promise((resolve) => {
+      const modal = document.createElement('div');
+      modal.className = 'publish-live-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'publish-live-modal-title');
+      modal.innerHTML =
+        '<div class="publish-live-modal-card">' +
+          '<h2 id="publish-live-modal-title">Publish to live site?</h2>' +
+          '<p>This will update <strong>pccsgroup.net</strong> and <strong>pccsgroup.cn</strong> immediately. Visitors will see the new version within seconds. Make sure you have reviewed staging first.</p>' +
+          '<div class="publish-live-modal-actions">' +
+            '<button type="button" class="button button-secondary" data-live-cancel>Cancel</button>' +
+            '<button type="button" class="button publish-live-confirm" data-live-confirm>Publish live</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+      const cancel = modal.querySelector('[data-live-cancel]');
+      const confirm = modal.querySelector('[data-live-confirm]');
+      const finish = (value) => { closeLiveModal(modal); resolve(value); };
+      cancel.addEventListener('click', () => finish(false));
+      confirm.addEventListener('click', () => finish(true));
+      modal.addEventListener('click', (event) => { if (event.target === modal) finish(false); });
+      modal.addEventListener('keydown', (event) => { if (event.key === 'Escape') finish(false); });
+      cancel.focus();
+    });
+  }
+
+  async function onPublishLive(ev) {
+    const button = ev.currentTarget;
+    if (!await showLiveModal()) return;
+    const originalLabel = (button.querySelector('.publish-widget-label') || button).textContent;
+    button.disabled = true;
+    setButtonState(button, true, 'Publishing…');
+    setStatusLine('Saving unsaved changes before publishing…');
+
+    try {
+      await saveDraftBeforePublish();
+      const token = await getToken();
+      const dispatchResp = await githubFetch(`/repos/${REPO}/dispatches`, token, {
+        method: 'POST',
+        body: JSON.stringify({ event_type: LIVE_EVENT_TYPE })
+      });
+      if (!dispatchResp.ok) {
+        const text = await dispatchResp.text();
+        throw new Error('GitHub dispatch ' + dispatchResp.status + ': ' + text);
+      }
+      setButtonState(button, false, 'Publish live');
+      setStatusLine('Live publish started. GH Actions is deploying. Check Actions tab on GitHub for progress.');
+      window.alert('Live publish started. GH Actions is deploying. Check Actions tab on GitHub for progress.');
+    } catch (err) {
+      setButtonState(button, false, originalLabel);
+      setStatusLine('✗ ' + err.message);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   function inject() {
     const sidebar = document.querySelector('.sidebar');
     if (!sidebar) return;
@@ -247,15 +310,19 @@
     const widget = document.createElement('div');
     widget.className = 'publish-widget';
     widget.innerHTML =
-      '<button type="button" class="publish-widget-button" id="global-publish-button">Publish to website</button>' +
+      '<div class="publish-widget-actions">' +
+        '<button type="button" class="publish-widget-button" id="global-publish-button">Publish to Staging</button>' +
+        '<button type="button" class="publish-widget-button publish-live-button" id="global-publish-live-button">Publish Live</button>' +
+      '</div>' +
       '<p class="publish-widget-status">Last published: <span id="global-last-published">—</span></p>' +
-      '<p class="publish-widget-hint">Click after saving to update the live site (~1–2 min).</p>';
+      '<p class="publish-widget-hint">Publish to staging for review, then publish live when ready.</p>';
 
     const footer = sidebar.querySelector('.sidebar-footer');
     if (footer) sidebar.insertBefore(widget, footer);
     else sidebar.appendChild(widget);
 
     document.getElementById('global-publish-button').addEventListener('click', onPublish);
+    document.getElementById('global-publish-live-button').addEventListener('click', onPublishLive);
     updateLabel();
     window.setInterval(updateLabel, 30000);
   }
