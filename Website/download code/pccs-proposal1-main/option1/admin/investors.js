@@ -24,7 +24,7 @@
     if (error) { status('Shared investor table is not ready. Run the migration SQL first.'); return; }
     state.announcementsUrl = String(settingsResult.data?.value || DEFAULT_ANNOUNCEMENTS_URL).trim() || DEFAULT_ANNOUNCEMENTS_URL;
     $('#investor-announcements-url').value = state.announcementsUrl;
-    state.rows = (data || []).map((row, idx) => { row.title_en = row.title_en || row.title_zh || ''; row.title_zh = row.title_zh || row.title_en || ''; row.year = row.year || yearFrom(row.title_en) || new Date().getFullYear(); row.sort_order = (typeof row.sort_order === 'number') ? row.sort_order : idx; return row; });
+    state.rows = (data || []).map((row, idx) => { row.title_en = row.title_en || row.title_zh || ''; row.title_zh = row.title_zh || row.title_en || ''; row.year = row.year || yearFrom(row.title_en); row.sort_order = (typeof row.sort_order === 'number') ? row.sort_order : idx; return row; });
     if (!state.rows.length) await loadStatic();
     render();
     status(data && data.length ? 'Shared investor documents loaded.' : 'Existing documents loaded. Save to Supabase to create the shared records.');
@@ -33,9 +33,8 @@
     const rows = sortRows(state.rows.filter((item) => item.category === state.category));
     const index = rows.indexOf(row); const target = index + (direction === 'up' ? -1 : 1);
     if (target < 0 || target >= rows.length) return;
-    const oldOrder = rows[index].sort_order;
-    rows[index].sort_order = rows[target].sort_order;
-    rows[target].sort_order = oldOrder;
+    const temp = rows[index]; rows[index] = rows[target]; rows[target] = temp;
+    rows.forEach((r, i) => { r.sort_order = i; });
     render(); status('Order updated. Save to Supabase to publish it.');
   }
   async function uploadPdf(file, row) {
