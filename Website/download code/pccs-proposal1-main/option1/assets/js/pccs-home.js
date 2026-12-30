@@ -257,7 +257,7 @@
             '<a href="' + page('careers.html') + '" data-t="foot.nav.careers">Careers</a>' +
             '<a href="' + contact + '" data-t="foot.nav.contact">Contact</a>' +
           '</div></div>' +
-          '<div class="foot-lower"><div><div class="foot-desc" data-t="foot.desc">The trusted hand behind the world’s top brands. For fifty years we’ve designed, decorated and delivered the marks worth wearing with pride.</div><div class="foot-social"><span>✉  info@pccsgroup.net</span><a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/" target="_blank" rel="noopener noreferrer">in  linkedin.com/company/pccs-group-berhad-my</a></div></div>' +
+          '<div class="foot-lower"><div><div class="foot-desc" data-t="foot.desc">The trusted hand behind the world’s top brands. For fifty years we’ve designed, decorated and delivered the marks worth wearing with pride.</div><div class="foot-social"><span data-contact-email="info">✉  info@pccsgroup.net</span><a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/" target="_blank" rel="noopener noreferrer">in  linkedin.com/company/pccs-group-berhad-my</a></div></div>' +
           '<div class="foot-lower-right"><div class="foot-col"><h4 data-t="nav.story">Story</h4><a href="' + story + '" data-t="foot.link.overview">Overview</a><a href="' + home + '#ourwork" data-t="foot.link.mark">Specialty Craft</a><a href="' + home + '#faq" data-t="foot.link.faq">FAQ</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.whatwedo">What We Do</h4><a href="' + page('engineering.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('engineering.html') + '#development" data-t="foot.link.development">Development</a><a href="' + page('engineering.html') + '#material-making" data-t="foot.link.material">Material &amp; Making</a><a href="' + page('engineering.html') + '#the-mark" data-t="foot.link.specialcraft">Specialty Craft</a><a href="' + page('engineering.html') + '#quality-delivery" data-t="foot.link.quality">Quality &amp; Delivery</a><a href="' + page('engineering.html') + '#finish-deliver" data-t="foot.link.delivery">Finish &amp; Deliver</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.ourgroup">Our Group</h4><a href="' + page('group.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('group.html') + '#one-system" data-t="foot.link.onesystem">One System</a><a href="' + page('group.html') + '#group-story" data-t="foot.link.groupstory">Our Story</a><a href="' + page('group.html') + '#footprint" data-t="foot.link.footprint">Global Footprint</a><a href="' + page('group.html') + '#leadership" data-t="foot.link.groupleadership">Leadership</a><a href="' + page('group.html') + '#values" data-t="foot.link.values">Values</a></div>' +
@@ -265,7 +265,7 @@
           '<div class="foot-col"><h4 data-t="nav.newsroom">Newsroom</h4><a href="' + page('newsroom.html') + '#articles" data-t="foot.link.allarticles">All Articles</a><a href="' + page('newsroom.html') + '#newsroom-filters" data-t="foot.link.browsecategory">Browse by Category</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.investors">Investors</h4><a href="' + page('investors.html') + '#equity-story" data-t="foot.link.equitystory">Equity Story</a><a href="' + page('investors.html') + '#leadership" data-t="foot.link.leadership">Leadership</a><a href="' + page('investors.html') + '#documents" data-t="foot.link.documents">Reports &amp; Documents</a><a href="' + page('investors.html') + '#governance" data-t="foot.link.governance">Governance</a><a href="' + page('investors.html') + '#ir-contact" data-t="foot.link.ircontact">Investor Contact</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.careers">Careers</h4><a href="' + page('careers.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('careers.html') + '#open-positions" data-t="foot.link.positions">Open Positions</a></div>' +
-          '<div class="foot-col"><h4 data-t="nav.contact">Contact</h4><a href="' + contact + '" data-t="foot.link.overview">Overview</a><a href="' + contact + '#contact-location-title" data-t="foot.link.hq">Kuala Lumpur HQ</a><a href="mailto:info@pccsgroup.net">info@pccsgroup.net</a><span class="foot-lang"><a class="lang-btn" data-lang="en" href="' + (sub ? englishFile : 'index.html') + '">EN</a> · <a class="lang-btn" data-lang="cn" href="' + (sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html') + '">中文</a></span></div></div></div>' +
+          '<div class="foot-col"><h4 data-t="nav.contact">Contact</h4><a href="' + contact + '" data-t="foot.link.overview">Overview</a><a href="' + contact + '#contact-location-title" data-t="foot.link.hq">Kuala Lumpur HQ</a><a data-contact-email="info" href="mailto:info@pccsgroup.net">info@pccsgroup.net</a><span class="foot-lang"><a class="lang-btn" data-lang="en" href="' + (sub ? englishFile : 'index.html') + '">EN</a> · <a class="lang-btn" data-lang="cn" href="' + (sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html') + '">中文</a></span></div></div></div>' +
           '<div class="foot-bottom"><span data-t="foot.copyright">© 2027 PCCS Group Berhad (Bursa: 6068). All rights reserved.</span></div>' +
         '</div>' +
       '</footer>';
@@ -1013,3 +1013,36 @@
     addEventListener('resize', updateCount, {passive:true});
     updateCount();
   })();
+
+(function hydrateContactEmail(){
+  function apply(email){
+    if(!email) return;
+    document.querySelectorAll("[data-contact-email=\"info\"]").forEach(function(el){
+      if(el.tagName === "A"){
+        el.href = "mailto:" + email;
+        // Preserve existing leading icons/whitespace by replacing only the trailing email text
+        el.textContent = email;
+      } else {
+        // span — keep the ✉ icon and replace just the address
+        el.textContent = "✉  " + email;
+      }
+    });
+  }
+  function basePath(){
+    // pccs-home.js is included from pages one or two levels deep. Derive relative path.
+    var scripts = document.getElementsByTagName("script");
+    for (var i = 0; i < scripts.length; i++){
+      var s = scripts[i].src || "";
+      var m = s.match(/^(.*\/)assets\/js\/pccs-home\.js/);
+      if(m) return m[1];
+    }
+    return "";
+  }
+  var isZh = (document.documentElement.lang || "").toLowerCase().startsWith("zh");
+  var url = basePath() + "content/contact-content.json";
+  fetch(url).then(function(r){ return r.ok ? r.json() : null; }).then(function(data){
+    if(!data) return;
+    var lang = isZh ? (data.zh || data.en) : (data.en || data.zh);
+    if(lang && lang.info_email) apply(lang.info_email);
+  }).catch(function(){});
+})();
