@@ -95,7 +95,7 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 .sub-sec:has(.sub-mvv),.sub-sec:has(.sub-contact){display:none;}
 </style>
 </head>
-<body class="sub-page">
+<body class="sub-page" data-subsidiary="Beauty Silk Screen Ltd.">
 <nav id="siteNav"><div class="nav-in">
   <a class="nav-logo" href="../../index.html"><img src="../../images/PCCS_logo.svg" alt="PCCS Group"></a>
   <div class="nav-links">
@@ -138,10 +138,10 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     <div class="sub-hero-inner">
       <div class="sub-hero-copy">
         <div class="sub-eyebrow">Embellishment</div>
-        <h1>Beauty Silk Screen Ltd.</h1>
-        <p class="sub-hero-addr">No. 3, Confederation of Russia, Sangkat Tuk Thla, Khan Russey Keo, Phnom Penh, Cambodia</p>
+        <h1 id="sub-hero-title">Beauty Silk Screen Ltd.</h1>
+        <p class="sub-hero-addr" id="sub-hero-addr">No. 3, Confederation of Russia, Sangkat Tuk Thla, Khan Russey Keo, Phnom Penh, Cambodia</p>
       </div>
-      <figure class="sub-hero-media"><img src="../../images/subsidiaries/beauty-silk-screen/hero.jpg" alt="Beauty Silk Screen Ltd." loading="eager"></figure>
+      <figure class="sub-hero-media"><img id="sub-hero-img" src="../../images/subsidiaries/beauty-silk-screen/hero.jpg" alt="Beauty Silk Screen Ltd." loading="eager"></figure>
     </div>
   </section>
 
@@ -252,5 +252,33 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
 </script>
 <script src="../../assets/js/subsidiary-media.js?v=3"></script>
 <script src="../../assets/js/icp-footer.js?v=20261219-2"></script>
+<script>
+(function(){
+  const match = document.body.getAttribute("data-subsidiary");
+  if(!match) return;
+  const isZh = (document.documentElement.lang || "").toLowerCase().startsWith("zh");
+  fetch("../../content/global-footprint.json").then(r=>r.ok?r.json():null).then(data=>{
+    if(!data) return;
+    const companies = (data.companies || []).concat(
+      (data.countries||[]).flatMap(c => c.companies || [])
+    );
+    const row = companies.find(c => (c.company_name||"").trim() === match.trim());
+    if(!row) return;
+    if(row.hero_image_url){
+      const img = document.getElementById("sub-hero-img");
+      if(img) img.src = row.hero_image_url;
+    }
+    if(row.company_name){
+      const n = document.getElementById("sub-hero-title");
+      if(n) n.textContent = row.company_name;
+    }
+    const addr = isZh ? (row.address_zh || row.address_en) : (row.address_en || row.address_zh);
+    if(addr){
+      const a = document.getElementById("sub-hero-addr");
+      if(a) a.textContent = addr;
+    }
+  }).catch(()=>{});
+})();
+</script>
 </body>
 </html>
