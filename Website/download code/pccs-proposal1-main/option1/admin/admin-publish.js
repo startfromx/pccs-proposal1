@@ -71,6 +71,11 @@
   }
 
   async function getToken() {
+    // Ensure the Supabase GoTrue session is fully initialised before the
+    // RLS-protected query. Without this, a click immediately after page load
+    // can run before the async token-refresh settles, causing the row to be
+    // filtered by RLS and returning null ("No publish token set").
+    await client.auth.getSession();
     const { data, error } = await client
       .from('pccs_settings')
       .select('value')
