@@ -249,7 +249,11 @@ body.sub-page{background:#fff;color:var(--ink);margin:0;}
     if(!row) return;
     if(row.hero_image_url){
       const img = document.getElementById("sub-hero-img");
-      if(img) img.src = row.hero_image_url;
+      if(img){
+        let src = row.hero_image_url;
+        if(src.startsWith("../") && !src.startsWith("../../")) src = "../" + src;
+        img.src = src;
+      }
     }
     if(row.company_name){
       const n = document.getElementById("sub-hero-title");
