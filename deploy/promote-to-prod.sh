@@ -30,6 +30,29 @@
 
 set -euo pipefail
 
+usage() {
+    cat <<'EOF'
+Usage: promote-to-prod.sh [--dry-run | --go | --help]
+  --dry-run   Show what would happen without changing anything (rsync -n)
+  --go        Skip confirmation prompt (used by GH Actions)
+  (no flag)   Interactive mode — prompts "yes" to continue
+EOF
+}
+
+DRY_RUN=false
+AUTO_CONFIRM=false
+if [ "$#" -gt 1 ]; then
+    usage >&2
+    exit 2
+fi
+case "${1:-}" in
+    '') ;;
+    --dry-run) DRY_RUN=true ;;
+    --go) AUTO_CONFIRM=true ;;
+    --help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+
 STAGING_DIR="/www/wwwroot/staging.pccsgroup.cn"
 LOCAL_PROD="/www/wwwroot/pccsgroup.net"
 REMOTE_HOST="121.40.51.225"
@@ -73,36 +96,55 @@ echo
 
 # --- Confirm ---
 
-read -r -p "Proceed with promotion to BOTH pccsgroup.net and pccsgroup.cn? Type 'yes' to continue: " CONFIRM
-if [ "$CONFIRM" != "yes" ]; then
-    echo "Aborted. Nothing changed."
-    exit 0
+if [ "$DRY_RUN" = true ]; then
+    echo "[DRY-RUN] Skipping confirmation prompt."
+elif [ "$AUTO_CONFIRM" = false ]; then
+    read -r -p "Proceed with promotion to BOTH pccsgroup.net and pccsgroup.cn? Type 'yes' to continue: " CONFIRM
+    if [ "$CONFIRM" != "yes" ]; then
+        echo "Aborted. Nothing changed."
+        exit 0
+    fi
 fi
 
 # --- Local backup (HK) ---
 
+BACKUP_HK="/www/wwwroot/pccsgroup.net.bak-$TODAY"
 if [ -d "$LOCAL_PROD" ]; then
-    BACKUP_HK="/www/wwwroot/pccsgroup.net.bak-$TODAY"
-    echo "Creating local backup: $BACKUP_HK"
-    if [ -d "$BACKUP_HK" ]; then
-        # Append time if a backup from today already exists
-        BACKUP_HK="/www/wwwroot/pccsgroup.net.bak-$TODAY-$(date +%H%M)"
+    if [ "$DRY_RUN" = true ]; then
+        echo "[DRY-RUN] Skipping local backup: cp -a $LOCAL_PROD $BACKUP_HK"
+    else
+        echo "Creating local backup: $BACKUP_HK"
+        if [ -d "$BACKUP_HK" ]; then
+            # Append time if a backup from today already exists
+            BACKUP_HK="/www/wwwroot/pccsgroup.net.bak-$TODAY-$(date +%H%M)"
+        fi
+        cp -a "$LOCAL_PROD" "$BACKUP_HK"
+        echo "Backup created at $BACKUP_HK"
+        echo
     fi
-    cp -a "$LOCAL_PROD" "$BACKUP_HK"
-    echo "Backup created at $BACKUP_HK"
-    echo
 fi
 
 # --- Sync HK: staging -> pccsgroup.net ---
 
 echo "[1/2] Syncing HK staging -> HK pccsgroup.net ..."
-rsync -a --delete \
-    --exclude='.well-known/' \
-    --exclude='.user.ini' \
-    --exclude='.htaccess' \
-    --exclude='admin/' \
-    --exclude='scripts/' \
-    "$STAGING_DIR/" "$LOCAL_PROD/"
+if [ "$DRY_RUN" = true ]; then
+    echo "[DRY-RUN] rsync -a -n --delete --exclude='.well-known/' --exclude='.user.ini' --exclude='.htaccess' --exclude='admin/' --exclude='scripts/' $STAGING_DIR/ $LOCAL_PROD/"
+    rsync -a -n --delete \
+        --exclude='.well-known/' \
+        --exclude='.user.ini' \
+        --exclude='.htaccess' \
+        --exclude='admin/' \
+        --exclude='scripts/' \
+        "$STAGING_DIR/" "$LOCAL_PROD/"
+else
+    rsync -a --delete \
+        --exclude='.well-known/' \
+        --exclude='.user.ini' \
+        --exclude='.htaccess' \
+        --exclude='admin/' \
+        --exclude='scripts/' \
+        "$STAGING_DIR/" "$LOCAL_PROD/"
+fi
 echo "Done."
 echo
 
@@ -110,27 +152,43 @@ echo
 
 echo "Creating remote backup on Hangzhou..."
 BACKUP_HZ="/www/wwwroot/pccsgroup.cn.bak-$TODAY"
-ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no root@"$REMOTE_HOST" "
-  if [ -d $REMOTE_PROD ]; then
-    DEST=$BACKUP_HZ
-    if [ -d \$DEST ]; then DEST=${BACKUP_HZ}-\$(date +%H%M); fi
-    cp -a $REMOTE_PROD \$DEST
-    echo \"Remote backup: \$DEST\"
-  fi
-"
+if [ "$DRY_RUN" = true ]; then
+    echo "[DRY-RUN] Skipping remote backup on Hangzhou: ssh ... cp -a $REMOTE_PROD $BACKUP_HZ"
+else
+    ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no root@"$REMOTE_HOST" "
+      if [ -d $REMOTE_PROD ]; then
+        DEST=$BACKUP_HZ
+        if [ -d \$DEST ]; then DEST=${BACKUP_HZ}-\$(date +%H%M); fi
+        cp -a $REMOTE_PROD \$DEST
+        echo \"Remote backup: \$DEST\"
+      fi
+    "
+fi
 echo
 
 # --- Sync HZ: staging -> pccsgroup.cn ---
 
 echo "[2/2] Syncing HK staging -> Hangzhou pccsgroup.cn ..."
-rsync -az --delete \
-    --exclude='.well-known/' \
-    --exclude='.user.ini' \
-    --exclude='.htaccess' \
-    --exclude='admin/' \
-    --exclude='scripts/' \
-    -e "ssh -i $SSH_KEY -o StrictHostKeyChecking=no" \
-    "$STAGING_DIR/" "root@$REMOTE_HOST:$REMOTE_PROD/"
+if [ "$DRY_RUN" = true ]; then
+    echo "[DRY-RUN] rsync -az -n --delete --exclude='.well-known/' --exclude='.user.ini' --exclude='.htaccess' --exclude='admin/' --exclude='scripts/' -e 'ssh -i $SSH_KEY -o StrictHostKeyChecking=no' $STAGING_DIR/ root@$REMOTE_HOST:$REMOTE_PROD/"
+    rsync -az -n --delete \
+        --exclude='.well-known/' \
+        --exclude='.user.ini' \
+        --exclude='.htaccess' \
+        --exclude='admin/' \
+        --exclude='scripts/' \
+        -e "ssh -i $SSH_KEY -o StrictHostKeyChecking=no" \
+        "$STAGING_DIR/" "root@$REMOTE_HOST:$REMOTE_PROD/"
+else
+    rsync -az --delete \
+        --exclude='.well-known/' \
+        --exclude='.user.ini' \
+        --exclude='.htaccess' \
+        --exclude='admin/' \
+        --exclude='scripts/' \
+        -e "ssh -i $SSH_KEY -o StrictHostKeyChecking=no" \
+        "$STAGING_DIR/" "root@$REMOTE_HOST:$REMOTE_PROD/"
+fi
 echo "Done."
 echo
 
