@@ -221,6 +221,7 @@
     return file.replace(/\.pdf$/i, '');
   }
   function yearOf(file) { var match = file.match(/(19|20)\d{2}/); return match ? match[0] : ''; }
+  function formatYearHeading(label) { return /^\d{4}$/.test(String(label || '').trim()) ? 'FY' + String(label).trim() : label; }
   function groupFiles(type) {
     var files = documents[type].slice();
     if (type === 'governance') return [{ label: isZh ? '政策与企业管治文件' : 'Policies and governance documents', files: files.sort(function (a, b) { return a.localeCompare(b); }) }];
@@ -240,9 +241,9 @@
       if (yearGrouped) {
         var openAttr = index < 3 ? ' open' : '';
         var count = group.files.length;
-        return '<details class="investor-doc-group"' + openAttr + '><summary class="investor-year-heading">' + escapeHtml(group.label) + '<b>' + count + '</b></summary><div class="investor-doc-list">' + rows + '</div></details>';
+        return '<details class="investor-doc-group"' + openAttr + '><summary class="investor-year-heading">' + escapeHtml(formatYearHeading(group.label)) + '<b>' + count + '</b></summary><div class="investor-doc-list">' + rows + '</div></details>';
       }
-      return '<section class="investor-doc-group investor-doc-group-open"><h3 class="investor-year-heading">' + escapeHtml(group.label) + '</h3><div class="investor-doc-list">' + rows + '</div></section>';
+      return '<section class="investor-doc-group investor-doc-group-open"><h3 class="investor-year-heading">' + escapeHtml(formatYearHeading(group.label)) + '</h3><div class="investor-doc-list">' + rows + '</div></section>';
     }).join('');
     documentPanel.innerHTML = header + body;
     root.querySelectorAll('[data-investor-category]').forEach(function (button) { button.classList.toggle('active', button.getAttribute('data-investor-category') === type); });
