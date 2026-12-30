@@ -24,7 +24,7 @@
     if (error) { status('Shared investor table is not ready. Run the migration SQL first.'); return; }
     state.announcementsUrl = String(settingsResult.data?.value || DEFAULT_ANNOUNCEMENTS_URL).trim() || DEFAULT_ANNOUNCEMENTS_URL;
     $('#investor-announcements-url').value = state.announcementsUrl;
-    state.rows = (data || []).map((row) => { row.title_en = row.title_en || row.title_zh || ''; row.title_zh = row.title_zh || row.title_en || ''; row.year = row.year || yearFrom(row.title_en); return row; });
+    state.rows = (data || []).map((row, idx) => { row.title_en = row.title_en || row.title_zh || ''; row.title_zh = row.title_zh || row.title_en || ''; row.year = row.year || yearFrom(row.title_en) || new Date().getFullYear(); row.sort_order = (typeof row.sort_order === 'number') ? row.sort_order : idx; return row; });
     if (!state.rows.length) await loadStatic();
     render();
     status(data && data.length ? 'Shared investor documents loaded.' : 'Existing documents loaded. Save to Supabase to create the shared records.');
