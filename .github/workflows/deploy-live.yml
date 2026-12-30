@@ -1,0 +1,32 @@
+name: deploy-live
+
+on:
+  repository_dispatch:
+    types:
+      - publish-live
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    name: promote
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up SSH for Aliyun deploy
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          echo "${{ secrets.ALIYUN_DEPLOY_KEY }}" > ~/.ssh/pccs_aliyun_deploy
+          chmod 600 ~/.ssh/pccs_aliyun_deploy
+          ssh-keyscan -H 47.238.4.142 >> ~/.ssh/known_hosts
+
+      - name: Promote staging to live on HK box
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/pccs_aliyun_deploy -o StrictHostKeyChecking=yes root@47.238.4.142 \
+            '/www/wwwroot/pccs-proposal/deploy/promote-to-prod.sh --go'
