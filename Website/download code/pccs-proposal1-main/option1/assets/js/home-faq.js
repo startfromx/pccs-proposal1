@@ -38,13 +38,22 @@
     grid.replaceChildren(fragment);
   }
 
-  fetch(source)
-    .then((response) => {
-      if (!response.ok) throw new Error('FAQ data request failed');
-      return response.json();
-    })
-    .then((data) => render(data[lang] || data.en))
-    .catch(() => {
-      // Keep the server-rendered FAQ in HTML as a graceful fallback if the JSON is missing.
-    });
+  const faqUrl = source;
+  const contactUrl = 'content/contact-content.json';
+
+  Promise.all([
+    fetch(faqUrl).then((r) => (r.ok ? r.json() : null)),
+    fetch(contactUrl).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]).then(([faqData, contact]) => {
+    if (!faqData) return;
+    const items = faqData[lang] || faqData.en || [];
+    const contactEmail =
+      contact && ((contact[lang] && contact[lang].info_email) || (contact.en && contact.en.info_email));
+    if (contactEmail) {
+      items.forEach((item) => { if (item.email) item.email = contactEmail; });
+    }
+    render(items);
+  }).catch(() => {
+    // Keep the server-rendered FAQ in HTML as a graceful fallback if the JSON is missing.
+  });
 })();
