@@ -224,16 +224,13 @@
   function groupFiles(type) {
     var files = documents[type].slice();
     if (type === 'governance') return [{ label: isZh ? '政策与企业管治文件' : 'Policies and governance documents', files: files.sort(function (a, b) { return a.localeCompare(b); }) }];
-    if (type === 'agm') {
-      return [{ label: isZh ? '股东大会（AGM/EGM）文件' : 'AGM/EGM documents', files: files }];
-    }
     var groups = {};
     files.forEach(function (file) { var key = yearOf(file); (groups[key] || (groups[key] = [])).push(file); });
     return Object.keys(groups).sort(function (a, b) { return b.localeCompare(a, undefined, { numeric: true }); }).map(function (key) { return { label: key, files: groups[key].sort(function (a, b) { return a.localeCompare(b); }) }; });
   }
   function renderCategory(type, historyMode) {
     var groups = groupFiles(type);
-    var yearGrouped = (type === 'annual' || type === 'quarterly');
+    var yearGrouped = (type === 'annual' || type === 'quarterly' || type === 'agm');
     var folder = type.replace('governance', 'corporate-governance').replace('agm', 'agm-summary').replace('annual', 'annual-reports').replace('quarterly', 'quarterly-reports');
     var header = '<div class="investor-doc-head"><div><div class="page-card-kicker">' + (isZh ? '文件库' : 'Document library') + '</div><h2>' + labels[type] + '</h2><p>' + descriptions[type] + '</p></div></div>';
     var body = groups.map(function (group, index) {
