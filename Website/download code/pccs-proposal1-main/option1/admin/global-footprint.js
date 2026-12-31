@@ -437,13 +437,22 @@
       const key = companyKey(company, index);
       const isExpanded = expanded.has(key);
       const row = document.createElement('div');
-      row.className = 'leader-row leader-row-combined gf-card' + (isExpanded ? ' is-expanded' : ' is-collapsed');
+      row.className = 'leader-row leader-row-combined gf-card' + (isExpanded ? ' is-expanded' : ' is-collapsed') + (activeSlug ? ' is-country-hidden' : '');
       row.dataset.companyKey = key;
 
+      const summaryLogo = company.logo_image_url
+        ? '<img class="gf-card-logo" src="' + escapeAttr(company.logo_image_url) + '" alt="' + escapeAttr(company.logo_alt || company.company_name || '') + '">'
+        : '<span class="gf-card-logo gf-card-logo--empty" aria-hidden="true">△</span>';
       const summaryName = escapeHtml(company.company_name || '(unnamed company)');
+      const summaryCountry = escapeHtml(company.country_slug || '—');
+      const countryBadgeHtml = activeSlug
+        ? ''
+        : '<span class="gf-card-country" title="Country">' + summaryCountry + '</span>';
 
       row.innerHTML =
         '<header class="gf-card-header" data-gf-toggle>' +
+          countryBadgeHtml +
+          summaryLogo +
           '<span class="gf-card-name">' + summaryName + '</span>' +
           '<button type="button" class="gf-card-toggle" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" aria-label="' + (isExpanded ? 'Collapse company' : 'Expand company') + '"><span class="gf-card-chevron" aria-hidden="true">▾</span></button>' +
         '</header>' +
@@ -528,9 +537,11 @@
       bind('[data-field=sort_order]', 'sort_order', (v) => Number(v) || 0);
       bind('[data-field=company_name]', 'company_name');
 
-      // Keep the collapsed-card header name in sync as the user types.
+      // Keep the collapsed-card header in sync as the user types.
+      const headerCountry = row.querySelector('.gf-card-country');
       const headerName = row.querySelector('.gf-card-name');
       row.querySelector('[data-field=country_slug]').addEventListener('change', () => {
+        if (headerCountry) headerCountry.textContent = company.country_slug || '—';
         // If filtered to a country, changing the country_slug may move the row
         // out of the current view; re-render keeps the list and sidebar counts in sync.
         if (state.activeCountrySlug) render();
