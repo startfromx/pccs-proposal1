@@ -216,7 +216,7 @@
               '<label>Sort order<input data-field="sort_order" type="number"></label>' +
               '<label>Company name<input data-field="company_name"></label>' +
               '<label>Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>' +
-              '<label class="gf-logo-alt-field"><span class="gf-field-label">Logo alt text <button type="button" class="gf-help-button" aria-expanded="false" aria-controls="logo-alt-help-' + index + '" title="What is logo alt text?">?</button></span><input data-field="logo_alt"><span class="gf-field-help" id="logo-alt-help-' + index + '" hidden>Briefly describe the logo for people using screen readers.</span></label>' +
+              '<label class="gf-logo-alt-field"><span class="gf-field-label">Logo alt text <button type="button" class="gf-help-button" aria-expanded="false" aria-controls="logo-alt-help-' + index + '" title="What is logo alt text?">?</button></span><input data-field="logo_alt" aria-describedby="logo-alt-help-' + index + '"><span class="gf-field-help" id="logo-alt-help-' + index + '" role="tooltip" hidden>Logo alt text is a short description of the logo for screen readers and accessibility. Example: WHD company logo.</span></label>' +
               '<label>Website URL<input data-field="website_url"></label>' +
             '</div>' +
             '<div class="leader-bilingual-fields">' +
@@ -318,13 +318,42 @@
       row.querySelector('[data-field=logo_image_url]').addEventListener('change', updateLogoLink);
       updateLogoLink();
 
+      const logoAltField = row.querySelector('.gf-logo-alt-field');
+      const logoAltButton = row.querySelector('.gf-help-button');
       const logoAltHelp = row.querySelector('.gf-field-help');
-      row.querySelector('.gf-help-button').addEventListener('click', (event) => {
+      let suppressLogoAltFocusOpen = false;
+      const setLogoAltHelp = (open) => {
+        logoAltButton.setAttribute('aria-expanded', String(open));
+        logoAltHelp.hidden = !open;
+      };
+      logoAltButton.addEventListener('click', (event) => {
         event.preventDefault();
-        const button = event.currentTarget;
-        const expanded = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!expanded));
-        logoAltHelp.hidden = expanded;
+        event.stopPropagation();
+        setLogoAltHelp(logoAltButton.getAttribute('aria-expanded') !== 'true');
+      });
+      logoAltButton.addEventListener('mouseenter', () => setLogoAltHelp(true));
+      logoAltButton.addEventListener('focus', () => {
+        if (suppressLogoAltFocusOpen) {
+          suppressLogoAltFocusOpen = false;
+          return;
+        }
+        setLogoAltHelp(true);
+      });
+      logoAltButton.addEventListener('blur', (event) => {
+        if (!logoAltField.contains(event.relatedTarget)) setLogoAltHelp(false);
+      });
+      logoAltField.addEventListener('mouseleave', () => {
+        if (!logoAltField.contains(document.activeElement)) setLogoAltHelp(false);
+      });
+      logoAltField.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          setLogoAltHelp(false);
+          suppressLogoAltFocusOpen = true;
+          logoAltButton.focus();
+        }
+      });
+      document.addEventListener('click', (event) => {
+        if (!logoAltField.contains(event.target)) setLogoAltHelp(false);
       });
 
       // Key contacts repeater
