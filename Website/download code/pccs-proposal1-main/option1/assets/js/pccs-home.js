@@ -257,7 +257,7 @@
             '<a href="' + page('careers.html') + '" data-t="foot.nav.careers">Careers</a>' +
             '<a href="' + contact + '" data-t="foot.nav.contact">Contact</a>' +
           '</div></div>' +
-          '<div class="foot-lower"><div><div class="foot-desc" data-t="foot.desc">The trusted hand behind the world’s top brands. For fifty years we’ve designed, decorated and delivered the marks worth wearing with pride.</div><div class="foot-social"><span data-contact-email="info">✉  info@pccsgroup.net</span><a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/" target="_blank" rel="noopener noreferrer">in  linkedin.com/company/pccs-group-berhad-my</a></div></div>' +
+          '<div class="foot-lower"><div><div class="foot-desc" data-t="foot.desc">For more than 50 years, we’ve helped the world’s top brands turn ideas into products people wear with pride.</div><div class="foot-social"><span data-contact-email="info">✉  info@pccsgroup.net</span><a href="https://www.linkedin.com/company/pccs-group-berhad-my/home/" target="_blank" rel="noopener noreferrer">in  linkedin.com/company/pccs-group-berhad-my</a></div></div>' +
           '<div class="foot-lower-right"><div class="foot-col"><h4 data-t="nav.story">Story</h4><a href="' + story + '" data-t="foot.link.overview">Overview</a><a href="' + home + '#ourwork" data-t="foot.link.mark">Specialty Craft</a><a href="' + home + '#faq" data-t="foot.link.faq">FAQ</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.whatwedo">What We Do</h4><a href="' + page('engineering.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('engineering.html') + '#development" data-t="foot.link.development">Development</a><a href="' + page('engineering.html') + '#material-making" data-t="foot.link.material">Material &amp; Making</a><a href="' + page('engineering.html') + '#the-mark" data-t="foot.link.specialcraft">Specialty Craft</a><a href="' + page('engineering.html') + '#quality-delivery" data-t="foot.link.quality">Quality &amp; Delivery</a><a href="' + page('engineering.html') + '#finish-deliver" data-t="foot.link.delivery">Finish &amp; Deliver</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.ourgroup">Our Group</h4><a href="' + page('group.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('group.html') + '#one-system" data-t="foot.link.onesystem">One System</a><a href="' + page('group.html') + '#group-story" data-t="foot.link.groupstory">Our Story</a><a href="' + page('group.html') + '#footprint" data-t="foot.link.footprint">Global Footprint</a><a href="' + page('group.html') + '#leadership" data-t="foot.link.groupleadership">Leadership</a><a href="' + page('group.html') + '#values" data-t="foot.link.values">Values</a></div>' +
@@ -430,7 +430,7 @@
       'foot.nav.investors': 'Investors <span class="ar">↗</span>',
       'foot.nav.careers': 'Careers',
       'foot.nav.contact': 'Contact',
-      'foot.desc': 'The trusted hand behind the world’s top brands. For fifty years we’ve designed, decorated and delivered the marks worth wearing with pride.',
+      'foot.desc': 'For more than 50 years, we’ve helped the world’s top brands turn ideas into products people wear with pride.',
       'foot.h4.company': 'Company',
       'foot.h4.stakeholders': 'Stakeholders',
       'foot.h4.contact': 'Contact',
@@ -592,7 +592,7 @@
     'foot.nav.investors': '投资者关系 <span class="ar">↗</span>',
     'foot.nav.careers': '加入我们',
     'foot.nav.contact': '联系我们',
-    'foot.desc': '全球顶级品牌信赖的幕后之手。五十多年来，我们设计、装饰、交付那些值得被骄傲穿上的标志。',
+    'foot.desc': '五十多年来，我们助力全球顶尖品牌将创意化为人们自豪穿戴的产品。',
     'foot.h4.company': '公司',
     'foot.h4.stakeholders': '利益相关方',
     'foot.h4.contact': '联系方式',
