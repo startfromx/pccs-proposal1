@@ -6,7 +6,8 @@
     section: new URLSearchParams(location.search).get('section') || 'header',
     header: blankHeader(),
     countries: [],
-    companies: []
+    companies: [],
+    activeCountrySlug: null
   };
   const $ = (selector) => document.querySelector(selector);
   const authScreen = $('#auth-screen');
@@ -106,9 +107,72 @@
   }
 
   function render() {
+    // If the active country filter no longer has any companies attached,
+    // fall back to "All countries" so the view stays in a valid state.
+    if (state.activeCountrySlug && !state.companies.some((c) => c.country_slug === state.activeCountrySlug)) {
+      state.activeCountrySlug = null;
+    }
     renderHeader();
     renderCountries();
+    renderCountryFilter();
     renderCompanies();
+  }
+
+  function countryDisplayName(country) {
+    const lang = state.language;
+    return country[`location_${lang}`] || country[`location_${lang === 'zh' ? 'en' : 'zh'}`] || country.slug || '';
+  }
+
+  function renderCountryFilter() {
+    const list = document.querySelector('#country-filter-list');
+    if (!list) return;
+    list.replaceChildren();
+
+    const countsBySlug = new Map();
+    state.companies.forEach((company) => {
+      if (!company.country_slug) return;
+      countsBySlug.set(company.country_slug, (countsBySlug.get(company.country_slug) || 0) + 1);
+    });
+
+    const countriesWithCompanies = state.countries
+      .filter((c) => c.slug && countsBySlug.has(c.slug))
+      .map((c) => ({ slug: c.slug, name: countryDisplayName(c), count: countsBySlug.get(c.slug) || 0 }));
+
+    // Include any company country_slug values that do not match an existing country row.
+    const knownSlugs = new Set(countriesWithCompanies.map((c) => c.slug));
+    countsBySlug.forEach((count, slug) => {
+      if (!knownSlugs.has(slug)) {
+        countriesWithCompanies.push({ slug, name: slug, count });
+      }
+    });
+
+    countriesWithCompanies.sort((a, b) => a.name.localeCompare(b.name, state.language === 'zh' ? 'zh' : 'en', { sensitivity: 'base' }));
+
+    const totalCount = state.companies.length;
+    const allLabel = state.language === 'zh' ? '所有国家' : 'All countries';
+    const activeSlug = state.activeCountrySlug;
+
+    const makeItem = (slug, label, count, isActive) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gf-country-sidebar-item' + (isActive ? ' is-active' : '');
+      btn.dataset.countrySlug = slug == null ? '' : slug;
+      btn.innerHTML =
+        '<span class="gf-country-sidebar-name"></span>' +
+        '<span class="gf-country-sidebar-count"></span>';
+      btn.querySelector('.gf-country-sidebar-name').textContent = label;
+      btn.querySelector('.gf-country-sidebar-count').textContent = String(count);
+      btn.addEventListener('click', () => {
+        state.activeCountrySlug = slug;
+        render();
+      });
+      return btn;
+    };
+
+    list.appendChild(makeItem(null, allLabel, totalCount, activeSlug == null));
+    countriesWithCompanies.forEach((c) => {
+      list.appendChild(makeItem(c.slug, c.name || c.slug, c.count, activeSlug === c.slug));
+    });
   }
 
   function renderHeader() {
@@ -187,11 +251,25 @@
     list.replaceChildren();
     const lang = state.language;
     const countryOptions = state.countries.map((c) => `<option value="${escapeAttr(c.slug)}">${escapeHtml(c.slug || '(unset)')}</option>`).join('');
+    const activeSlug = state.activeCountrySlug;
+    const headerEl = document.querySelector('#company-active-country-header');
+    if (headerEl) {
+      if (activeSlug) {
+        const country = state.countries.find((c) => c.slug === activeSlug);
+        const name = country ? countryDisplayName(country) : activeSlug;
+        headerEl.textContent = name;
+        headerEl.hidden = false;
+      } else {
+        headerEl.textContent = '';
+        headerEl.hidden = true;
+      }
+    }
     state.companies.forEach((company, index) => {
+      if (activeSlug && company.country_slug !== activeSlug) return;
       const key = companyKey(company, index);
       const isExpanded = expanded.has(key);
       const row = document.createElement('div');
-      row.className = 'leader-row leader-row-combined gf-card' + (isExpanded ? ' is-expanded' : ' is-collapsed');
+      row.className = 'leader-row leader-row-combined gf-card' + (isExpanded ? ' is-expanded' : ' is-collapsed') + (activeSlug ? ' is-country-hidden' : '');
       row.dataset.companyKey = key;
 
       const summaryLogo = company.logo_image_url
@@ -200,10 +278,13 @@
       const summaryName = escapeHtml(company.company_name || '(unnamed company)');
       const summaryCountry = escapeHtml(company.country_slug || '—');
       const summarySort = escapeHtml(String(company.sort_order == null ? '' : company.sort_order));
+      const countryBadgeHtml = activeSlug
+        ? ''
+        : '<span class="gf-card-country" title="Country">' + summaryCountry + '</span>';
 
       row.innerHTML =
         '<header class="gf-card-header" data-gf-toggle>' +
-          '<span class="gf-card-country" title="Country">' + summaryCountry + '</span>' +
+          countryBadgeHtml +
           '<span class="gf-card-sort" title="Sort order">#' + summarySort + '</span>' +
           summaryLogo +
           '<span class="gf-card-name">' + summaryName + '</span>' +
@@ -290,7 +371,13 @@
       const headerCountry = row.querySelector('.gf-card-country');
       const headerSort = row.querySelector('.gf-card-sort');
       const headerName = row.querySelector('.gf-card-name');
-      row.querySelector('[data-field=country_slug]').addEventListener('change', () => { headerCountry.textContent = company.country_slug || '—'; });
+      row.querySelector('[data-field=country_slug]').addEventListener('change', () => {
+        if (headerCountry) headerCountry.textContent = company.country_slug || '—';
+        // If filtered to a country, changing the country_slug may move the row
+        // out of the current view; re-render keeps the list and sidebar counts in sync.
+        if (state.activeCountrySlug) render();
+        else renderCountryFilter();
+      });
       row.querySelector('[data-field=sort_order]').addEventListener('input', () => { headerSort.textContent = '#' + (company.sort_order == null ? '' : company.sort_order); });
       row.querySelector('[data-field=company_name]').addEventListener('input', () => { headerName.textContent = company.company_name || '(unnamed company)'; });
       bind('[data-field=logo_variant]', 'logo_variant');
@@ -654,7 +741,12 @@
   document.querySelectorAll('[data-language]').forEach((tab) => tab.addEventListener('click', () => setLanguage(tab.dataset.language)));
   document.querySelectorAll('.group-tab').forEach((tab) => tab.addEventListener('click', () => setSection(tab.dataset.section)));
   $('#add-country').addEventListener('click', () => { state.countries.push(blankCountry()); render(); });
-  $('#add-company').addEventListener('click', () => { state.companies.push(blankCompany()); render(); });
+  $('#add-company').addEventListener('click', () => {
+    const company = blankCompany();
+    if (state.activeCountrySlug) company.country_slug = state.activeCountrySlug;
+    state.companies.push(company);
+    render();
+  });
   $('#save-button').addEventListener('click', () => {
     updateHeaderFromForm();
     save().catch((error) => showStatus('Save failed: ' + error.message));
