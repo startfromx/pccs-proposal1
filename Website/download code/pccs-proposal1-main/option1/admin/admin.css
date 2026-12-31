@@ -428,13 +428,9 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 
 /* Global Footprint — collapsible company card */
 .gf-card { display:block; padding:0; overflow:hidden; }
-.gf-card-header { display:grid; grid-template-columns:auto auto 44px minmax(0,1fr) auto; align-items:center; gap:14px; padding:14px 18px; cursor:pointer; background:#fff; border-bottom:1px solid transparent; transition:background .12s; }
+.gf-card-header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:14px; padding:12px 16px; cursor:pointer; background:#fff; border-bottom:1px solid transparent; transition:background .12s; }
 .gf-card-header:hover { background:#fafafa; }
 .gf-card.is-expanded .gf-card-header { border-bottom-color:var(--line); background:#fafafa; }
-.gf-card-country { display:inline-flex; align-items:center; padding:3px 9px; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-.gf-card-sort { color:#71717a; font-size:12px; font-variant-numeric:tabular-nums; }
-.gf-card-logo { width:36px; height:36px; object-fit:contain; border-radius:6px; border:1px solid var(--line); background:#fff; padding:3px; }
-.gf-card-logo--empty { display:grid; place-items:center; color:#a1a1aa; font-size:14px; }
 .gf-card-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#18181b; font-size:15px; font-weight:600; }
 .gf-card-toggle { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#52525b; cursor:pointer; padding:0; }
 .gf-card-toggle:hover { border-color:#18181b; color:#18181b; }
@@ -475,7 +471,6 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-country-sidebar-count { flex:0 0 auto; min-width:20px; padding:1px 7px; border-radius:999px; background:#f4f4f5; color:#52525b; font-size:11px; font-weight:700; text-align:center; line-height:1.3; }
 .gf-country-sidebar-item.is-active .gf-country-sidebar-count { background:rgba(255,255,255,.2); color:#fff; }
 .gf-active-country-header { margin:10px 0 4px; padding:0; color:#18181b; font-size:clamp(22px,2.4vw,30px); font-weight:600; letter-spacing:-.02em; text-transform:uppercase; }
-.gf-card.is-country-hidden .gf-card-header { grid-template-columns:auto 44px minmax(0,1fr) auto; }
 
 /* Form controls inside Companies editor inherit from uppercase/800 labels;
    force regular weight so body text reads naturally. */
@@ -572,9 +567,6 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-section-contacts .gf-contact-fields > label,
 .gf-section-contacts .gf-contact-row > label,
 .gf-section-docs .subsidiary-doc-row > label { display:grid; gap:4px; margin:0; color:#71717a; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-/* Identity row labels with no caption text — keep the grid gap minimal so
-   their inputs line up with the one labelled field (Website URL). */
-.gf-section-identity > .gf-id-field:not(.gf-id-field--labeled) { gap:0; }
 
 /* Section A — Identity: Country | Sort | (Variant) | Company name | Website URL.
    Short selects stay narrow; name and URL flex and wrap to a new row only
