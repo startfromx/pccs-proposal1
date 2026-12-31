@@ -265,7 +265,7 @@
           '<div class="foot-col"><h4 data-t="nav.newsroom">Newsroom</h4><a href="' + page('newsroom.html') + '#articles" data-t="foot.link.allarticles">All Articles</a><a href="' + page('newsroom.html') + '#newsroom-filters" data-t="foot.link.browsecategory">Browse by Category</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.investors">Investors</h4><a href="' + page('investors.html') + '#equity-story" data-t="foot.link.equitystory">Equity Story</a><a href="' + page('investors.html') + '#leadership" data-t="foot.link.leadership">Leadership</a><a href="' + page('investors.html') + '#documents" data-t="foot.link.documents">Reports &amp; Documents</a><a href="' + page('investors.html') + '#governance" data-t="foot.link.governance">Governance</a><a href="' + page('investors.html') + '#ir-contact" data-t="foot.link.ircontact">Investor Contact</a></div>' +
           '<div class="foot-col"><h4 data-t="nav.careers">Careers</h4><a href="' + page('careers.html') + '" data-t="foot.link.overview">Overview</a><a href="' + page('careers.html') + '#open-positions" data-t="foot.link.positions">Open Positions</a></div>' +
-          '<div class="foot-col"><h4 data-t="nav.contact">Contact</h4><a href="' + contact + '" data-t="foot.link.overview">Overview</a><a href="' + contact + '#contact-location-title" data-t="foot.link.hq">Kuala Lumpur HQ</a><a data-contact-email="info" href="mailto:info@pccsgroup.net">info@pccsgroup.net</a><span class="foot-lang"><a class="lang-btn" data-lang="en" href="' + (sub ? englishFile : 'index.html') + '">EN</a> · <a class="lang-btn" data-lang="cn" href="' + (sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html') + '">中文</a></span></div></div></div>' +
+          '<div class="foot-col"><h4 data-t="nav.contact">Contact</h4><a href="' + contact + '" data-t="foot.link.overview">Overview</a><a href="' + contact + '#contact-location-title" data-t="foot.link.hq">Batu Pahat HQ</a><a data-contact-email="info" href="mailto:info@pccsgroup.net">info@pccsgroup.net</a><span class="foot-lang"><a class="lang-btn" data-lang="en" href="' + (sub ? englishFile : 'index.html') + '">EN</a> · <a class="lang-btn" data-lang="cn" href="' + (sub ? englishFile.replace(/\.html$/, '-cn.html') : 'index-cn.html') + '">中文</a></span></div></div></div>' +
           '<div class="foot-bottom"><span data-t="foot.copyright">© 2027 PCCS Group Berhad (Bursa: 6068). All rights reserved.</span></div>' +
         '</div>' +
       '</footer>';
@@ -448,7 +448,7 @@
       'foot.link.careers': 'Careers',
       'foot.link.sustainability': 'Sustainability',
       'foot.link.newsroom': 'Newsroom',
-      'foot.link.hq': 'Kuala Lumpur HQ',
+      'foot.link.hq': 'Batu Pahat HQ',
       'foot.link.overview': 'Overview',
       'foot.link.development': 'Development',
       'foot.link.material': 'Material & Making',
@@ -492,7 +492,7 @@
     'hero.eyebrow': '成工业集团',
     'hero.line1': '智造<span class="g">未来<span class="hp">。</span></span>',
     'hero.line2': '',
-    'hero.subline': '世界穿着我们的作品。',
+    'hero.subline': '五十多年来，我们助力全球顶尖品牌将创意化为人们自豪穿戴的产品。',
     'news.tag': '我们做什么',
     'news.headline': '您的概念，我们的工程能力。',
     'hero.foot1': '成工业集团 · 创立于1973年 · 马来西亚交易所代码 6068',
@@ -610,7 +610,7 @@
     'foot.link.careers': '加入我们',
     'foot.link.sustainability': '可持续发展',
     'foot.link.newsroom': '新闻中心',
-    'foot.link.hq': '这里是工作的起点。',
+    'foot.link.hq': '总部：马来西亚柔佛州峇株巴辖',
     'foot.link.overview': '概览',
     'foot.link.development': '产品研发',
     'foot.link.material': '材料统筹',
