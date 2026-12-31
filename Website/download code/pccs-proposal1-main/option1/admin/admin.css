@@ -440,7 +440,7 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-card-toggle:hover { border-color:#18181b; color:#18181b; }
 .gf-card-chevron { display:inline-block; transition:transform .18s ease; font-size:14px; line-height:1; }
 .gf-card.is-expanded .gf-card-chevron { transform:rotate(180deg); }
-.gf-card-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,280px); gap:18px; padding:18px; }
+.gf-card-body { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; padding:16px; }
 .gf-card.is-collapsed .gf-card-body { display:none; }
 
 /* Detail icons — iconified rows */
@@ -460,7 +460,7 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 
 @media (max-width:980px) {
   .gf-card-body { grid-template-columns:1fr; }
-  .subsidiary-contacts-panel .gf-contact-fields { grid-template-columns:1fr; }
+  .gf-section-contacts .gf-contact-fields { grid-template-columns:1fr; }
   .gf-contact-row { grid-template-columns:1fr auto; }
   .gf-contact-row > .row-remove { grid-column:2; grid-row:1 / span 1; }
 }
@@ -554,5 +554,86 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 @media (max-width:980px) {
   .gf-country-grid { grid-template-columns:1fr; }
   .gf-country-col input, .gf-country-advanced-grid input { max-width:none; }
+}
+
+/* Companies card — expanded form redesigned into compact sections.
+   Sections flow vertically inside .gf-card-body; each section uses its
+   own grid internally. Short fields (country, sort, variant, unit label)
+   stay narrow; name and URL fields take remaining space. */
+.gf-card-body > * { min-width:0; }
+.gf-card-body input, .gf-card-body textarea, .gf-card-body select { width:100%; border:1px solid #d4d4d8; border-radius:6px; padding:7px 9px; background:#fff; color:#18181b; font:inherit; font-size:13px; font-weight:400; letter-spacing:normal; text-transform:none; }
+.gf-card-body input:focus, .gf-card-body textarea:focus, .gf-card-body select:focus { outline:none; border-color:#18181b; box-shadow:0 0 0 3px #18181b12; }
+.gf-card-body textarea { line-height:1.45; resize:vertical; }
+.gf-card-body input[type=file] { padding:4px; font-size:12px; }
+.gf-card-body > label,
+.gf-section-identity > label,
+.gf-section-logo > label,
+.gf-section-hero > label,
+.gf-bilingual-col > label,
+.gf-section-contacts .gf-contact-fields > label,
+.gf-section-contacts .gf-contact-row > label,
+.gf-section-docs .subsidiary-doc-row > label { display:grid; gap:4px; margin:0; color:#71717a; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+
+/* Section A — Identity: Country | Sort | Variant | Company name */
+.gf-section-identity { display:grid; grid-template-columns: minmax(130px,1fr) 90px minmax(130px,1fr) minmax(0,3fr); gap:10px 12px; align-items:end; }
+.gf-section-identity input[type=number] { max-width:90px; }
+
+/* Section B — Logo: thumb | upload | alt-text ; url row below the inputs */
+.gf-section-logo { display:grid; grid-template-columns: 72px minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto; column-gap:12px; row-gap:8px; align-items:start; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.gf-logo-thumb { grid-column:1; grid-row:1 / span 2; width:72px; height:72px; display:flex; align-items:center; justify-content:center; padding:4px; border:1px solid var(--line); border-radius:8px; background:#fff; overflow:hidden; color:#71717a; font-size:10px; text-align:center; }
+.gf-logo-thumb img { width:100%; height:100%; object-fit:contain; border:0; border-radius:4px; }
+.gf-logo-thumb span { display:inline-block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+.gf-section-logo .gf-field-file { grid-column:2; grid-row:1; }
+.gf-section-logo .gf-field-alt { grid-column:3; grid-row:1; }
+.gf-section-logo .gf-field-url { grid-column:2 / span 2; grid-row:2; }
+.gf-section-logo .gf-field-alt input { max-width:360px; }
+.gf-section-logo .gf-field-url textarea { font-size:11px; color:#71717a; }
+
+/* Section C — Bilingual pair (EN | 中文). */
+.gf-section-bilingual { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.gf-bilingual-col { display:grid; gap:8px; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fafafa; min-width:0; }
+.gf-bilingual-col h4 { margin:0 0 2px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#52525b; }
+
+/* Shared full-width row (Website URL) below the bilingual block. */
+.gf-section-shared.gf-field-website { display:grid; gap:4px; margin:0; color:#71717a; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+
+/* Section D — Visibility chips (detail icons + Published, all in one row). */
+.gf-section-visibility { display:flex; flex-wrap:wrap; gap:6px 8px; padding:2px 0; }
+.gf-visibility-chip { display:inline-flex; align-items:center; gap:7px; padding:5px 11px; margin:0; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font-size:12px; font-weight:500; letter-spacing:normal; text-transform:none; cursor:pointer; transition:background .12s, border-color .12s, color .12s; }
+.gf-visibility-chip:hover { background:#f4f4f5; }
+.gf-visibility-chip input[type=checkbox] { width:14px; height:14px; margin:0; padding:0; accent-color:hsl(160,40%,30%); }
+.gf-visibility-chip .gf-visibility-icon { display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; color:currentColor; }
+.gf-visibility-chip .gf-visibility-icon svg { width:14px; height:14px; }
+.gf-visibility-chip:has(input:checked) { background:hsl(160,35%,94%); border-color:hsl(160,30%,72%); color:hsl(160,40%,22%); }
+
+/* Section E — Hero image (compact horizontal). */
+.gf-section-hero { display:grid; grid-template-columns: 96px minmax(0,1fr); grid-template-rows:auto auto; column-gap:12px; row-gap:8px; align-items:start; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.gf-hero-thumb { grid-column:1; grid-row:1 / span 2; width:96px; height:64px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:8px; background:#fff; overflow:hidden; color:#71717a; font-size:10px; text-align:center; }
+.gf-hero-thumb img { width:100%; height:100%; object-fit:cover; border:0; border-radius:6px; }
+.gf-hero-thumb span { display:inline-block; padding:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+.gf-section-hero .gf-field-file { grid-column:2; grid-row:1; }
+.gf-section-hero .gf-field-url { grid-column:2; grid-row:2; }
+.gf-section-hero .gf-field-url textarea { font-size:11px; color:#71717a; }
+
+/* Docs + Contacts sub-sections. */
+.gf-section-docs, .gf-section-contacts { display:grid; gap:8px; padding:12px; border:1px solid var(--line); border-radius:8px; background:#fafafa; min-width:0; }
+.gf-section-docs .gf-section-head, .gf-section-contacts .gf-section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.gf-section-docs .gf-section-head h3, .gf-section-contacts .gf-section-head h3 { margin:0; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#27272a; }
+.gf-section-contacts .gf-section-subhead strong { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#52525b; }
+.gf-section-contacts .gf-contact-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+
+/* Section F — Danger: subtle outlined remove button at the bottom right. */
+.gf-section-danger { display:flex; justify-content:flex-end; padding-top:2px; }
+.gf-remove-company { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid #e5e5e7; border-radius:7px; background:#fff; color:#b91c1c; font:inherit; font-size:12px; font-weight:600; cursor:pointer; transition:background .12s, border-color .12s; }
+.gf-remove-company:hover { background:#fef2f2; border-color:#fca5a5; }
+
+@media (max-width:980px) {
+  .gf-section-identity { grid-template-columns:1fr; }
+  .gf-section-logo { grid-template-columns: 72px minmax(0,1fr); }
+  .gf-section-logo .gf-field-file { grid-column:2; grid-row:1; }
+  .gf-section-logo .gf-field-alt { grid-column:1 / span 2; grid-row:2; }
+  .gf-section-logo .gf-field-url { grid-column:1 / span 2; grid-row:3; }
+  .gf-section-bilingual { grid-template-columns:1fr; }
+  .gf-section-hero { grid-template-columns: 96px minmax(0,1fr); }
 }
 

@@ -407,10 +407,17 @@
     '</label>';
   }
 
+  function visibilityChipRow(icon, field, labelText) {
+    return '<label class="gf-visibility-chip">' +
+      '<span class="gf-visibility-icon" aria-hidden="true">' + icon + '</span>' +
+      '<input type="checkbox" data-field="' + field + '">' +
+      '<span class="gf-visibility-text">' + escapeHtml(labelText) + '</span>' +
+    '</label>';
+  }
+
   function renderCompanies() {
     const list = $('#company-list');
     list.replaceChildren();
-    const lang = state.language;
     const countryOptions = state.countries.map((c) => `<option value="${escapeAttr(c.slug)}">${escapeHtml(c.slug || '(unset)')}</option>`).join('');
     const activeSlug = state.activeCountrySlug;
     const headerEl = document.querySelector('#company-active-country-header');
@@ -452,58 +459,60 @@
           '<button type="button" class="gf-card-toggle" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" aria-label="' + (isExpanded ? 'Collapse company' : 'Expand company') + '"><span class="gf-card-chevron" aria-hidden="true">▾</span></button>' +
         '</header>' +
         '<div class="gf-card-body">' +
-          '<div class="leader-profile-fields">' +
-            '<div class="leader-shared-fields">' +
-              '<label>Country<select data-field="country_slug"><option value="">(select)</option>' + countryOptions + '</select></label>' +
-              '<label>Sort order<input data-field="sort_order" type="number"></label>' +
-              '<label>Company name<input data-field="company_name"></label>' +
-              '<label>Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>' +
-              '<label>Logo alt text<input data-field="logo_alt"></label>' +
-              '<label>Website URL<input data-field="website_url"></label>' +
-            '</div>' +
-            '<div class="leader-bilingual-fields">' +
-              '<section class="leader-language-panel">' +
-                '<h3>' + (lang === 'zh' ? '中文' : 'English') + '</h3>' +
-                '<label>Unit label<input data-field="unit_label_lang"></label>' +
-                '<label>Address<textarea data-field="address_lang" rows="3"></textarea></label>' +
-                '<label>Primary link<input data-field="primary_link_lang"></label>' +
-              '</section>' +
-              '<section class="leader-language-panel gf-detail-icons-panel">' +
-                '<h3>Detail icons</h3>' +
-                '<div class="gf-detail-rows">' +
-                  detailIconRow(DETAIL_ICON_SVG.address, 'show_detail_address', 'Address available') +
-                  detailIconRow(DETAIL_ICON_SVG.phone, 'show_detail_phone', 'Phone available') +
-                  detailIconRow(DETAIL_ICON_SVG.email, 'show_detail_email', 'Email available') +
-                  detailIconRow(DETAIL_ICON_SVG.eye, 'published', 'Published') +
-                '</div>' +
-              '</section>' +
-            '</div>' +
-            '<section class="leader-language-panel subsidiary-media-panel">' +
-              '<h3>Subsidiary detail page — hero image</h3>' +
-              '<label>Hero image<input type="file" data-media="hero-file" accept="image/*"></label>' +
-              '<div class="leader-image-preview" data-media="hero-preview"></div>' +
-              '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="hero_image_url" rows="2"></textarea></label>' +
+          '<div class="gf-section-identity">' +
+            '<label>Country<select data-field="country_slug"><option value="">(select)</option>' + countryOptions + '</select></label>' +
+            '<label>Sort order<input data-field="sort_order" type="number"></label>' +
+            '<label>Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>' +
+            '<label>Company name<input data-field="company_name"></label>' +
+          '</div>' +
+          '<div class="gf-section-logo">' +
+            '<div class="gf-logo-thumb leader-image-preview" data-media="logo-preview"></div>' +
+            '<label class="gf-field-file">Logo image<input type="file" data-media="logo-file" accept="image/*"></label>' +
+            '<label class="gf-field-alt">Logo alt text<input data-field="logo_alt"></label>' +
+            '<label class="gf-field-url">Current URL<textarea data-field="logo_image_url" rows="2"></textarea></label>' +
+          '</div>' +
+          '<div class="gf-section-bilingual">' +
+            '<section class="gf-bilingual-col">' +
+              '<h4>English</h4>' +
+              '<label>Unit label<input data-field="unit_label_en"></label>' +
+              '<label>Address<textarea data-field="address_en" rows="3"></textarea></label>' +
+              '<label>Primary link<input data-field="primary_link_en"></label>' +
             '</section>' +
-            '<section class="leader-language-panel subsidiary-media-panel">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><h3 style="margin:0;">Subsidiary detail page — documents (PDF)</h3><button type="button" class="button button-add" data-media="add-doc">+ Add document</button></div>' +
-              '<div class="subsidiary-docs-list" data-media="docs-list"></div>' +
-            '</section>' +
-            '<section class="leader-language-panel subsidiary-contacts-panel">' +
-              '<h3>Contacts</h3>' +
-              '<div class="gf-contact-fields">' +
-                '<label>Telephone<input data-field="telephone" placeholder="+86 – 053 0209 5588"></label>' +
-                '<label>Fax<input data-field="fax" placeholder="+86 – 053 0209 0688"></label>' +
-                '<label>General email<input data-field="general_email" placeholder="info@example.com" type="email"></label>' +
-              '</div>' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;"><strong style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#52525b;">Key contacts</strong><button type="button" class="button button-add" data-contacts="add">+ Add department</button></div>' +
-              '<div class="gf-contacts-list" data-contacts="list"></div>' +
+            '<section class="gf-bilingual-col">' +
+              '<h4>中文</h4>' +
+              '<label>Unit label<input data-field="unit_label_zh"></label>' +
+              '<label>Address<textarea data-field="address_zh" rows="3"></textarea></label>' +
+              '<label>Primary link<input data-field="primary_link_zh"></label>' +
             '</section>' +
           '</div>' +
-          '<div class="leader-media-panel">' +
-            '<label>Logo image<input type="file" accept="image/*"></label>' +
-            '<div class="leader-image-preview"></div>' +
-            '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="logo_image_url" rows="3"></textarea></label>' +
-            '<button class="row-remove" type="button" aria-label="Remove company"><span aria-hidden="true">×</span> Remove company</button>' +
+          '<label class="gf-section-shared gf-field-website">Website URL<input data-field="website_url"></label>' +
+          '<div class="gf-section-visibility">' +
+            visibilityChipRow(DETAIL_ICON_SVG.address, 'show_detail_address', 'Address available') +
+            visibilityChipRow(DETAIL_ICON_SVG.phone, 'show_detail_phone', 'Phone available') +
+            visibilityChipRow(DETAIL_ICON_SVG.email, 'show_detail_email', 'Email available') +
+            visibilityChipRow(DETAIL_ICON_SVG.eye, 'published', 'Published') +
+          '</div>' +
+          '<div class="gf-section-hero">' +
+            '<div class="gf-hero-thumb leader-image-preview" data-media="hero-preview"></div>' +
+            '<label class="gf-field-file">Hero image<input type="file" data-media="hero-file" accept="image/*"></label>' +
+            '<label class="gf-field-url">Current URL<textarea data-field="hero_image_url" rows="2"></textarea></label>' +
+          '</div>' +
+          '<section class="gf-section-docs">' +
+            '<div class="gf-section-head"><h3>Documents (PDF)</h3><button type="button" class="button button-add" data-media="add-doc">+ Add document</button></div>' +
+            '<div class="subsidiary-docs-list" data-media="docs-list"></div>' +
+          '</section>' +
+          '<section class="gf-section-contacts">' +
+            '<div class="gf-section-head"><h3>Contacts</h3></div>' +
+            '<div class="gf-contact-fields">' +
+              '<label>Telephone<input data-field="telephone" placeholder="+86 – 053 0209 5588"></label>' +
+              '<label>Fax<input data-field="fax" placeholder="+86 – 053 0209 0688"></label>' +
+              '<label>General email<input data-field="general_email" placeholder="info@example.com" type="email"></label>' +
+            '</div>' +
+            '<div class="gf-section-head gf-section-subhead"><strong>Key contacts</strong><button type="button" class="button button-add" data-contacts="add">+ Add department</button></div>' +
+            '<div class="gf-contacts-list" data-contacts="list"></div>' +
+          '</section>' +
+          '<div class="gf-section-danger">' +
+            '<button class="gf-remove-company" type="button" data-action="remove-company"><span aria-hidden="true">×</span> Remove company</button>' +
           '</div>' +
         '</div>';
 
@@ -544,9 +553,14 @@
       bind('[data-field=logo_variant]', 'logo_variant');
       bind('[data-field=logo_alt]', 'logo_alt');
       bind('[data-field=website_url]', 'website_url');
-      bind('[data-field=unit_label_lang]', `unit_label_${lang}`);
-      bind('[data-field=address_lang]', `address_${lang}`);
-      bind('[data-field=primary_link_lang]', `primary_link_${lang}`);
+      // Bilingual fields render both EN and 中文 side-by-side in Section C,
+      // so bind each explicitly rather than keying off the top-level toggle.
+      bind('[data-field=unit_label_en]', 'unit_label_en');
+      bind('[data-field=unit_label_zh]', 'unit_label_zh');
+      bind('[data-field=address_en]', 'address_en');
+      bind('[data-field=address_zh]', 'address_zh');
+      bind('[data-field=primary_link_en]', 'primary_link_en');
+      bind('[data-field=primary_link_zh]', 'primary_link_zh');
       bind('[data-field=show_detail_address]', 'show_detail_address');
       bind('[data-field=show_detail_phone]', 'show_detail_phone');
       bind('[data-field=show_detail_email]', 'show_detail_email');
@@ -679,7 +693,7 @@
         renderDocs();
       });
 
-      const imagePreview = row.querySelector('.leader-media-panel .leader-image-preview');
+      const imagePreview = row.querySelector('[data-media="logo-preview"]');
       if (company.logo_image_url) {
         const image = document.createElement('img');
         image.src = company.logo_image_url;
@@ -689,7 +703,7 @@
         imagePreview.textContent = 'No logo uploaded';
       }
 
-      row.querySelector('.leader-media-panel input[type=file]').addEventListener('change', async (event) => {
+      row.querySelector('input[data-media="logo-file"]').addEventListener('change', async (event) => {
         if (!event.target.files[0]) return;
         try {
           const url = await uploadWebp(event.target.files[0], company.company_name || company.country_slug || 'logo');
@@ -700,7 +714,7 @@
           showStatus('Logo upload failed: ' + error.message);
         }
       });
-      row.querySelector('.leader-media-panel .row-remove').addEventListener('click', () => {
+      row.querySelector('[data-action="remove-company"]').addEventListener('click', () => {
         const name = company.company_name || company.country_slug || 'this company';
         if (!window.confirm('Remove ' + name + ' permanently?')) return;
         expanded.delete(key);
