@@ -712,6 +712,16 @@
       country._new = false;
     }
 
+    // Remove any country rows the owner deleted in this session. Mirrors the
+    // companies cleanup below: run a single DELETE after the upserts so the
+    // kept rows are safe before anything is wiped.
+    const keptSlugs = state.countries.map((c) => c.slug).filter(Boolean);
+    const countryDeleteBuilder = keptSlugs.length
+      ? client.from('pccs_global_footprint_countries').delete().not('slug', 'in', '(' + keptSlugs.join(',') + ')')
+      : client.from('pccs_global_footprint_countries').delete().neq('slug', '__pccs_never_matches__');
+    const { error: countryDeleteErr } = await countryDeleteBuilder;
+    if (countryDeleteErr) throw countryDeleteErr;
+
     const { error: deleteErr } = await client.from('pccs_global_footprint_companies').delete().neq('id', '00000000-0000-0000-0000-000000000000');
     if (deleteErr) throw deleteErr;
 
