@@ -464,12 +464,13 @@
             '<label>Sort order<input data-field="sort_order" type="number"></label>' +
             '<label>Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>' +
             '<label>Company name<input data-field="company_name"></label>' +
+            '<label>Website URL<input data-field="website_url"></label>' +
           '</div>' +
           '<div class="gf-section-logo">' +
             '<div class="gf-logo-thumb leader-image-preview" data-media="logo-preview"></div>' +
             '<label class="gf-field-file">Logo image<input type="file" data-media="logo-file" accept="image/*"></label>' +
             '<label class="gf-field-alt">Logo alt text<input data-field="logo_alt"></label>' +
-            '<label class="gf-field-url">Current URL<textarea data-field="logo_image_url" rows="2"></textarea></label>' +
+            '<a class="gf-field-url-link" data-media="logo-url" href="#" target="_blank" rel="noopener" hidden></a>' +
           '</div>' +
           '<div class="gf-section-bilingual">' +
             '<section class="gf-bilingual-col">' +
@@ -485,7 +486,6 @@
               '<label>Primary link<input data-field="primary_link_zh"></label>' +
             '</section>' +
           '</div>' +
-          '<label class="gf-section-shared gf-field-website">Website URL<input data-field="website_url"></label>' +
           '<div class="gf-section-visibility">' +
             visibilityChipRow(DETAIL_ICON_SVG.address, 'show_detail_address', 'Address available') +
             visibilityChipRow(DETAIL_ICON_SVG.phone, 'show_detail_phone', 'Phone available') +
@@ -495,7 +495,7 @@
           '<div class="gf-section-hero">' +
             '<div class="gf-hero-thumb leader-image-preview" data-media="hero-preview"></div>' +
             '<label class="gf-field-file">Hero image<input type="file" data-media="hero-file" accept="image/*"></label>' +
-            '<label class="gf-field-url">Current URL<textarea data-field="hero_image_url" rows="2"></textarea></label>' +
+            '<a class="gf-field-url-link" data-media="hero-url" href="#" target="_blank" rel="noopener" hidden></a>' +
           '</div>' +
           '<section class="gf-section-docs">' +
             '<div class="gf-section-head"><h3>Documents (PDF)</h3><button type="button" class="button button-add" data-media="add-doc">+ Add document</button></div>' +
@@ -565,8 +565,8 @@
       bind('[data-field=show_detail_phone]', 'show_detail_phone');
       bind('[data-field=show_detail_email]', 'show_detail_email');
       bind('[data-field=published]', 'published');
-      bind('[data-field=logo_image_url]', 'logo_image_url');
-      bind('[data-field=hero_image_url]', 'hero_image_url');
+      // logo_image_url / hero_image_url no longer have an editable textarea;
+      // the URL is populated on upload and shown as a muted anchor below.
       bind('[data-field=telephone]', 'telephone');
       bind('[data-field=fax]', 'fax');
       bind('[data-field=general_email]', 'general_email');
@@ -613,16 +613,20 @@
       });
 
       const heroPreview = row.querySelector('[data-media="hero-preview"]');
+      const heroUrlLink = row.querySelector('[data-media="hero-url"]');
       if (company.hero_image_url) {
         const image = document.createElement('img');
         image.src = company.hero_image_url;
         image.alt = company.company_name || 'Hero preview';
         heroPreview.appendChild(image);
-        const span = document.createElement('span');
-        span.textContent = company.hero_image_url;
-        heroPreview.appendChild(span);
+        if (heroUrlLink) {
+          heroUrlLink.href = company.hero_image_url;
+          heroUrlLink.textContent = 'Current URL: ' + company.hero_image_url;
+          heroUrlLink.hidden = false;
+        }
       } else {
-        heroPreview.textContent = 'No hero image uploaded';
+        heroPreview.textContent = 'No hero image';
+        if (heroUrlLink) heroUrlLink.hidden = true;
       }
       row.querySelector('input[data-media="hero-file"]').addEventListener('change', async (event) => {
         if (!event.target.files[0]) return;
@@ -694,13 +698,20 @@
       });
 
       const imagePreview = row.querySelector('[data-media="logo-preview"]');
+      const logoUrlLink = row.querySelector('[data-media="logo-url"]');
       if (company.logo_image_url) {
         const image = document.createElement('img');
         image.src = company.logo_image_url;
         image.alt = company.logo_alt || company.company_name || 'Logo preview';
         imagePreview.appendChild(image);
+        if (logoUrlLink) {
+          logoUrlLink.href = company.logo_image_url;
+          logoUrlLink.textContent = 'Current URL: ' + company.logo_image_url;
+          logoUrlLink.hidden = false;
+        }
       } else {
-        imagePreview.textContent = 'No logo uploaded';
+        imagePreview.textContent = 'No logo';
+        if (logoUrlLink) logoUrlLink.hidden = true;
       }
 
       row.querySelector('input[data-media="logo-file"]').addEventListener('change', async (event) => {
