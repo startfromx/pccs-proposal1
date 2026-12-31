@@ -215,9 +215,23 @@
     }
   }
 
+  function moveCountry(index, direction) {
+    const target = index + direction;
+    if (target < 0 || target >= state.countries.length) return;
+    const arr = state.countries;
+    [arr[index], arr[target]] = [arr[target], arr[index]];
+    // Keep the position / card_number sequence dense (01, 02, 03, ...).
+    arr.forEach((c, i) => {
+      c.sort_order = i + 1;
+      c.card_number = String(i + 1).padStart(2, '0');
+    });
+    render();
+  }
+
   function renderCountries() {
     const list = $('#country-list');
     list.replaceChildren();
+    const total = state.countries.length;
     state.countries.forEach((country, index) => {
       const row = document.createElement('div');
       row.className = 'milestone-row gf-country-row';
@@ -225,6 +239,7 @@
       const advancedOpen = country._advancedOpen ? ' open' : '';
       row.innerHTML =
         '<div class="gf-country-fields">' +
+          '<div class="gf-country-name-display" data-country-name></div>' +
           '<div class="gf-country-basics">' +
             '<label>Location (English)<input data-field="location_en" placeholder="e.g. Thailand" required></label>' +
             '<label>Location (中文)<input data-field="location_zh" placeholder="例如 泰国" required></label>' +
@@ -234,19 +249,24 @@
           '<details class="gf-country-advanced"' + advancedOpen + '><summary>Advanced</summary>' +
             '<div class="gf-country-advanced-grid">' +
               '<label>Slug<input data-field="slug"></label>' +
-              '<label>Card number<input data-field="card_number"></label>' +
-              '<label>Modifier class<input data-field="modifier_class"></label>' +
-              '<label>Sort order<input data-field="sort_order" type="number"></label>' +
             '</div>' +
           '</details>' +
         '</div>' +
-        '<button class="row-remove" type="button" aria-label="Remove country"><span aria-hidden="true">×</span></button>';
+        '<div class="gf-country-actions">' +
+          '<button class="row-move row-move-up" type="button" aria-label="Move country up"' + (index === 0 ? ' disabled' : '') + '><span aria-hidden="true">▲</span></button>' +
+          '<button class="row-move row-move-down" type="button" aria-label="Move country down"' + (index === total - 1 ? ' disabled' : '') + '><span aria-hidden="true">▼</span></button>' +
+          '<button class="row-remove" type="button" aria-label="Remove country"><span aria-hidden="true">×</span></button>' +
+        '</div>';
+
+      const nameDisplay = row.querySelector('[data-country-name]');
+      const updateNameDisplay = () => {
+        nameDisplay.textContent = country.location_en || country.location_zh || country.slug || 'New country';
+      };
+      updateNameDisplay();
+
       const slugInput = row.querySelector('[data-field=slug]');
       slugInput.value = country.slug || '';
       slugInput.disabled = !country._new;
-      row.querySelector('[data-field=card_number]').value = country.card_number || '';
-      row.querySelector('[data-field=modifier_class]').value = country.modifier_class || '';
-      row.querySelector('[data-field=sort_order]').value = country.sort_order ?? 0;
       row.querySelector('[data-field=location_en]').value = country.location_en || '';
       row.querySelector('[data-field=location_zh]').value = country.location_zh || '';
       row.querySelector('[data-field=role_en]').value = country.role_en || '';
@@ -265,21 +285,26 @@
             slugInput.value = autoSlug;
           }
         }
+        updateNameDisplay();
+      });
+      row.querySelector('[data-field=location_zh]').addEventListener('input', (event) => {
+        country.location_zh = event.target.value;
+        updateNameDisplay();
       });
       slugInput.addEventListener('input', (event) => {
         country.slug = event.target.value.trim();
         country._lastAutoSlug = undefined;
+        updateNameDisplay();
       });
-      row.querySelector('[data-field=location_zh]').addEventListener('input', (event) => { country.location_zh = event.target.value; });
       row.querySelector('[data-field=role_en]').addEventListener('input', (event) => { country.role_en = event.target.value; });
       row.querySelector('[data-field=role_zh]').addEventListener('input', (event) => { country.role_zh = event.target.value; });
-      row.querySelector('[data-field=card_number]').addEventListener('input', (event) => { country.card_number = event.target.value; });
-      row.querySelector('[data-field=modifier_class]').addEventListener('input', (event) => { country.modifier_class = event.target.value.trim(); });
-      row.querySelector('[data-field=sort_order]').addEventListener('input', (event) => { country.sort_order = Number(event.target.value) || 0; });
 
       // Remember whether the Advanced disclosure was open across re-renders.
       const advancedEl = row.querySelector('.gf-country-advanced');
       advancedEl.addEventListener('toggle', () => { country._advancedOpen = advancedEl.open; });
+
+      row.querySelector('.row-move-up').addEventListener('click', () => moveCountry(index, -1));
+      row.querySelector('.row-move-down').addEventListener('click', () => moveCountry(index, 1));
 
       row.querySelector('.row-remove').addEventListener('click', () => {
         const attachedCount = country.slug
@@ -291,6 +316,11 @@
           state.companies = state.companies.filter((c) => c.country_slug !== country.slug);
         }
         state.countries.splice(index, 1);
+        // Keep sort_order / card_number dense after a removal.
+        state.countries.forEach((c, i) => {
+          c.sort_order = i + 1;
+          c.card_number = String(i + 1).padStart(2, '0');
+        });
         render();
       });
       list.appendChild(row);
@@ -813,7 +843,19 @@
   $('#logout-button').addEventListener('click', async () => { await client.auth.signOut(); showLogin(); });
   document.querySelectorAll('[data-language]').forEach((tab) => tab.addEventListener('click', () => setLanguage(tab.dataset.language)));
   document.querySelectorAll('.group-tab').forEach((tab) => tab.addEventListener('click', () => setSection(tab.dataset.section)));
-  $('#add-country').addEventListener('click', () => { state.countries.push(blankCountry()); render(); });
+  $('#add-country').addEventListener('click', () => {
+    const country = blankCountry();
+    const highestSort = state.countries.reduce((max, c) => Math.max(max, Number(c.sort_order) || 0), 0);
+    const highestCard = state.countries.reduce((max, c) => {
+      const n = parseInt(c.card_number, 10);
+      return Number.isFinite(n) ? Math.max(max, n) : max;
+    }, 0);
+    country.sort_order = highestSort + 1;
+    country.card_number = String(highestCard + 1).padStart(2, '0');
+    country._advancedOpen = false;
+    state.countries.push(country);
+    render();
+  });
   $('#add-company').addEventListener('click', () => {
     const company = blankCompany();
     if (state.activeCountrySlug) company.country_slug = state.activeCountrySlug;
