@@ -466,7 +466,8 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 }
 
 /* Global Footprint — Companies tab country filter chip row */
-.gf-country-chiprow { display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 6px; padding:0; }
+.gf-country-chiprow { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; padding:0; }
+.gf-country-chiprow[hidden] { display:none; }
 .gf-country-sidebar-item { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font:inherit; font-size:13px; line-height:1.2; cursor:pointer; }
 .gf-country-sidebar-item:hover { border-color:#a1a1aa; background:#f4f4f5; color:#18181b; }
 .gf-country-sidebar-item.is-active { background:#18181b; border-color:#18181b; color:#fff; font-weight:700; }
@@ -475,4 +476,12 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-country-sidebar-item.is-active .gf-country-sidebar-count { background:rgba(255,255,255,.2); color:#fff; }
 .gf-active-country-header { margin:10px 0 4px; padding:0; color:#18181b; font-size:clamp(22px,2.4vw,30px); font-weight:600; letter-spacing:-.02em; text-transform:uppercase; }
 .gf-card.is-country-hidden .gf-card-header { grid-template-columns:auto 44px minmax(0,1fr) auto; }
+
+/* Form controls inside Companies editor inherit from uppercase/800 labels;
+   force regular weight so body text reads naturally. */
+#companies-editor input, #companies-editor textarea, #companies-editor select { font-weight:400; }
+
+/* Highlight the currently expanded company card so its long form is easy to
+   locate while scrolling. Collapsed cards keep the base grey border. */
+.gf-card.is-expanded { border-color:#18181b; box-shadow:0 0 0 1px #18181b; background:#fafafa; }
 

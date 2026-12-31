@@ -64,6 +64,8 @@
     $('#header-editor').hidden = section !== 'header';
     $('#countries-editor').hidden = section !== 'countries';
     $('#companies-editor').hidden = section !== 'companies';
+    const chipRow = $('#country-filter-list');
+    if (chipRow) chipRow.hidden = section !== 'companies';
     document.querySelectorAll('.group-tab').forEach((tab) => tab.classList.toggle('is-active', tab.dataset.section === section));
     $('#breadcrumb-section').textContent = section === 'header' ? 'Header' : section === 'countries' ? 'Countries' : 'Companies';
     render();
@@ -107,9 +109,12 @@
   }
 
   function render() {
-    // If the active country filter no longer has any companies attached,
-    // fall back to "All countries" so the view stays in a valid state.
-    if (state.activeCountrySlug && !state.companies.some((c) => c.country_slug === state.activeCountrySlug)) {
+    // Only reset the active filter if the country itself no longer exists
+    // in either the Countries table or any company row (orphan slug case).
+    // An existing country with zero companies is still a valid filter.
+    if (state.activeCountrySlug
+        && !state.countries.some((c) => c.slug === state.activeCountrySlug)
+        && !state.companies.some((c) => c.country_slug === state.activeCountrySlug)) {
       state.activeCountrySlug = null;
     }
     renderHeader();
@@ -134,19 +139,21 @@
       countsBySlug.set(company.country_slug, (countsBySlug.get(company.country_slug) || 0) + 1);
     });
 
-    const countriesWithCompanies = state.countries
-      .filter((c) => c.slug && countsBySlug.has(c.slug))
+    // Show every country from the Countries table, even those with zero companies,
+    // so owner can preselect a brand-new country when adding its first subsidiary.
+    const chipCountries = state.countries
+      .filter((c) => c.slug)
       .map((c) => ({ slug: c.slug, name: countryDisplayName(c), count: countsBySlug.get(c.slug) || 0 }));
 
     // Include any company country_slug values that do not match an existing country row.
-    const knownSlugs = new Set(countriesWithCompanies.map((c) => c.slug));
+    const knownSlugs = new Set(chipCountries.map((c) => c.slug));
     countsBySlug.forEach((count, slug) => {
       if (!knownSlugs.has(slug)) {
-        countriesWithCompanies.push({ slug, name: slug, count });
+        chipCountries.push({ slug, name: slug, count });
       }
     });
 
-    countriesWithCompanies.sort((a, b) => a.name.localeCompare(b.name, state.language === 'zh' ? 'zh' : 'en', { sensitivity: 'base' }));
+    chipCountries.sort((a, b) => a.name.localeCompare(b.name, state.language === 'zh' ? 'zh' : 'en', { sensitivity: 'base' }));
 
     const totalCount = state.companies.length;
     const allLabel = state.language === 'zh' ? '所有国家' : 'All countries';
@@ -170,7 +177,7 @@
     };
 
     list.appendChild(makeItem(null, allLabel, totalCount, activeSlug == null));
-    countriesWithCompanies.forEach((c) => {
+    chipCountries.forEach((c) => {
       list.appendChild(makeItem(c.slug, c.name || c.slug, c.count, activeSlug === c.slug));
     });
   }

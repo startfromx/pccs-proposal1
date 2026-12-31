@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>PCCS Content Admin — Global Footprint</title>
-  <link rel="stylesheet" href="admin.css?v=29">
+  <link rel="stylesheet" href="admin.css?v=30">
 </head>
 <body>
   <section id="auth-screen" class="auth-screen"><div class="auth-card">
@@ -35,6 +35,8 @@
       <section class="toolbar"><div class="language-tabs" role="tablist"><button class="language-tab is-active" data-language="en" type="button">English</button><button class="language-tab" data-language="zh" type="button">中文</button></div><div class="actions"><button class="button button-secondary" id="reset-button" type="button">Reset</button><button class="button button-primary" id="save-button" type="button">Save</button></div></section>
       <div class="group-tabs" role="tablist"><button class="group-tab is-active" data-section="header" type="button">Header</button><button class="group-tab" data-section="countries" type="button">Countries</button><button class="group-tab" data-section="companies" type="button">Companies</button></div>
 
+      <nav id="country-filter-list" class="gf-country-chiprow" aria-label="Filter companies by country" hidden></nav>
+
       <section id="header-editor" class="editor">
         <div class="editor-heading"><div><p class="eyebrow">GLOBAL FOOTPRINT / HEADER</p><h2>Section header</h2><p class="editor-note">Kicker, headline and description shown above the six country cards.</p></div></div>
         <div class="group-form">
@@ -51,7 +53,6 @@
 
       <section id="companies-editor" class="editor" hidden>
         <div class="editor-heading"><div><p class="eyebrow">GLOBAL FOOTPRINT / COMPANIES</p><h2>Subsidiary rows</h2><p class="editor-note">Ordered first by country, then by sort order within that country.</p></div><button class="button button-add" id="add-company" type="button">+ Add company</button></div>
-        <nav id="country-filter-list" class="gf-country-chiprow" aria-label="Filter companies by country"></nav>
         <h3 id="company-active-country-header" class="gf-active-country-header" hidden></h3>
         <div class="group-form"><div id="company-list" class="leader-list"></div></div>
       </section>
@@ -62,6 +63,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
   <script src="supabase-config.js"></script>
   <script src="sidebar-counts.js?v=20261229"></script>
-  <script src="global-footprint.js?v=5"></script>
+  <script src="global-footprint.js?v=6"></script>
   <script src="admin-publish.js?v=3"></script>
 </body></html>
