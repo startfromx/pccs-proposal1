@@ -485,3 +485,22 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
    locate while scrolling. Collapsed cards keep the base grey border. */
 .gf-card.is-expanded { border-color:#18181b; box-shadow:0 0 0 1px #18181b; background:#fafafa; }
 
+/* Countries tab — client-facing form (Location + short description) with
+   technical fields tucked under a collapsible Advanced disclosure. */
+.gf-country-row { padding:14px; }
+.gf-country-fields { display:grid; gap:12px; min-width:0; }
+.gf-country-basics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.gf-country-basics input { font-weight:400; }
+.gf-country-advanced { border:1px dashed #d4d4d8; border-radius:7px; background:#fafafa; }
+.gf-country-advanced > summary { list-style:none; display:flex; align-items:center; gap:8px; padding:9px 12px; color:#52525b; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+.gf-country-advanced > summary::-webkit-details-marker { display:none; }
+.gf-country-advanced > summary::before { content:"▸"; display:inline-block; font-size:11px; line-height:1; transition:transform .15s; }
+.gf-country-advanced[open] > summary::before { transform:rotate(90deg); }
+.gf-country-advanced-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:4px 12px 12px; }
+.gf-country-advanced-grid input { font-weight:400; }
+.gf-country-advanced-grid input:disabled { background:#f4f4f5; color:#71717a; cursor:not-allowed; }
+
+@media (max-width:760px) {
+  .gf-country-basics, .gf-country-advanced-grid { grid-template-columns:1fr; }
+}
+

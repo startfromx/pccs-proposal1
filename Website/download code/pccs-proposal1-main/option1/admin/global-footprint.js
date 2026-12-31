@@ -189,22 +189,56 @@
     $('#header-description').value = state.header[`description_${lang}`] || '';
   }
 
+  function toSlug(value) {
+    return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function autoFillCountryTechnicalFields(country) {
+    if (!country.slug) {
+      country.slug = toSlug(country.location_en);
+    }
+    if (!country.card_number) {
+      const highest = state.countries
+        .map((c) => parseInt(c.card_number, 10))
+        .filter((n) => Number.isFinite(n))
+        .reduce((max, n) => Math.max(max, n), 0);
+      country.card_number = String(highest + 1).padStart(2, '0');
+    }
+    if (!country.modifier_class) {
+      country.modifier_class = country.slug ? 'footprint-card--' + country.slug : '';
+    }
+    if (!country.sort_order || Number(country.sort_order) === 0) {
+      const highest = state.countries
+        .map((c) => Number(c.sort_order) || 0)
+        .reduce((max, n) => Math.max(max, n), 0);
+      country.sort_order = highest + 1;
+    }
+  }
+
   function renderCountries() {
     const list = $('#country-list');
     list.replaceChildren();
-    const lang = state.language;
     state.countries.forEach((country, index) => {
       const row = document.createElement('div');
-      row.className = 'milestone-row';
+      row.className = 'milestone-row gf-country-row';
       row.style.gridTemplateColumns = 'minmax(0,1fr) auto';
+      const advancedOpen = country._advancedOpen ? ' open' : '';
       row.innerHTML =
-        '<div style="display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));">' +
-          '<label>Slug<input data-field="slug"></label>' +
-          '<label>Card number<input data-field="card_number"></label>' +
-          '<label>Modifier class<input data-field="modifier_class"></label>' +
-          '<label>Sort order<input data-field="sort_order" type="number"></label>' +
-          '<label>Location (' + (lang === 'zh' ? '中文' : 'English') + ')<input data-field="location_lang"></label>' +
-          '<label>Role (' + (lang === 'zh' ? '中文' : 'English') + ')<input data-field="role_lang"></label>' +
+        '<div class="gf-country-fields">' +
+          '<div class="gf-country-basics">' +
+            '<label>Location (English)<input data-field="location_en" placeholder="e.g. Thailand" required></label>' +
+            '<label>Location (中文)<input data-field="location_zh" placeholder="例如 泰国" required></label>' +
+            '<label>Short description (English)<input data-field="role_en" placeholder="e.g. Design centre"></label>' +
+            '<label>简短描述 (中文)<input data-field="role_zh" placeholder="例如 设计中心"></label>' +
+          '</div>' +
+          '<details class="gf-country-advanced"' + advancedOpen + '><summary>Advanced</summary>' +
+            '<div class="gf-country-advanced-grid">' +
+              '<label>Slug<input data-field="slug"></label>' +
+              '<label>Card number<input data-field="card_number"></label>' +
+              '<label>Modifier class<input data-field="modifier_class"></label>' +
+              '<label>Sort order<input data-field="sort_order" type="number"></label>' +
+            '</div>' +
+          '</details>' +
         '</div>' +
         '<button class="row-remove" type="button" aria-label="Remove country"><span aria-hidden="true">×</span></button>';
       const slugInput = row.querySelector('[data-field=slug]');
@@ -213,14 +247,40 @@
       row.querySelector('[data-field=card_number]').value = country.card_number || '';
       row.querySelector('[data-field=modifier_class]').value = country.modifier_class || '';
       row.querySelector('[data-field=sort_order]').value = country.sort_order ?? 0;
-      row.querySelector('[data-field=location_lang]').value = country[`location_${lang}`] || '';
-      row.querySelector('[data-field=role_lang]').value = country[`role_${lang}`] || '';
-      slugInput.addEventListener('input', (event) => { country.slug = event.target.value.trim(); });
+      row.querySelector('[data-field=location_en]').value = country.location_en || '';
+      row.querySelector('[data-field=location_zh]').value = country.location_zh || '';
+      row.querySelector('[data-field=role_en]').value = country.role_en || '';
+      row.querySelector('[data-field=role_zh]').value = country.role_zh || '';
+
+      // Live-update slug from English Location while the slug is still blank
+      // or still equal to the value we last auto-generated (i.e. user has not
+      // manually edited the slug away from the derived form).
+      row.querySelector('[data-field=location_en]').addEventListener('input', (event) => {
+        country.location_en = event.target.value;
+        if (country._new && !slugInput.disabled) {
+          const autoSlug = toSlug(country.location_en);
+          if (!country.slug || country.slug === country._lastAutoSlug) {
+            country.slug = autoSlug;
+            country._lastAutoSlug = autoSlug;
+            slugInput.value = autoSlug;
+          }
+        }
+      });
+      slugInput.addEventListener('input', (event) => {
+        country.slug = event.target.value.trim();
+        country._lastAutoSlug = undefined;
+      });
+      row.querySelector('[data-field=location_zh]').addEventListener('input', (event) => { country.location_zh = event.target.value; });
+      row.querySelector('[data-field=role_en]').addEventListener('input', (event) => { country.role_en = event.target.value; });
+      row.querySelector('[data-field=role_zh]').addEventListener('input', (event) => { country.role_zh = event.target.value; });
       row.querySelector('[data-field=card_number]').addEventListener('input', (event) => { country.card_number = event.target.value; });
       row.querySelector('[data-field=modifier_class]').addEventListener('input', (event) => { country.modifier_class = event.target.value.trim(); });
       row.querySelector('[data-field=sort_order]').addEventListener('input', (event) => { country.sort_order = Number(event.target.value) || 0; });
-      row.querySelector('[data-field=location_lang]').addEventListener('input', (event) => { country[`location_${lang}`] = event.target.value; });
-      row.querySelector('[data-field=role_lang]').addEventListener('input', (event) => { country[`role_${lang}`] = event.target.value; });
+
+      // Remember whether the Advanced disclosure was open across re-renders.
+      const advancedEl = row.querySelector('.gf-country-advanced');
+      advancedEl.addEventListener('toggle', () => { country._advancedOpen = advancedEl.open; });
+
       row.querySelector('.row-remove').addEventListener('click', () => {
         const attachedCount = country.slug
           ? state.companies.filter((c) => c.country_slug === country.slug).length
@@ -602,7 +662,10 @@
     if (headerSaved) state.header = { ...state.header, ...headerSaved };
 
     for (const country of state.countries) {
-      if (!country.slug) throw new Error('Every country needs a slug.');
+      autoFillCountryTechnicalFields(country);
+      if (!country.slug) {
+        throw new Error('Each country needs an English Location so a slug can be generated.');
+      }
       const payload = {
         slug: country.slug,
         modifier_class: country.modifier_class || '',
@@ -672,6 +735,9 @@
       const { error: insertErr } = await client.from('pccs_global_footprint_companies').insert(rows);
       if (insertErr) throw insertErr;
     }
+    // Re-render so the Advanced disclosure reflects auto-filled slug / card
+    // number / modifier class / sort order after save.
+    render();
     showStatus('Global Footprint content saved to Supabase.');
   }
 
