@@ -216,7 +216,7 @@
               '<label>Sort order<input data-field="sort_order" type="number"></label>' +
               '<label>Company name<input data-field="company_name"></label>' +
               '<label>Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>' +
-              '<label>Logo alt text<input data-field="logo_alt"></label>' +
+              '<label class="gf-logo-alt-field"><span class="gf-field-label">Logo alt text <button type="button" class="gf-help-button" aria-expanded="false" aria-controls="logo-alt-help-' + index + '" title="What is logo alt text?">?</button></span><input data-field="logo_alt"><span class="gf-field-help" id="logo-alt-help-' + index + '" hidden>Briefly describe the logo for people using screen readers.</span></label>' +
               '<label>Website URL<input data-field="website_url"></label>' +
             '</div>' +
             '<div class="leader-bilingual-fields">' +
@@ -240,7 +240,7 @@
               '<h3>Subsidiary detail page — hero image</h3>' +
               '<label>Hero image<input type="file" data-media="hero-file" accept="image/*"></label>' +
               '<div class="leader-image-preview" data-media="hero-preview"></div>' +
-              '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="hero_image_url" rows="2"></textarea></label>' +
+              '<label class="gf-current-url" style="font-size:11px;color:#71717a;"><span class="sr-only">Hero image URL</span><textarea aria-label="Hero image URL" data-field="hero_image_url" rows="2"></textarea></label>' +
             '</section>' +
             '<section class="leader-language-panel subsidiary-media-panel">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><h3 style="margin:0;">Subsidiary detail page — documents (PDF)</h3><button type="button" class="button button-add" data-media="add-doc">+ Add document</button></div>' +
@@ -258,9 +258,9 @@
             '</section>' +
           '</div>' +
           '<div class="leader-media-panel">' +
-            '<label>Logo image<input type="file" accept="image/*"></label>' +
+            '<label><span class="gf-media-label">Logo image <a class="gf-url-link" data-media="logo-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open logo image URL in a new tab" hidden>↗</a></span><input type="file" accept="image/*"></label>' +
             '<div class="leader-image-preview"></div>' +
-            '<label style="font-size:11px;color:#71717a;">Current URL<textarea data-field="logo_image_url" rows="3"></textarea></label>' +
+            '<label class="gf-current-url" style="font-size:11px;color:#71717a;"><span class="sr-only">Logo image URL</span><textarea aria-label="Logo image URL" data-field="logo_image_url" rows="3"></textarea></label>' +
             '<button class="row-remove" type="button" aria-label="Remove company"><span aria-hidden="true">×</span> Remove company</button>' +
           '</div>' +
         '</div>';
@@ -309,6 +309,24 @@
       bind('[data-field=fax]', 'fax');
       bind('[data-field=general_email]', 'general_email');
 
+      const logoLink = row.querySelector('[data-media="logo-link"]');
+      const updateLogoLink = () => {
+        logoLink.hidden = !company.logo_image_url;
+        logoLink.href = company.logo_image_url || '#';
+      };
+      row.querySelector('[data-field=logo_image_url]').addEventListener('input', updateLogoLink);
+      row.querySelector('[data-field=logo_image_url]').addEventListener('change', updateLogoLink);
+      updateLogoLink();
+
+      const logoAltHelp = row.querySelector('.gf-field-help');
+      row.querySelector('.gf-help-button').addEventListener('click', (event) => {
+        event.preventDefault();
+        const button = event.currentTarget;
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        logoAltHelp.hidden = expanded;
+      });
+
       // Key contacts repeater
       const contactsList = row.querySelector('[data-contacts="list"]');
       function renderContacts() {
@@ -356,9 +374,6 @@
         image.src = company.hero_image_url;
         image.alt = company.company_name || 'Hero preview';
         heroPreview.appendChild(image);
-        const span = document.createElement('span');
-        span.textContent = company.hero_image_url;
-        heroPreview.appendChild(span);
       } else {
         heroPreview.textContent = 'No hero image uploaded';
       }
@@ -387,7 +402,7 @@
             '<button type="button" class="row-remove" aria-label="Remove document" style="align-self:end;">×</button>' +
             '<label style="grid-column:1/-1;">File (PDF)<input type="file" accept="application/pdf,.pdf" data-doc-file></label>' +
             '<div data-doc-preview style="grid-column:1/-1;font-size:11px;color:#71717a;word-break:break-all;"></div>' +
-            '<label style="grid-column:1/-1;font-size:11px;color:#71717a;">Current URL<textarea data-doc-field="url" rows="2"></textarea></label>';
+            '<label style="grid-column:1/-1;font-size:11px;color:#71717a;"><span class="sr-only">Document URL</span><textarea aria-label="Document URL" data-doc-field="url" rows="2"></textarea></label>';
           docRow.querySelector('[data-doc-field=label_en]').value = doc.label_en || '';
           docRow.querySelector('[data-doc-field=label_zh]').value = doc.label_zh || '';
           docRow.querySelector('[data-doc-field=url]').value = doc.url || '';
@@ -446,6 +461,7 @@
         try {
           const url = await uploadWebp(event.target.files[0], company.company_name || company.country_slug || 'logo');
           company.logo_image_url = url;
+          updateLogoLink();
           showStatus('Logo uploaded. Save to store the new URL.');
           render();
         } catch (error) {
