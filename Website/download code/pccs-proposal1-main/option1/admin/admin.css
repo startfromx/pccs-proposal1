@@ -479,7 +479,8 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 
 /* Form controls inside Companies editor inherit from uppercase/800 labels;
    force regular weight so body text reads naturally. */
-#companies-editor input, #companies-editor textarea, #companies-editor select { font-weight:400; }
+#companies-editor input, #companies-editor textarea, #companies-editor select,
+#header-editor input, #header-editor textarea, #header-editor select { font-weight:400; }
 
 /* Highlight the currently expanded company card so its long form is easy to
    locate while scrolling. Collapsed cards keep the base grey border. */
@@ -528,6 +529,25 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-country-actions .row-move { width:32px; height:32px; font-size:14px; }
 .gf-country-actions .row-move:disabled { opacity:.3; cursor:not-allowed; }
 .gf-country-actions .row-remove { width:32px; height:32px; }
+
+/* Country card — list of subsidiary tags at the bottom. Clicking one jumps
+   to the Companies tab, filters by that country and expands the row. */
+.gf-country-subs { display:grid; gap:5px; padding-top:4px; }
+.gf-country-subs-label { color:#71717a; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.gf-country-subs-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.gf-country-subs-tag { display:inline-flex; align-items:center; padding:3px 9px; border:0; border-radius:999px; background:#f1f1f3; color:#27272a; font:inherit; font-size:11px; font-weight:500; line-height:1.3; cursor:pointer; transition:background .12s, color .12s; }
+.gf-country-subs-tag:hover { background:#e4e4e7; color:#09090b; }
+.gf-country-subs-tag:focus-visible { outline:2px solid #18181b; outline-offset:2px; }
+
+/* Brief yellow flash when a company is opened via a country-tag click. */
+.gf-card.is-flash { animation: gf-card-flash 1.1s ease-out; }
+@keyframes gf-card-flash {
+  0%   { outline:3px solid #facc15; outline-offset:2px; }
+  100% { outline:3px solid rgba(250,204,21,0); outline-offset:2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gf-card.is-flash { animation: none; }
+}
 
 @media (max-width:980px) {
   .gf-country-grid { grid-template-columns:1fr; }

@@ -233,6 +233,24 @@
     render();
   }
 
+  function openCompanyInView(company) {
+    const idx = state.companies.indexOf(company);
+    const key = companyKey(company, idx < 0 ? 0 : idx);
+    state.activeCountrySlug = company.country_slug || null;
+    expanded.add(key);
+    saveExpandedSet(expanded);
+    setSection('companies');
+    // setSection ran render() synchronously; scroll + flash after paint.
+    requestAnimationFrame(() => {
+      const target = Array.from(document.querySelectorAll('.gf-card'))
+        .find((el) => el.dataset.companyKey === key);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('is-flash');
+      setTimeout(() => target.classList.remove('is-flash'), 1200);
+    });
+  }
+
   function renderCountries() {
     const list = $('#country-list');
     list.replaceChildren();
@@ -242,6 +260,18 @@
       row.className = 'milestone-row gf-country-row';
       row.style.gridTemplateColumns = 'minmax(0,1fr) auto';
       const advancedOpen = country._advancedOpen ? ' open' : '';
+      const subsidiaries = country.slug
+        ? state.companies
+            .filter((c) => c.country_slug === country.slug)
+            .slice()
+            .sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0))
+        : [];
+      const subsBlockHtml = subsidiaries.length
+        ? '<div class="gf-country-subs">' +
+            '<div class="gf-country-subs-label">Subsidiaries (' + subsidiaries.length + ')</div>' +
+            '<div class="gf-country-subs-tags" data-country-subs></div>' +
+          '</div>'
+        : '';
       row.innerHTML =
         '<div class="gf-country-fields">' +
           '<div class="gf-country-name-display" data-country-name></div>' +
@@ -260,6 +290,7 @@
               '</div>' +
             '</details>' +
           '</div>' +
+          subsBlockHtml +
         '</div>' +
         '<div class="gf-country-actions">' +
           '<button class="row-move row-move-up" type="button" aria-label="Move country up"' + (index === 0 ? ' disabled' : '') + '><span aria-hidden="true">▲</span></button>' +
@@ -322,6 +353,22 @@
 
       row.querySelector('.row-move-up').addEventListener('click', () => moveCountry(index, -1));
       row.querySelector('.row-move-down').addEventListener('click', () => moveCountry(index, 1));
+
+      const subsContainer = row.querySelector('[data-country-subs]');
+      if (subsContainer) {
+        subsidiaries.forEach((company) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gf-country-subs-tag';
+          btn.textContent = company.company_name || '(unnamed company)';
+          btn.title = company.company_name || '';
+          btn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            openCompanyInView(company);
+          });
+          subsContainer.appendChild(btn);
+        });
+      }
 
       row.querySelector('.row-remove').addEventListener('click', () => {
         const attachedCount = country.slug
