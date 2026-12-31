@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>PCCS Content Admin — Global Footprint</title>
-  <link rel="stylesheet" href="admin.css?v=33">
+  <link rel="stylesheet" href="admin.css?v=34">
 </head>
 <body>
   <section id="auth-screen" class="auth-screen"><div class="auth-card">
@@ -30,19 +30,19 @@
       </nav>
       <div class="sidebar-footer"><span class="status-dot"></span><span>Draft workspace</span></div>
     </aside>
-    <main class="admin-main"><div class="topbar"><div class="breadcrumbs"><span>Global Footprint</span><b>/</b><strong id="breadcrumb-section">Header</strong></div><button class="user-chip" id="logout-button" type="button"><span class="user-avatar">P</span><span id="user-email">Admin</span><span>↪</span></button></div>
+    <main class="admin-main"><div class="topbar"><div class="breadcrumbs"><span>Global Footprint</span><b>/</b><strong id="breadcrumb-section">Countries</strong></div><button class="user-chip" id="logout-button" type="button"><span class="user-avatar">P</span><span id="user-email">Admin</span><span>↪</span></button></div>
       <header class="admin-header"><div><p class="eyebrow">GLOBAL FOOTPRINT</p><h1 id="page-title">Global Footprint.</h1><p class="intro">Manage the six country/region cards and 14 subsidiaries shown on the Our Group pages.</p></div><a class="view-site" href="../pages/group.html">View website ↗</a></header>
       <section class="toolbar"><div class="language-tabs" role="tablist"><button class="language-tab is-active" data-language="en" type="button">English</button><button class="language-tab" data-language="zh" type="button">中文</button></div><div class="actions"><button class="button button-secondary" id="reset-button" type="button">Reset</button><button class="button button-primary" id="save-button" type="button">Save</button></div></section>
-      <div class="group-tabs" role="tablist"><button class="group-tab is-active" data-section="header" type="button">Header</button><button class="group-tab" data-section="countries" type="button">Countries</button><button class="group-tab" data-section="companies" type="button">Companies</button></div>
+      <div class="group-tabs" role="tablist"><button class="group-tab is-active" data-section="countries" type="button">Countries</button><button class="group-tab" data-section="companies" type="button">Companies</button></div>
 
       <nav id="country-filter-list" class="gf-country-chiprow" aria-label="Filter companies by country" hidden></nav>
 
-      <section id="header-editor" class="editor">
+      <section id="header-editor" class="editor" hidden>
         <div class="editor-heading"><div><p class="eyebrow">GLOBAL FOOTPRINT / HEADER</p><h2>Section header</h2><p class="editor-note">Kicker, headline and description shown above the six country cards.</p></div></div>
         <div class="group-form">
           <label>Kicker<input id="header-kicker"></label>
-          <label>Headline (use blank line for line break)<textarea id="header-headline" rows="3"></textarea></label>
-          <label>Description<textarea id="header-description" rows="3"></textarea></label>
+          <label>Headline (use blank line for line break)<textarea id="header-headline" rows="2"></textarea></label>
+          <label>Description<textarea id="header-description" rows="2"></textarea></label>
         </div>
       </section>
 
@@ -63,6 +63,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
   <script src="supabase-config.js"></script>
   <script src="sidebar-counts.js?v=20261229"></script>
-  <script src="global-footprint.js?v=10"></script>
+  <script src="global-footprint.js?v=11"></script>
   <script src="admin-publish.js?v=3"></script>
 </body></html>

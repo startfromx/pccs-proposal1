@@ -485,6 +485,20 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
    locate while scrolling. Collapsed cards keep the base grey border. */
 .gf-card.is-expanded { border-color:#18181b; box-shadow:0 0 0 1px #18181b; background:#fafafa; }
 
+/* Section header + Country cards now live under the same Countries tab —
+   add a small gap so they read as two stacked cards, and shrink the h2
+   titles so they look like section labels rather than page titles. */
+#countries-editor { margin-top:14px; }
+#header-editor .editor-heading h2,
+#countries-editor .editor-heading h2 { font-size:clamp(18px,2.1vw,27px); }
+
+/* Make the Section header form compact: slimmer single-line inputs and
+   tighter textareas (rows=2 on the markup). */
+#header-editor .group-form { gap:12px; padding-top:16px; }
+#header-editor .group-form input,
+#header-editor .group-form textarea { padding:7px 10px; }
+#header-editor .group-form textarea { line-height:1.45; min-height:0; }
+
 /* Countries tab — client-facing form (Location + short description) with
    slug tucked under a collapsible Advanced disclosure. Modifier class,
    card number and sort order are managed automatically and never shown. */

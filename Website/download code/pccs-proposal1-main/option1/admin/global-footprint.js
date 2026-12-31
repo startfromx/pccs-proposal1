@@ -3,7 +3,11 @@
   const client = window.supabase.createClient(window.PCCS_SUPABASE_URL, window.PCCS_SUPABASE_ANON_KEY);
   const state = {
     language: 'en',
-    section: new URLSearchParams(location.search).get('section') || 'header',
+    section: (() => {
+      const s = new URLSearchParams(location.search).get('section');
+      // Header tab has been merged into Countries; preserve old URLs.
+      return s === 'companies' ? 'companies' : 'countries';
+    })(),
     header: blankHeader(),
     countries: [],
     companies: [],
@@ -61,13 +65,14 @@
 
   function setSection(section) {
     state.section = section;
-    $('#header-editor').hidden = section !== 'header';
+    // Countries tab now owns the Section header editor too — show both.
+    $('#header-editor').hidden = section !== 'countries';
     $('#countries-editor').hidden = section !== 'countries';
     $('#companies-editor').hidden = section !== 'companies';
     const chipRow = $('#country-filter-list');
     if (chipRow) chipRow.hidden = section !== 'companies';
     document.querySelectorAll('.group-tab').forEach((tab) => tab.classList.toggle('is-active', tab.dataset.section === section));
-    $('#breadcrumb-section').textContent = section === 'header' ? 'Header' : section === 'countries' ? 'Countries' : 'Companies';
+    $('#breadcrumb-section').textContent = section === 'companies' ? 'Companies' : 'Countries';
     render();
   }
 
