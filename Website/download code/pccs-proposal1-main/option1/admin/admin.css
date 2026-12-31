@@ -494,10 +494,16 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 
 /* Make the Section header form compact: slimmer single-line inputs and
    tighter textareas (rows=2 on the markup). */
-#header-editor .group-form { gap:12px; padding-top:16px; }
+#header-editor .group-form { gap:12px 16px; padding-top:16px; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,2.5fr); align-items:start; }
+#header-editor .group-form > label { grid-row:1; }
 #header-editor .group-form input,
 #header-editor .group-form textarea { padding:7px 10px; }
 #header-editor .group-form textarea { line-height:1.45; min-height:0; }
+
+@media (max-width:900px) {
+  #header-editor .group-form { grid-template-columns:1fr; }
+  #header-editor .group-form > label { grid-row:auto; }
+}
 
 /* Countries tab — client-facing form (Location + short description) with
    slug tucked under a collapsible Advanced disclosure. Modifier class,
