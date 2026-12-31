@@ -452,6 +452,15 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-card-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,280px); gap:18px; padding:18px; }
 .gf-card.is-collapsed .gf-card-body { display:none; }
 
+/* Keep the Companies editor fields regular-weight while retaining the existing button/icon treatment. */
+#companies-editor .gf-card-body label,
+#companies-editor .gf-card-body input,
+#companies-editor .gf-card-body textarea,
+#companies-editor .gf-card-body select,
+#companies-editor .gf-card-body h3,
+#companies-editor .gf-card-body strong { font-weight:400; }
+#companies-editor .gf-card-body .gf-help-button { font-weight:800; }
+
 /* Detail icons — iconified rows */
 .gf-detail-icons-panel .gf-detail-rows { display:grid; gap:4px; }
 .gf-detail-row { display:grid; grid-template-columns:24px 18px minmax(0,1fr); align-items:center; gap:10px; padding:7px 9px; border-radius:6px; cursor:pointer; margin:0; }
