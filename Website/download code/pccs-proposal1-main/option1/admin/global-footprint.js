@@ -240,17 +240,21 @@
       row.innerHTML =
         '<div class="gf-country-fields">' +
           '<div class="gf-country-name-display" data-country-name></div>' +
-          '<div class="gf-country-basics">' +
-            '<label>Location (English)<input data-field="location_en" placeholder="e.g. Thailand" required></label>' +
-            '<label>Location (中文)<input data-field="location_zh" placeholder="例如 泰国" required></label>' +
-            '<label>Short description (English)<input data-field="role_en" placeholder="e.g. Design centre"></label>' +
-            '<label>简短描述 (中文)<input data-field="role_zh" placeholder="例如 设计中心"></label>' +
-          '</div>' +
-          '<details class="gf-country-advanced"' + advancedOpen + '><summary>Advanced</summary>' +
-            '<div class="gf-country-advanced-grid">' +
-              '<label>Slug<input data-field="slug"></label>' +
+          '<div class="gf-country-grid">' +
+            '<div class="gf-country-col">' +
+              '<label>Location (English)<input data-field="location_en" placeholder="e.g. Thailand" required></label>' +
+              '<label>Short description (English)<input data-field="role_en" placeholder="e.g. Design centre"></label>' +
             '</div>' +
-          '</details>' +
+            '<div class="gf-country-col">' +
+              '<label>Location (中文)<input data-field="location_zh" placeholder="例如 泰国" required></label>' +
+              '<label>简短描述 (中文)<input data-field="role_zh" placeholder="例如 设计中心"></label>' +
+            '</div>' +
+            '<details class="gf-country-advanced"' + advancedOpen + '><summary>Advanced</summary>' +
+              '<div class="gf-country-advanced-grid">' +
+                '<label>Slug<input data-field="slug"></label>' +
+              '</div>' +
+            '</details>' +
+          '</div>' +
         '</div>' +
         '<div class="gf-country-actions">' +
           '<button class="row-move row-move-up" type="button" aria-label="Move country up"' + (index === 0 ? ' disabled' : '') + '><span aria-hidden="true">▲</span></button>' +
@@ -260,7 +264,15 @@
 
       const nameDisplay = row.querySelector('[data-country-name]');
       const updateNameDisplay = () => {
-        nameDisplay.textContent = country.location_en || country.location_zh || country.slug || 'New country';
+        const lang = state.language;
+        const label = country[`location_${lang}`]
+          || country[`location_${lang === 'zh' ? 'en' : 'zh'}`]
+          || country.slug
+          || 'New country';
+        const prefix = Number.isFinite(Number(country.sort_order)) && Number(country.sort_order) > 0
+          ? Number(country.sort_order) + '. '
+          : '';
+        nameDisplay.textContent = prefix + label;
       };
       updateNameDisplay();
 
