@@ -460,11 +460,13 @@
         '</header>' +
         '<div class="gf-card-body">' +
           '<div class="gf-section-identity">' +
-            '<label>Country<select data-field="country_slug"><option value="">(select)</option>' + countryOptions + '</select></label>' +
-            '<label>Sort order<input data-field="sort_order" type="number"></label>' +
-            '<label>Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>' +
-            '<label>Company name<input data-field="company_name"></label>' +
-            '<label>Website URL<input data-field="website_url"></label>' +
+            '<label class="gf-id-field gf-id-country"><select data-field="country_slug" title="Country"><option value="">(country)</option>' + countryOptions + '</select></label>' +
+            '<label class="gf-id-field gf-id-sort"><input data-field="sort_order" type="number" title="Sort order" placeholder="#"></label>' +
+            (company.logo_variant
+              ? '<label class="gf-id-field gf-id-variant"><select data-field="logo_variant" title="Logo variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>'
+              : '') +
+            '<label class="gf-id-field gf-id-name"><input data-field="company_name" title="Company name" placeholder="Company name"></label>' +
+            '<label class="gf-id-field gf-id-url gf-id-field--labeled">Website URL<input data-field="website_url"></label>' +
           '</div>' +
           '<div class="gf-section-logo">' +
             '<div class="gf-logo-thumb leader-image-preview" data-media="logo-preview"></div>' +

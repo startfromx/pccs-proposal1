@@ -572,17 +572,21 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-section-contacts .gf-contact-fields > label,
 .gf-section-contacts .gf-contact-row > label,
 .gf-section-docs .subsidiary-doc-row > label { display:grid; gap:4px; margin:0; color:#71717a; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+/* Identity row labels with no caption text — keep the grid gap minimal so
+   their inputs line up with the one labelled field (Website URL). */
+.gf-section-identity > .gf-id-field:not(.gf-id-field--labeled) { gap:0; }
 
-/* Section A — Identity: Country | Sort | Variant | Company name | Website URL.
+/* Section A — Identity: Country | Sort | (Variant) | Company name | Website URL.
    Short selects stay narrow; name and URL flex and wrap to a new row only
-   when the main area can't fit all five fields. */
+   when the main area can't fit all fields. Logo variant renders only when
+   company.logo_variant is set (hidden otherwise to save space). */
 .gf-section-identity { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:end; }
-.gf-section-identity > label { min-width:0; flex:0 0 auto; }
-.gf-section-identity > label:nth-child(1),
-.gf-section-identity > label:nth-child(3) { flex:0 0 150px; }
-.gf-section-identity > label:nth-child(2) { flex:0 0 80px; }
-.gf-section-identity > label:nth-child(4) { flex:1 1 240px; min-width:240px; }
-.gf-section-identity > label:nth-child(5) { flex:1 1 280px; min-width:280px; }
+.gf-section-identity > .gf-id-field { min-width:0; flex:0 0 auto; }
+.gf-section-identity > .gf-id-country,
+.gf-section-identity > .gf-id-variant { flex:0 0 150px; }
+.gf-section-identity > .gf-id-sort { flex:0 0 80px; }
+.gf-section-identity > .gf-id-name { flex:1 1 240px; min-width:240px; }
+.gf-section-identity > .gf-id-url { flex:1 1 280px; min-width:280px; }
 
 /* Section B — Logo: thumb | file picker | alt-text in a single row; the URL
    anchor wraps underneath as a muted single line (ellipsis + opens in new tab). */
@@ -605,13 +609,17 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-bilingual-col { display:grid; gap:6px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#fafafa; min-width:0; }
 .gf-bilingual-col h4 { margin:0 0 2px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#52525b; }
 
-/* Section D — Visibility chips: compact inline toggles, whole row <= 420px. */
-.gf-section-visibility { display:flex; flex-wrap:wrap; gap:4px 6px; padding:2px 0; max-width:420px; }
-.gf-visibility-chip { display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 9px; margin:0; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font-size:11px; font-weight:500; line-height:1; letter-spacing:normal; text-transform:none; cursor:pointer; transition:background .12s, border-color .12s, color .12s; }
+/* Section D — Visibility chips: tidy single horizontal row of compact
+   inline toggles. Each chip is self-contained; the row wraps cleanly when
+   the container is narrow (no overlap). Explicitly override the generic
+   .gf-card-body input rule so the chip checkbox doesn't inflate. */
+.gf-section-visibility { display:flex; flex-wrap:wrap; gap:6px; padding:2px 0; }
+.gf-visibility-chip { display:inline-flex; flex:0 0 auto; align-items:center; gap:6px; min-height:28px; padding:3px 11px; margin:0; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font-size:11px; font-weight:500; line-height:1.2; letter-spacing:normal; text-transform:none; white-space:nowrap; cursor:pointer; transition:background .12s, border-color .12s, color .12s; }
 .gf-visibility-chip:hover { background:#f4f4f5; }
-.gf-visibility-chip input[type=checkbox] { width:12px; height:12px; margin:0; padding:0; accent-color:hsl(160,40%,30%); }
-.gf-visibility-chip .gf-visibility-icon { display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; color:currentColor; }
-.gf-visibility-chip .gf-visibility-icon svg { width:12px; height:12px; }
+.gf-visibility-chip > input[type=checkbox] { width:12px; height:12px; flex:0 0 12px; margin:0; padding:0; border:0; background:transparent; accent-color:hsl(160,40%,30%); }
+.gf-visibility-chip > .gf-visibility-icon { display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; flex:0 0 12px; color:currentColor; }
+.gf-visibility-chip > .gf-visibility-icon svg { width:12px; height:12px; }
+.gf-visibility-chip > .gf-visibility-text { flex:0 1 auto; }
 .gf-visibility-chip:has(input:checked) { background:hsl(160,35%,94%); border-color:hsl(160,30%,72%); color:hsl(160,40%,22%); }
 
 /* Section E — Hero image: same single-row + muted URL anchor layout as Logo. */
