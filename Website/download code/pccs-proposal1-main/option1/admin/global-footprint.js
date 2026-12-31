@@ -18,6 +18,55 @@
   const adminApp = $('#admin-app');
   const loginForm = $('#login-form');
   const status = $('#status');
+  const LOGO_ALT_HELP_TEXT = 'Logo alt text is a short description of the logo for screen readers and accessibility. Example: WHD company logo.';
+
+  function closeLogoAltHelp() {
+    document.querySelectorAll('.gf-id-help.is-open').forEach((help) => {
+      help.classList.remove('is-open');
+      help.setAttribute('aria-expanded', 'false');
+      const tooltip = help.querySelector('[role="tooltip"]');
+      if (tooltip) tooltip.hidden = true;
+    });
+  }
+
+  function setLogoAltHelp(help, open) {
+    if (!open) {
+      help.classList.remove('is-open');
+      help.setAttribute('aria-expanded', 'false');
+    } else {
+      closeLogoAltHelp();
+      help.classList.add('is-open');
+      help.setAttribute('aria-expanded', 'true');
+    }
+    const tooltip = help.querySelector('[role="tooltip"]');
+    if (tooltip) tooltip.hidden = !open;
+  }
+
+  document.addEventListener('click', (event) => {
+    const help = event.target.closest('.gf-id-help');
+    if (help) {
+      event.preventDefault();
+      event.stopPropagation();
+      setLogoAltHelp(help, !help.classList.contains('is-open'));
+      return;
+    }
+    if (!event.target.closest('.gf-id-help')) closeLogoAltHelp();
+  });
+  document.addEventListener('focusin', (event) => {
+    const help = event.target.closest('.gf-id-help');
+    if (help) setLogoAltHelp(help, true);
+  });
+  document.addEventListener('mouseover', (event) => {
+    const help = event.target.closest('.gf-id-help');
+    if (help) setLogoAltHelp(help, true);
+  });
+  document.addEventListener('mouseout', (event) => {
+    const help = event.target.closest('.gf-id-help');
+    if (help && !help.matches(':focus') && !help.contains(event.relatedTarget)) setLogoAltHelp(help, false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeLogoAltHelp();
+  });
 
   function blankHeader() {
     return { kicker_en: 'Global Footprint', kicker_zh: '全球布局', headline_en: '', headline_zh: '', description_en: '', description_zh: '', published: true };
@@ -409,8 +458,8 @@
 
   function visibilityChipRow(icon, field, labelText) {
     return '<label class="gf-visibility-chip">' +
-      '<span class="gf-visibility-icon" aria-hidden="true">' + icon + '</span>' +
       '<input type="checkbox" data-field="' + field + '">' +
+      '<span class="gf-visibility-icon" aria-hidden="true">' + icon + '</span>' +
       '<span class="gf-visibility-text">' + escapeHtml(labelText) + '</span>' +
     '</label>';
   }
@@ -454,48 +503,52 @@
           countryBadgeHtml +
           summaryLogo +
           '<span class="gf-card-name">' + summaryName + '</span>' +
+          visibilityChipRow(DETAIL_ICON_SVG.eye, 'published', 'Published') +
           '<button type="button" class="gf-card-toggle" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" aria-label="' + (isExpanded ? 'Collapse company' : 'Expand company') + '"><span class="gf-card-chevron" aria-hidden="true">▾</span></button>' +
         '</header>' +
         '<div class="gf-card-body">' +
           '<div class="gf-section-identity">' +
             '<label class="gf-id-field gf-id-country">Country<select data-field="country_slug"><option value="">(select)</option>' + countryOptions + '</select></label>' +
             '<label class="gf-id-field gf-id-sort">Sort order<input data-field="sort_order" type="number"></label>' +
+            '<label class="gf-id-field gf-id-name">Company name<input data-field="company_name"></label>' +
+            '<label class="gf-id-field gf-id-url">Website URL<input data-field="website_url"></label>' +
+            '<label class="gf-id-field gf-id-logo">' +
+              '<span class="gf-id-label-row">Logo image<a class="gf-id-icon-link" data-media="logo-url" href="#" target="_blank" rel="noopener" title="Open logo image in new tab" aria-label="Open logo image in new tab" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4L10 14"></path><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"></path></svg></a></span>' +
+              '<span class="gf-id-logo-controls">' +
+                '<span class="gf-logo-thumb leader-image-preview" data-media="logo-preview"></span>' +
+                '<input type="file" data-media="logo-file" accept="image/*">' +
+              '</span>' +
+            '</label>' +
+            '<label class="gf-id-field gf-id-alt">' +
+              '<span class="gf-id-label-row">Logo alt text<span class="gf-id-help" tabindex="0" role="button" aria-label="Show logo alt text help" aria-expanded="false" aria-describedby="logo-alt-help-text-' + index + '">?<span class="gf-id-tooltip" id="logo-alt-help-text-' + index + '" role="tooltip" hidden>' + LOGO_ALT_HELP_TEXT + '</span></span></span>' +
+              '<input data-field="logo_alt">' +
+            '</label>' +
             (company.logo_variant
               ? '<label class="gf-id-field gf-id-variant">Logo variant<select data-field="logo_variant"><option value="">(default)</option><option value="wide">wide</option><option value="thirty-three">thirty-three</option></select></label>'
               : '') +
-            '<label class="gf-id-field gf-id-name">Company name<input data-field="company_name"></label>' +
-            '<label class="gf-id-field gf-id-url">Website URL<input data-field="website_url"></label>' +
-          '</div>' +
-          '<div class="gf-section-logo">' +
-            '<div class="gf-logo-thumb leader-image-preview" data-media="logo-preview"></div>' +
-            '<label class="gf-field-file">Logo image<input type="file" data-media="logo-file" accept="image/*"></label>' +
-            '<label class="gf-field-alt">Logo alt text<input data-field="logo_alt"></label>' +
-            '<a class="gf-field-url-link" data-media="logo-url" href="#" target="_blank" rel="noopener" hidden></a>' +
           '</div>' +
           '<div class="gf-section-bilingual">' +
             '<section class="gf-bilingual-col">' +
               '<h4>English</h4>' +
               '<label>Unit label<input data-field="unit_label_en"></label>' +
               '<label>Address<textarea data-field="address_en" rows="3"></textarea></label>' +
-              '<label>Primary link<input data-field="primary_link_en"></label>' +
+              '<label><span class="gf-id-label-row">Primary link<span class="gf-id-help gf-primary-link-help" tabindex="0" role="button" aria-label="Show English Primary link help" aria-expanded="false" aria-describedby="primary-link-help-text-en-' + index + '">?<span class="gf-id-tooltip" id="primary-link-help-text-en-' + index + '" role="tooltip" hidden>This field stores the URL/path string for the English page. Example: pccsgroup.net/shows/52/18. If empty, the company card will not be clickable.</span></span></span><input data-field="primary_link_en"></label>' +
             '</section>' +
             '<section class="gf-bilingual-col">' +
               '<h4>中文</h4>' +
               '<label>Unit label<input data-field="unit_label_zh"></label>' +
               '<label>Address<textarea data-field="address_zh" rows="3"></textarea></label>' +
-              '<label>Primary link<input data-field="primary_link_zh"></label>' +
+              '<label><span class="gf-id-label-row">Primary link<span class="gf-id-help gf-primary-link-help" tabindex="0" role="button" aria-label="显示中文主要链接帮助" aria-expanded="false" aria-describedby="primary-link-help-text-zh-' + index + '">?<span class="gf-id-tooltip" id="primary-link-help-text-zh-' + index + '" role="tooltip" hidden>此字段存储中文页面的网址或路径字符串。示例：pccsgroup.net/shows/53/18。如果留空，公司卡片将无法点击。</span></span></span><input data-field="primary_link_zh"></label>' +
             '</section>' +
           '</div>' +
           '<div class="gf-section-visibility">' +
-            visibilityChipRow(DETAIL_ICON_SVG.address, 'show_detail_address', 'Address available') +
-            visibilityChipRow(DETAIL_ICON_SVG.phone, 'show_detail_phone', 'Phone available') +
-            visibilityChipRow(DETAIL_ICON_SVG.email, 'show_detail_email', 'Email available') +
-            visibilityChipRow(DETAIL_ICON_SVG.eye, 'published', 'Published') +
+            visibilityChipRow(DETAIL_ICON_SVG.address, 'show_detail_address', 'Show Address Icon') +
+            visibilityChipRow(DETAIL_ICON_SVG.phone, 'show_detail_phone', 'Show Phone Icon') +
+            visibilityChipRow(DETAIL_ICON_SVG.email, 'show_detail_email', 'Show Email Icon') +
           '</div>' +
           '<div class="gf-section-hero">' +
             '<div class="gf-hero-thumb leader-image-preview" data-media="hero-preview"></div>' +
-            '<label class="gf-field-file">Hero image<input type="file" data-media="hero-file" accept="image/*"></label>' +
-            '<a class="gf-field-url-link" data-media="hero-url" href="#" target="_blank" rel="noopener" hidden></a>' +
+            '<label class="gf-doc-upload gf-hero-upload"><span class="gf-id-label-row">Hero image<a class="gf-id-icon-link" data-media="hero-url" href="#" target="_blank" rel="noopener" title="Open hero image in new tab" aria-label="Open hero image in new tab" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4L10 14"></path><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"></path></svg></a></span><span class="gf-doc-upload-actions"><span class="gf-doc-upload-copy" data-media="hero-upload-copy"></span><span class="gf-doc-upload-status" data-media="hero-upload-status"></span></span><input type="file" data-media="hero-file" accept="image/*"></label>' +
           '</div>' +
           '<section class="gf-section-docs">' +
             '<div class="gf-section-head"><h3>Documents (PDF)</h3><button type="button" class="button button-add" data-media="add-doc">+ Add document</button></div>' +
@@ -612,6 +665,12 @@
 
       const heroPreview = row.querySelector('[data-media="hero-preview"]');
       const heroUrlLink = row.querySelector('[data-media="hero-url"]');
+      const heroUploadCopy = row.querySelector('[data-media="hero-upload-copy"]');
+      const heroUploadStatus = row.querySelector('[data-media="hero-upload-status"]');
+      const hasHeroImage = !!company.hero_image_url;
+      heroUploadCopy.textContent = hasHeroImage ? 'Replace image' : 'Upload image';
+      heroUploadStatus.textContent = hasHeroImage ? '✓ Image uploaded' : 'No image uploaded';
+      heroUploadStatus.classList.toggle('is-uploaded', hasHeroImage);
       if (company.hero_image_url) {
         const image = document.createElement('img');
         image.src = company.hero_image_url;
@@ -619,7 +678,7 @@
         heroPreview.appendChild(image);
         if (heroUrlLink) {
           heroUrlLink.href = company.hero_image_url;
-          heroUrlLink.textContent = 'Current URL: ' + company.hero_image_url;
+          heroUrlLink.title = company.hero_image_url;
           heroUrlLink.hidden = false;
         }
       } else {
@@ -644,25 +703,29 @@
         company.documents.forEach((doc, docIndex) => {
           const docRow = document.createElement('div');
           docRow.className = 'subsidiary-doc-row';
-          docRow.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff;';
           docRow.innerHTML =
+            '<label class="gf-doc-upload"><span class="gf-id-label-row">File (PDF)<a class="gf-id-icon-link gf-doc-url-link" data-doc-url href="#" target="_blank" rel="noopener" title="Open PDF in new tab" aria-label="Open PDF in new tab" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4L10 14"></path><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"></path></svg></a></span><span class="gf-doc-upload-actions"><span class="gf-doc-upload-copy" data-doc-upload-copy></span><span class="gf-doc-upload-status" data-doc-upload-status></span></span><input type="file" accept="application/pdf,.pdf" data-doc-file></label>' +
             '<label>Label (EN)<input data-doc-field="label_en"></label>' +
             '<label>Label (中文)<input data-doc-field="label_zh"></label>' +
-            '<button type="button" class="row-remove" aria-label="Remove document" style="align-self:end;">×</button>' +
-            '<label style="grid-column:1/-1;">File (PDF)<input type="file" accept="application/pdf,.pdf" data-doc-file></label>' +
-            '<div data-doc-preview style="grid-column:1/-1;font-size:11px;color:#71717a;word-break:break-all;"></div>' +
-            '<label style="grid-column:1/-1;font-size:11px;color:#71717a;">Current URL<textarea data-doc-field="url" rows="2"></textarea></label>';
+            '<button type="button" class="row-remove" aria-label="Remove document">×</button>';
           docRow.querySelector('[data-doc-field=label_en]').value = doc.label_en || '';
           docRow.querySelector('[data-doc-field=label_zh]').value = doc.label_zh || '';
-          docRow.querySelector('[data-doc-field=url]').value = doc.url || '';
-          docRow.querySelector('[data-doc-preview]').textContent = doc.url ? doc.url : 'No file uploaded';
+          const docUrlLink = docRow.querySelector('[data-doc-url]');
+          const hasPdf = !!doc.url;
+          docRow.querySelector('[data-doc-upload-copy]').textContent = hasPdf ? 'Replace PDF' : 'Upload PDF';
+          const docStatus = docRow.querySelector('[data-doc-upload-status]');
+          docStatus.textContent = hasPdf ? '✓ PDF uploaded' : 'No PDF uploaded';
+          docStatus.classList.toggle('is-uploaded', hasPdf);
+          if (doc.url) {
+            docUrlLink.href = doc.url;
+            docUrlLink.hidden = false;
+          }
           const bindDoc = (sel, prop) => {
             const el = docRow.querySelector(sel);
             el.addEventListener('input', (ev) => { doc[prop] = ev.target.value; });
           };
           bindDoc('[data-doc-field=label_en]', 'label_en');
           bindDoc('[data-doc-field=label_zh]', 'label_zh');
-          bindDoc('[data-doc-field=url]', 'url');
           docRow.querySelector('[data-doc-file]').addEventListener('change', async (event) => {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
@@ -704,11 +767,11 @@
         imagePreview.appendChild(image);
         if (logoUrlLink) {
           logoUrlLink.href = company.logo_image_url;
-          logoUrlLink.textContent = 'Current URL: ' + company.logo_image_url;
+          logoUrlLink.title = company.logo_image_url;
           logoUrlLink.hidden = false;
         }
       } else {
-        imagePreview.textContent = 'No logo';
+        imagePreview.textContent = '—';
         if (logoUrlLink) logoUrlLink.hidden = true;
       }
 
@@ -746,7 +809,7 @@
       }
       header.addEventListener('click', (ev) => {
         // Avoid toggling on accidental clicks inside future header controls.
-        const interactive = ev.target.closest('a, input, select, textarea');
+        const interactive = ev.target.closest('a, input, select, textarea, label, button');
         if (interactive) return;
         setExpanded(!row.classList.contains('is-expanded'));
       });

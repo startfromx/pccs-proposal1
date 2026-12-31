@@ -145,6 +145,10 @@ body { background: #fafafa; color: #09090b; }
 .admin-app { min-height: 100vh; background: #fafafa; }
 .admin-app { height: 100vh; overflow: hidden; }
 .sidebar { flex-basis: 252px; height: 100vh; min-height: 0; overflow-y: auto; padding: 22px 14px 18px; border-right: 1px solid var(--line); background: #fff; color: var(--ink); }
+.nav-section { display:block; width:100%; }
+.nav-section > .nav-item { width:100%; box-sizing:border-box; cursor:pointer; }
+.nav-section > .nav-parent > .nav-count { margin-left:-8px; min-width:0; padding:0 3px; background:transparent; color:currentColor; font-size:10px; opacity:.65; }
+.nav-subitems[hidden] { display:none; }
 .brand-mark { padding: 0 12px 30px; color: #18181b; font-size: 18px; }
 .brand-sub { color: #71717a; }
 .nav-label { margin: 22px 12px 8px; color: #a1a1aa; }
@@ -428,16 +432,17 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 
 /* Global Footprint — collapsible company card */
 .gf-card { display:block; padding:0; overflow:hidden; }
-.gf-card-header { display:grid; grid-template-columns:auto 44px minmax(0,1fr) auto; align-items:center; gap:12px; padding:12px 16px; cursor:pointer; background:#fff; border-bottom:1px solid transparent; transition:background .12s; }
+.gf-card-header { display:grid; grid-template-columns:auto 44px minmax(0,1fr) auto auto; align-items:center; gap:12px; padding:12px 16px; cursor:pointer; background:#fff; border-bottom:1px solid transparent; transition:background .12s; }
 .gf-card-header:hover { background:#fafafa; }
 .gf-card.is-expanded .gf-card-header { border-bottom-color:var(--line); background:#fafafa; }
-.gf-card.is-country-hidden .gf-card-header { grid-template-columns:44px minmax(0,1fr) auto; }
+.gf-card.is-country-hidden .gf-card-header { grid-template-columns:44px minmax(0,1fr) auto auto; }
 .gf-card-country { display:inline-flex; align-items:center; padding:3px 9px; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
 .gf-card-logo { width:36px; height:36px; object-fit:contain; border-radius:6px; border:1px solid var(--line); background:#fff; padding:3px; }
 .gf-card-logo--empty { display:grid; place-items:center; color:#a1a1aa; font-size:14px; }
 .gf-card-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#18181b; font-size:15px; font-weight:600; }
 .gf-card-toggle { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#52525b; cursor:pointer; padding:0; }
 .gf-card-toggle:hover { border-color:#18181b; color:#18181b; }
+.gf-card-header > label.gf-visibility-chip { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; gap:6px; justify-self:end; }
 .gf-card-chevron { display:inline-block; transition:transform .18s ease; font-size:14px; line-height:1; }
 .gf-card.is-expanded .gf-card-chevron { transform:rotate(180deg); }
 .gf-card-body { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; padding:16px; }
@@ -454,15 +459,14 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 /* Contacts panel */
 .subsidiary-contacts-panel .gf-contact-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .gf-contacts-list { display:grid; gap:10px; }
-.gf-contact-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) auto; gap:10px; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; align-items:end; }
-.gf-contact-row > label:nth-child(5), .gf-contact-row > label:nth-child(6), .gf-contact-row > label:nth-child(7) { grid-column:1/-1; }
-.gf-contact-row > .row-remove { grid-column:3; grid-row:1 / span 2; align-self:start; }
+.gf-contact-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) auto; gap:10px; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; align-items:end; }
+.gf-contact-row > .row-remove { grid-column:5; grid-row:1; align-self:end; }
 
 @media (max-width:980px) {
   .gf-card-body { grid-template-columns:1fr; }
   .gf-section-contacts .gf-contact-fields { grid-template-columns:1fr; }
-  .gf-contact-row { grid-template-columns:1fr auto; }
-  .gf-contact-row > .row-remove { grid-column:2; grid-row:1 / span 1; }
+  .gf-contact-row { grid-template-columns:1fr; }
+  .gf-contact-row > .row-remove { grid-column:1; grid-row:auto; justify-self:start; }
 }
 
 /* Global Footprint — Companies tab country filter chip row */
@@ -565,24 +569,49 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-card-body textarea { line-height:1.45; resize:vertical; }
 .gf-card-body input[type=file] { padding:4px; font-size:12px; }
 .gf-section-identity > label,
-.gf-section-logo > label,
 .gf-section-hero > label,
 .gf-bilingual-col > label,
 .gf-section-contacts .gf-contact-fields > label,
 .gf-section-contacts .gf-contact-row > label,
 .gf-section-docs .subsidiary-doc-row > label { display:grid; gap:4px; margin:0; color:#71717a; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
 
-/* Section A — Identity: Country | Sort | (Variant) | Company name | Website URL.
-   Short selects stay narrow; name and URL flex and wrap to a new row only
-   when the main area can't fit all fields. Logo variant renders only when
-   company.logo_variant is set (hidden otherwise to save space). */
+/* Section A — Identity: Country | Sort | Company name | Website URL | Logo
+   image | Logo alt text | (Variant when set). Short selects stay narrow;
+   Company name + Website URL flex and take remaining space. Logo image +
+   alt + variant are fixed-width so they line up neatly on wide screens
+   and wrap below on narrower widths. */
 .gf-section-identity { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:end; }
 .gf-section-identity > .gf-id-field { min-width:0; flex:0 0 auto; }
-.gf-section-identity > .gf-id-country,
-.gf-section-identity > .gf-id-variant { flex:0 0 150px; }
-.gf-section-identity > .gf-id-sort { flex:0 0 80px; }
-.gf-section-identity > .gf-id-name { flex:1 1 240px; min-width:240px; }
-.gf-section-identity > .gf-id-url { flex:1 1 280px; min-width:280px; }
+.gf-section-identity > .gf-id-country { flex:0 0 120px; }
+.gf-section-identity > .gf-id-sort { flex:0 0 64px; }
+.gf-section-identity > .gf-id-name { flex:1 1 180px; min-width:160px; }
+.gf-section-identity > .gf-id-url { flex:1 1 220px; min-width:180px; }
+.gf-section-identity > .gf-id-logo { flex:0 0 180px; }
+.gf-section-identity > .gf-id-alt { flex:0 0 150px; }
+.gf-section-identity > .gf-id-variant { flex:0 0 120px; }
+
+/* Shared row for the uppercase caption + its inline icon (↗ / ?). */
+.gf-id-label-row { display:inline-flex; align-items:center; gap:5px; min-height:12px; }
+
+/* The ↗ external-link icon beside "Logo image". Opens current URL in new tab. */
+.gf-id-icon-link { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; margin:0; padding:0; border:1px solid var(--line); border-radius:4px; background:#fff; color:#52525b; letter-spacing:normal; text-transform:none; text-decoration:none; }
+.gf-id-icon-link:hover { color:#18181b; border-color:#18181b; }
+.gf-id-icon-link[hidden] { display:none; }
+
+/* The "?" tooltip icon beside "Logo alt text". */
+.gf-id-help { position:relative; display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; border:1px solid #d4d4d8; border-radius:999px; background:#fff; color:#71717a; font-size:10px; font-weight:700; line-height:1; letter-spacing:normal; text-transform:none; cursor:help; }
+.gf-id-help:hover { color:#18181b; border-color:#18181b; }
+.gf-id-help:focus-visible { outline:2px solid #18181b; outline-offset:2px; }
+.gf-card:has(.gf-id-tooltip:not([hidden])) { overflow:visible; }
+.gf-id-tooltip { position:absolute; z-index:10; top:calc(100% + 7px); right:0; width:min(250px,calc(100vw - 32px)); padding:9px 10px; border:1px solid var(--line); border-radius:7px; background:#fff; box-shadow:0 8px 20px rgba(24,24,27,.12); color:#3f3f46; font-size:11px; font-weight:500; line-height:1.4; letter-spacing:normal; text-align:left; }
+.gf-primary-link-help .gf-id-tooltip { left:0; right:auto; }
+.gf-id-tooltip[hidden] { display:none; }
+
+/* Inline logo controls (thumb + file picker) that sit under "Logo image". */
+.gf-id-logo-controls { display:flex; align-items:center; gap:8px; min-width:0; }
+.gf-id-logo-controls .gf-logo-thumb { flex:0 0 40px; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; padding:3px; border:1px solid var(--line); border-radius:6px; background:#fff; overflow:hidden; color:#71717a; font-size:10px; text-align:center; }
+.gf-id-logo-controls .gf-logo-thumb img { width:100%; height:100%; object-fit:contain; border:0; border-radius:4px; }
+.gf-id-logo-controls input[type=file] { flex:1 1 auto; min-width:0; max-width:180px; padding:3px; font-size:11px; }
 
 /* Section B — Logo: thumb | file picker | alt-text in a single row; the URL
    anchor wraps underneath as a muted single line (ellipsis + opens in new tab). */
@@ -610,12 +639,13 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
    the container is narrow (no overlap). Explicitly override the generic
    .gf-card-body input rule so the chip checkbox doesn't inflate. */
 .gf-section-visibility { display:flex; flex-wrap:wrap; gap:6px; padding:2px 0; }
-.gf-visibility-chip { display:inline-flex; flex:0 0 auto; align-items:center; gap:6px; min-height:28px; padding:3px 11px; margin:0; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font-size:11px; font-weight:500; line-height:1.2; letter-spacing:normal; text-transform:none; white-space:nowrap; cursor:pointer; transition:background .12s, border-color .12s, color .12s; }
+.gf-section-visibility > label.gf-visibility-chip { display:flex; flex-direction:row; align-items:center; gap:6px; }
+.gf-visibility-chip { display:flex; flex:0 0 auto; flex-direction:row; align-items:center; justify-content:flex-start; gap:6px; min-height:28px; padding:3px 11px; margin:0; border:1px solid var(--line); border-radius:999px; background:#fff; color:#52525b; font-size:11px; font-weight:500; line-height:1.2; letter-spacing:normal; text-transform:none; white-space:nowrap; cursor:pointer; transition:background .12s, border-color .12s, color .12s; }
 .gf-visibility-chip:hover { background:#f4f4f5; }
-.gf-visibility-chip > input[type=checkbox] { width:12px; height:12px; flex:0 0 12px; margin:0; padding:0; border:0; background:transparent; accent-color:hsl(160,40%,30%); }
-.gf-visibility-chip > .gf-visibility-icon { display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; flex:0 0 12px; color:currentColor; }
+.gf-visibility-chip > input[type=checkbox] { display:block; width:12px; height:12px; flex:0 0 12px; margin:0; padding:0; border:0; background:transparent; accent-color:hsl(160,40%,30%); }
+.gf-visibility-chip > .gf-visibility-icon { display:inline-flex; flex-direction:row; align-items:center; justify-content:center; width:12px; height:12px; flex:0 0 12px; color:currentColor; }
 .gf-visibility-chip > .gf-visibility-icon svg { width:12px; height:12px; }
-.gf-visibility-chip > .gf-visibility-text { flex:0 1 auto; }
+.gf-visibility-chip > .gf-visibility-text { display:inline-block; flex:0 1 auto; }
 .gf-visibility-chip:has(input:checked) { background:hsl(160,35%,94%); border-color:hsl(160,30%,72%); color:hsl(160,40%,22%); }
 
 /* Section E — Hero image: same single-row + muted URL anchor layout as Logo. */
@@ -629,6 +659,20 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
 .gf-section-docs, .gf-section-contacts { display:grid; gap:6px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#fafafa; min-width:0; }
 .gf-section-docs .gf-section-head, .gf-section-contacts .gf-section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .gf-section-docs .gf-section-head h3, .gf-section-contacts .gf-section-head h3 { margin:0; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#27272a; }
+.gf-doc-upload { position:relative; }
+.gf-doc-upload-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.gf-doc-upload-copy { display:inline-flex; align-items:center; min-height:30px; padding:6px 11px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#27272a; font-size:12px; font-weight:700; letter-spacing:normal; text-transform:none; cursor:pointer; }
+.gf-doc-upload:hover .gf-doc-upload-copy { border-color:#18181b; }
+.gf-doc-upload:focus-within .gf-doc-upload-copy { outline:2px solid #18181b; outline-offset:2px; }
+.gf-doc-upload input[type=file] { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; opacity:0; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.gf-doc-upload-status { color:#71717a; font-size:12px; font-weight:500; letter-spacing:normal; text-transform:none; }
+.gf-doc-upload-status.is-uploaded { color:#15803d; font-weight:700; }
+.gf-section-docs .subsidiary-doc-row { display:grid; grid-template-columns:minmax(220px,1.25fr) minmax(150px,1fr) minmax(150px,1fr) auto; gap:10px; padding:10px; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; background:#fff; }
+.gf-section-docs .subsidiary-doc-row > .row-remove { align-self:end; }
+@media (max-width:760px) {
+  .gf-section-docs .subsidiary-doc-row { grid-template-columns:1fr; }
+  .gf-section-docs .subsidiary-doc-row > .row-remove { justify-self:start; }
+}
 .gf-section-contacts .gf-section-subhead strong { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#52525b; }
 .gf-section-contacts .gf-contact-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 10px; }
 
@@ -641,4 +685,3 @@ h2 { font-size: clamp(25px, 3vw, 38px); font-weight: 500; letter-spacing: -.045e
   .gf-section-identity > label { flex:1 1 100%; min-width:0; }
   .gf-section-bilingual { grid-template-columns:1fr; }
 }
-
